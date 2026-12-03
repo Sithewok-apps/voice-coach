@@ -116,7 +116,7 @@ struct StageView: View {
 
     private var footer: some View {
         VStack(spacing: 6) {
-            Text("Nothing leaves your phone").capsLabel(size: 11, tracking: 2, color: palette.muted)
+            Text("Your voice never leaves your phone").capsLabel(size: 11, tracking: 2, color: palette.muted)
             if let latest = history.latest {
                 Text("Last take · \(LabelText.number(history.entries.count)) · Score \(latest.total)")
                     .capsLabel(size: 11, tracking: 2, color: palette.muted)

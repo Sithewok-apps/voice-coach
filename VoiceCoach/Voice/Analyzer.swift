@@ -11,13 +11,17 @@ enum Analyzer {
     static let minimumSpeakingSeconds = 6.0
     /// Fewer recognised words than this can't give a fair Pace, Fillers or Clarity score.
     static let minimumWords = 8
+    /// Words covering less than this share of the speaking time count as a cut-short transcript.
+    static let transcriptCoverage = 0.7
     /// Pitch needs at least this many voiced 20 ms frames (1.5 seconds) to say anything. A take with
     /// neither this much voiced sound nor `minimumWords` words gets no score at all.
     static let minimumVoicedFrames = 75
     /// Pitch values further than this from the median are treated as octave slips and dropped.
     static let maxSemitonesFromMedian = 9.0
 
-    static func analyze(_ recording: Recording) -> Result<Analysis, AnalysisFailure> {
+    /// `script` is the text being read aloud, when there is one: filler words printed in it are not
+    /// counted against the reader.
+    static func analyze(_ recording: Recording, script: String? = nil) -> Result<Analysis, AnalysisFailure> {
         guard recording.duration >= minimumSeconds else { return .failure(.tooShort) }
         guard let envelope = Envelope.measure(samples: recording.samples, sampleRate: recording.sampleRate) else {
             return .failure(.noSpeech)
@@ -50,12 +54,22 @@ enum Analyzer {
             notes.append("Expression was skipped because we couldn't follow your pitch clearly. A quieter room usually helps.")
         }
 
-        let minutes = max(envelope.speakingSpan, 1) / 60
+        var minutes = max(envelope.speakingSpan, 1) / 60
+        // When the recognised words stop well short of the speech (the recogniser gave up early),
+        // pace and fillers are measured over the stretch the words cover, not the whole take.
+        if let first = recording.words?.first, let last = recording.words?.last {
+            let covered = last.start + last.duration - first.start
+            if tokens.count >= minimumWords, covered >= 1, covered < envelope.speakingSpan * transcriptCoverage {
+                minutes = covered / 60
+                notes.append("The transcript stopped before you did, so Pace and Fillers cover only the part we could follow.")
+            }
+        }
         if tokens.count < minimumWords {
             let reason = recording.transcriptNote ?? "We couldn't make out enough words in this take."
             notes.append("Pace, Fillers and Clarity were skipped. \(reason)")
         } else {
-            let fillerCount = countFillers(tokens)
+            let scripted = script.map { countFillers(Analyzer.tokens(of: $0)) } ?? 0
+            let fillerCount = max(0, countFillers(tokens) - scripted)
             measures.wordCount = tokens.count
             measures.wordsPerMinute = Double(tokens.count) / minutes
             measures.fillerCount = fillerCount

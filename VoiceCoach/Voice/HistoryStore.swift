@@ -120,13 +120,15 @@ final class HistoryStore: ObservableObject {
         guard let fileURL, let data = try? Data(contentsOf: fileURL) else { return }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        if let saved = try? decoder.decode([HistoryEntry].self, from: data) {
-            entries = saved.sorted { $0.date < $1.date }
-        } else {
-            // Unreadable file: keep it as history.bad.json so the next save can't overwrite it.
-            let backup = fileURL.deletingLastPathComponent().appendingPathComponent("history.bad.json")
-            try? FileManager.default.removeItem(at: backup)
-            try? FileManager.default.moveItem(at: fileURL, to: backup)
+        // One damaged entry is skipped; it must not hide every other take.
+        let saved = (try? decoder.decode([Lossy<HistoryEntry>].self, from: data)) ?? []
+        let readable = saved.compactMap { $0.value }
+        entries = readable.sorted { $0.date < $1.date }
+        if saved.isEmpty || readable.count < saved.count {
+            // Something could not be read: keep a copy the next save can't overwrite. Older copies stay.
+            let stamp = Int(Date().timeIntervalSince1970)
+            let backup = fileURL.deletingLastPathComponent().appendingPathComponent("history.bad-\(stamp).json")
+            try? FileManager.default.copyItem(at: fileURL, to: backup)
         }
     }
 

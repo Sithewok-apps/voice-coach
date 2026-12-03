@@ -13,7 +13,7 @@ The owner is building a portfolio of apps with AI agents as staff; this session 
 
 ## Next steps, in order
 1. DONE 2026-12-03: compile check passed on `wip/stage-fright`, merged to `main`.
-2. Independent review of the whole codebase by a fresh agent (compile-risk, audio/session bugs, scoring sanity, StoreKit, App Review risks); apply fixes.
+2. DONE 2026-12-03: independent review in `docs/review-2026-12-03.md` (15 findings). Fixed: 1, 2, 3, 4, 6, 7, 8 (wording now "Your voice never leaves your phone"), 10, 12, 13; 9 checked (repo is public). Left: 5 (Mirror with the audio engine: test on a device first), 11, 14, 15 (low). Fillers printed in a read-aloud script are no longer counted, but the marked-up transcript still highlights them.
 3. TestFlight build for the owner: needs the owner to register App ID `com.sithewok.voicecoach` and create the App Store Connect record named "Stage Fright" (also the real test of name availability; backup name "Speak Anyway"), then push `main` to the `testflight` branch (see `.github/workflows/testflight.yml`; org secrets are already set). Owner tests on an iPhone 18 Pro Max.
 4. Then, per the owner's decision that the first public release is fully featured (a few weeks): Tough Crowd, record-your-own crowd, The Room (wall of faces + simulated live chat), voice games. Specs below.
 5. Before public release: USPTO check on the name, final butterfly icon from the owner, store screenshots (main iPhone slot is 1206×2622), listing via a "Listing" workflow like the one in Sithewok-apps/year-recap, the owner creates the in-app purchase and submits.

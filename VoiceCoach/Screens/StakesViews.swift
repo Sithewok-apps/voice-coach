@@ -137,7 +137,10 @@ struct PrepCountdownPage: View {
             .padding(.horizontal, 24)
             .padding(.vertical, 20)
         }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .task {
+            // Nobody touches the screen while preparing, so it must not dim or lock.
+            UIApplication.shared.isIdleTimerDisabled = true
             left = max(seconds, 0)
             while left > 0 {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)

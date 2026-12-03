@@ -35,7 +35,7 @@ final class AudioCapture: @unchecked Sendable {
     /// as the system has it by default, so nothing can buzz into an ordinary take.
     func start(maxSeconds: Double, request: SFSpeechAudioBufferRecognitionRequest?, haptics: Bool = false) throws {
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try session.setCategory(.record, mode: .measurement)
         try? session.setAllowHapticsAndSystemSoundsDuringRecording(haptics)
         try session.setActive(true, options: .notifyOthersOnDeactivation)
 

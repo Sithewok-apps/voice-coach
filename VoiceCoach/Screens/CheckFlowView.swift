@@ -189,10 +189,11 @@ struct CheckFlowView: View {
         // Worked out before the take is saved, while the schedule still belongs to this take.
         let shown = Curveballs.shown(curveballs, duration: recording.duration)
         let oneTake = stakes.oneTake
+        let script = piece?.kind == .read ? piece?.text : nil
         stage = .analyzing
         autoStarts = false
         Task {
-            switch await Analyzer.analyzeInBackground(recording) {
+            switch await Analyzer.analyzeInBackground(recording, script: script) {
             case .success(let analysis):
                 var kept = TakeExtras(oneTake: oneTake, curveballs: shown)
                 if !shown.isEmpty {

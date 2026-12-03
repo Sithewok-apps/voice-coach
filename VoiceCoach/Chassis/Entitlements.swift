@@ -113,6 +113,8 @@ final class Entitlements: ObservableObject {
         defer { buying = false }
         do {
             try await AppStore.sync()
+        } catch StoreKitError.userCancelled {
+            return
         } catch {
             message = error.localizedDescription
             return

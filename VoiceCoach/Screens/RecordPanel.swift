@@ -108,6 +108,7 @@ struct RecordPanel: View {
             countdownTask?.cancel()
             recorder.cancel()
             camera.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
         }
         .onChange(of: scenePhase) {
             // Recording can't continue in the background, so drop the take cleanly.
@@ -115,6 +116,7 @@ struct RecordPanel: View {
             countdownTask?.cancel()
             countdownLeft = nil
             recorder.cancel()
+            UIApplication.shared.isIdleTimerDisabled = false
             fallThrough()
         }
         .onChange(of: recorder.elapsed) {
@@ -187,6 +189,8 @@ struct RecordPanel: View {
         recorder.onFinish = onRecording
         recorder.allowsHaptics = !curveballs.isEmpty
         if locked { onLockChange(true) }
+        // A take has no touches in it, so the screen must not dim or lock part-way through.
+        UIApplication.shared.isIdleTimerDisabled = true
         countdownTask = Task {
             var left = countdown
             while left > 0 {
@@ -196,6 +200,7 @@ struct RecordPanel: View {
                 left -= 1
             }
             countdownLeft = nil
+            guard !Task.isCancelled else { return }
             await recorder.start(maxSeconds: maxSeconds)
         }
     }
@@ -204,13 +209,18 @@ struct RecordPanel: View {
         switch recorder.phase {
         case .starting:
             levels = []
+            UIApplication.shared.isIdleTimerDisabled = true
             if mirror { camera.start() }
         case .recording:
-            break
+            UIApplication.shared.isIdleTimerDisabled = true
         case .failed, .microphoneDenied:
             camera.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
             fallThrough()
-        case .idle, .finishing:
+        case .idle:
+            camera.stop()
+            UIApplication.shared.isIdleTimerDisabled = false
+        case .finishing:
             camera.stop()
         }
     }

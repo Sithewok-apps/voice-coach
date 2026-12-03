@@ -59,6 +59,7 @@ enum Composure {
     static let window = 4.0
     static let minimumWords = 4
     static let paceChange = 0.25
+    static let minimumWordChange = 3
     static let pauseFrom = 1.2
     static let freezeFrom = 2.0
     static let levelChangeDB = 3.0
@@ -94,6 +95,10 @@ enum Composure {
         let t = card.time
         let countBefore = wordCount(words, from: t - window, to: t)
         guard countBefore >= minimumWords else { return nil }
+        // Words that stop before the card is over mean the transcript was cut short, not that the
+        // speaker froze: leave this card to the sound.
+        guard let lastWord = words.last, lastWord.end >= t + window else { return nil }
+        let countAfter = wordCount(words, from: t, to: t + window)
         let before = pace(words, from: t - window, to: t)
         let after = pace(words, from: t, to: t + window)
 
@@ -114,8 +119,10 @@ enum Composure {
 
         let ratio = before > 0 ? after / before : 1
         var outcome = ComposureResult.Outcome.steady
-        if ratio >= 1 + paceChange { outcome = .spedUp }
-        if ratio <= 1 - paceChange { outcome = .slowedDown }
+        // A window this short holds few words, so one word more or less must not change the verdict.
+        let clearChange = abs(countAfter - countBefore) >= minimumWordChange
+        if clearChange, ratio >= 1 + paceChange { outcome = .spedUp }
+        if clearChange, ratio <= 1 - paceChange { outcome = .slowedDown }
         var recovery: Double?
         if outcome != .steady {
             var start = t + 1

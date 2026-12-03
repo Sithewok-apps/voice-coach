@@ -53,7 +53,7 @@ final class SpeechSession: @unchecked Sendable {
     /// Returns a session, or nil with a reason the user can read.
     static func make(authorized: Bool, locale: Locale) -> (session: SpeechSession?, note: String?) {
         guard authorized else {
-            return (nil, "Speech recognition is turned off for Voice Score. You can turn it on in Settings.")
+            return (nil, "Speech recognition is turned off for Stage Fright. You can turn it on in Settings.")
         }
         guard let recognizer = SFSpeechRecognizer(locale: locale), recognizer.isAvailable else {
             return (nil, "Speech recognition isn't available on this iPhone right now.")
