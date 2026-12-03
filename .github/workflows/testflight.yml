@@ -1,0 +1,18 @@
+name: TestFlight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [testflight]   # pushing main to the testflight branch starts a TestFlight build
+
+jobs:
+  ship:
+    uses: Sithewok-apps/ios-pipeline/.github/workflows/testflight.yml@main
+    with:
+      app_identifier: com.sithewok.voicecoach
+      app_name: Voice Score
+      xcode_project: VoiceCoach.xcodeproj
+      scheme: VoiceCoach
+      target: VoiceCoach
+      generate_command: brew install xcodegen && xcodegen generate
+    secrets: inherit
