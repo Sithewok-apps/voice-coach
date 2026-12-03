@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Recording a take: choose what to say, record, wait for the pressing, see the print.
+/// Recording a take: choose what to say (or press a piece from the Library), record, wait for the
+/// pressing, see the print.
 /// The recording pages are always the dark studio; the result follows the phone's appearance.
 @MainActor
 struct CheckFlowView: View {
@@ -15,6 +16,9 @@ struct CheckFlowView: View {
         case analyzing
         case result(Analysis)
     }
+
+    /// A piece from the Library to press. Nil in the Studio, where the app picks what to say.
+    var piece: Piece? = nil
 
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var streak: Streak
@@ -39,6 +43,8 @@ struct CheckFlowView: View {
         }
     }
 
+    private var takeLabel: String { "Take \(LabelText.number(history.entries.count + 1))" }
+
     private var showingResult: Bool {
         if case .result = stage { return true }
         return false
@@ -49,9 +55,15 @@ struct CheckFlowView: View {
             Group {
                 switch stage {
                 case .record:
-                    recordPage
-                        .studioBackground(centerY: 0.3)
-                        .environment(\.colorScheme, .dark)
+                    Group {
+                        if let piece {
+                            PieceRecordPage(piece: piece, label: takeLabel) { recording in handle(recording) }
+                        } else {
+                            recordPage
+                        }
+                    }
+                    .studioBackground(centerY: 0.3)
+                    .environment(\.colorScheme, .dark)
                 case .analyzing:
                     ProgressView {
                         Text("Pressing your print…").capsLabel(color: palette.soft)
@@ -98,7 +110,7 @@ struct CheckFlowView: View {
                     .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
                 RecordPanel(
                     maxSeconds: Recorder.hardLimit,
-                    label: "Take \(LabelText.number(history.entries.count + 1))",
+                    label: takeLabel,
                     script: script,
                     stopHint: "Tap to press"
                 ) { recording in handle(recording) }
@@ -115,7 +127,7 @@ struct CheckFlowView: View {
         Task {
             switch await Analyzer.analyzeInBackground(recording) {
             case .success(let analysis):
-                let entry = history.add(analysis)
+                let entry = history.add(analysis, piece: piece?.id)
                 // The sound is kept on the phone for "Before and after"; older audio is cleared out.
                 TakeAudio.keepInBackground(samples: recording.samples, sampleRate: recording.sampleRate, id: entry.id, dropping: history.audioLeavers)
                 streak.markToday()

@@ -8,15 +8,16 @@ struct LegalLinks {
     let support: URL
 }
 
-/// What an app supplies to show the paywall: a headline, a few honest benefit lines and its legal links.
+/// What an app supplies to show the paywall: a headline, a few honest lines on what the purchase
+/// opens, and its legal links.
 struct PaywallConfig {
     let title: String
     let benefits: [String]
     let links: LegalLinks
 }
 
-/// Generic paywall for three plans: a pass that ends by itself, a subscription and a lifetime purchase.
-/// Names and prices come from the App Store products; the terms under each are spelled out in full.
+/// Generic paywall for one purchase: what you get, the price as the App Store states it, the buy
+/// button, Restore and the legal links. It closes by itself once the purchase is owned.
 @MainActor
 struct PaywallView: View {
     let config: PaywallConfig
@@ -24,36 +25,21 @@ struct PaywallView: View {
     @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
-    @State private var selectedID: String?
 
     private var palette: Palette { Theme.palette(for: colorScheme) }
-    private var catalog: ProductCatalog { entitlements.catalog }
-
-    /// The chosen plan. Until the customer picks one, the lifetime purchase when it is on offer.
-    private var selected: Product? {
-        let offers = entitlements.offers
-        if let picked = offers.first(where: { $0.id == selectedID }) { return picked }
-        return offers.first(where: { $0.id == catalog.lifetime }) ?? offers.first
-    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Three ways to get Pro").capsLabel(tracking: 3)
+                VStack(alignment: .leading, spacing: 22) {
+                    Text("One price · no subscription").capsLabel(tracking: 3)
                     Text(config.title)
                         .displayFont(.largeTitle)
                         .foregroundStyle(palette.text)
                         .accessibilityAddTraits(.isHeader)
                     benefits
-                    if let status = PlanText.status(entitlements.plan, catalog: catalog) {
-                        Text(status)
-                            .font(Theme.body(16, relativeTo: .callout, semibold: true))
-                            .foregroundStyle(palette.text)
-                            .themeCard()
-                    }
-                    plans
-                    Button("Restore purchases") { Task { await entitlements.restore() } }
+                    offer
+                    Button("Restore purchase") { Task { await entitlements.restore() } }
                         .buttonStyle(.voiceQuiet)
                         .disabled(entitlements.buying)
                     legal
@@ -62,12 +48,14 @@ struct PaywallView: View {
             }
             .pageBackground()
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button(entitlements.isPro ? "Close" : "Not now") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(entitlements.isPro ? "Close" : "Not now") { dismiss() }
+                }
             }
-            .task { await entitlements.loadProducts() }
-            // Closes once a purchase or a restore changes the plan. Clearing the message means no
+            .task { await entitlements.loadProduct() }
+            // Closes once a purchase or a restore unlocks the app. Clearing the message means no
             // stale alert shows up over the next screen.
-            .onChange(of: entitlements.plan) {
+            .onChange(of: entitlements.isPro) {
                 if entitlements.isPro {
                     entitlements.message = nil
                     dismiss()
@@ -98,108 +86,94 @@ struct PaywallView: View {
         }
     }
 
-    /// The plans on offer and the buy button, or why there are none.
+    /// The price and the buy button; or a calm wait while the price loads; or, once owned, a thank-you.
     @ViewBuilder
-    private var plans: some View {
-        if entitlements.plan == .lifetime {
-            EmptyView()
-        } else if entitlements.products.isEmpty {
-            unavailable
+    private var offer: some View {
+        if entitlements.isPro {
+            Text("You own this. Everything is unlocked.")
+                .font(Theme.body(17, semibold: true))
+                .foregroundStyle(palette.text)
+                .themeCard(selected: true)
+        } else if let product = entitlements.product {
+            priceCard(product)
+            buyButton(product)
         } else {
-            ForEach(entitlements.offers, id: \.id) { product in
-                productCard(product)
-            }
-            if let product = selected { buyButton(product) }
+            waiting
         }
     }
 
-    private func terms(_ product: Product) -> String {
-        guard let kind = catalog.kind(of: product.id) else { return "" }
-        return PlanText.terms(kind, product: product, catalog: catalog)
-    }
-
-    private func productCard(_ product: Product) -> some View {
-        let isSelected = product.id == selected?.id
-        let highlighted = product.id == catalog.lifetime
-        return Button {
-            selectedID = product.id
-        } label: {
+    /// The price in wide lettering with the terms under it, and a red "pay once" stamp.
+    private func priceCard(_ product: Product) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 5) {
-                    if highlighted {
-                        Text("Yours forever")
-                            .capsLabel(size: 10, tracking: 2, bold: true, color: palette.onAccent)
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(palette.accent)
-                    }
-                    Text(product.displayName)
-                        .font(Theme.display(15, relativeTo: .headline))
-                        .foregroundStyle(palette.text)
-                    Text(SubscriptionText.priceLine(product))
-                        .font(Theme.body(17, semibold: true))
-                        .foregroundStyle(palette.text)
-                    Text(terms(product))
-                        .font(Theme.body(15, relativeTo: .subheadline))
-                        .foregroundStyle(palette.soft)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer()
-                Rectangle()
-                    .fill(isSelected ? palette.accent : Color.clear)
-                    .frame(width: 18, height: 18)
-                    .overlay(Rectangle().strokeBorder(isSelected ? palette.accent : palette.muted, lineWidth: 2))
+                Text(product.displayName).capsLabel(bold: true, color: palette.text)
+                Spacer(minLength: 8)
+                Text("Pay once")
+                    .capsLabel(size: 11, tracking: 2, bold: true, color: palette.redText)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .overlay(Rectangle().strokeBorder(palette.redText, lineWidth: 2))
+                    .rotationEffect(.degrees(-5))
                     .accessibilityHidden(true)
             }
-            .themeCard(selected: isSelected)
+            Text(product.displayPrice)
+                .font(Theme.display(44, relativeTo: .largeTitle))
+                .foregroundStyle(palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .accessibilityHidden(true)
+            Text("\(product.displayPrice) once. Yours forever. No subscription.")
+                .font(Theme.body(17, semibold: true))
+                .foregroundStyle(palette.text)
+                .fixedSize(horizontal: false, vertical: true)
+            if product.isFamilyShareable {
+                Text("Works with Family Sharing: one purchase covers your family group.")
+                    .font(Theme.body(15, relativeTo: .subheadline))
+                    .foregroundStyle(palette.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .themeCard(selected: true)
     }
 
     private func buyButton(_ product: Product) -> some View {
-        let label: String = catalog.kind(of: product.id).map { PlanText.action($0, product: product, catalog: catalog) } ?? product.displayPrice
-        return VStack(spacing: 10) {
-            Button {
-                Task { await entitlements.buy(product) }
-            } label: {
-                if entitlements.buying {
-                    ProgressView().tint(palette.onAccent)
-                } else {
-                    Text(label)
-                }
+        Button {
+            Task { await entitlements.buy() }
+        } label: {
+            if entitlements.buying {
+                ProgressView().tint(palette.onAccent)
+            } else {
+                Text("Unlock for \(product.displayPrice)")
             }
-            .buttonStyle(.voicePrimary)
-            .disabled(entitlements.buying)
-            Text(terms(product))
-                .font(Theme.body(14, relativeTo: .footnote))
-                .foregroundStyle(palette.text)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
         }
+        .buttonStyle(.voicePrimary)
+        .disabled(entitlements.buying)
     }
 
-    private var unavailable: some View {
-        VStack(alignment: .leading, spacing: 10) {
+    /// Shown until the App Store has sent the price. Nothing can be bought without it.
+    private var waiting: some View {
+        VStack(alignment: .leading, spacing: 12) {
             if entitlements.loading {
                 HStack(spacing: 10) {
                     ProgressView().tint(palette.accent)
-                    Text("Loading the plans…")
+                    Text("Fetching the price from the App Store…")
                 }
             } else {
-                Text("The plans aren't available right now. Check your connection and try again.")
-                Button("Try again") { Task { await entitlements.loadProducts() } }
+                Text("The price hasn't arrived from the App Store yet. Check your connection and try again. Everything that is free keeps working in the meantime.")
+                    .fixedSize(horizontal: false, vertical: true)
+                Button("Try again") { Task { await entitlements.loadProduct() } }
                     .buttonStyle(.voiceQuiet)
             }
         }
         .font(Theme.body(17))
         .foregroundStyle(palette.soft)
+        .themeCard()
     }
 
     /// The small print and the two legal links. Kept at full contrast so it is easy to read.
     private var legal: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Payment is charged to your Apple Account when you confirm. The \(catalog.passDays)-day pass ends by itself and is never renewed. The \(catalog.subscriptionName) plan renews automatically at the price shown, for the same length each time, until you cancel at least 24 hours before the end of the current period. Cancel anytime in the Settings app: tap your name, then Subscriptions. Lifetime is a single payment with nothing to cancel. If you buy lifetime while the \(catalog.subscriptionName) plan is running, cancel that plan yourself; it does not stop by itself.")
+            Text("Payment is charged to your Apple Account when you confirm. It is a single payment: nothing renews and there is nothing to cancel. Restore brings the purchase back on any iPhone signed in to the same Apple Account.")
                 .font(Theme.body(14, relativeTo: .footnote))
                 .lineSpacing(2)
                 .foregroundStyle(palette.text)

@@ -3,16 +3,9 @@ import Foundation
 /// Everything specific to this app that the generic chassis needs: product IDs, links and copy.
 enum AppConfig {
     static let appName = "Voice Score"
-    /// The three products, set up in App Store Connect with exactly these types:
-    /// the week pass as a NON-RENEWING subscription, monthly as an auto-renewable subscription
-    /// (no introductory offer), lifetime as a non-consumable.
-    static let products = ProductCatalog(
-        pass: "com.sithewok.voicecoach.weekpass",
-        passDays: 7,
-        subscription: "com.sithewok.voicecoach.monthly",
-        subscriptionName: "monthly",
-        lifetime: "com.sithewok.voicecoach.lifetime"
-    )
+    /// The one purchase, set up in App Store Connect as a NON-CONSUMABLE (Family Sharing turned on).
+    /// It is bought once and unlocks everything for good.
+    static let unlockProductID = "com.sithewok.voicecoach.unlock"
 
     static let links = LegalLinks(
         privacy: url("https://github.com/Sithewok-apps/voice-coach/blob/main/PRIVACY.md"),
@@ -21,16 +14,31 @@ enum AppConfig {
     )
 
     static let paywall = PaywallConfig(
-        title: "Voice Score Pro",
+        title: "Unlock everything",
         benefits: [
             "All five sub-scores on every take, with a plain tip for each weak spot",
             "Your words, marked up: fillers, rushed stretches and pauses",
-            "Practice that follows your last take, plus the 21-day Foundations plan",
+            libraryLine,
+            practiceLine,
             "Before and after: your first take against your latest, to see and to hear",
             "Your wall of prints: every take you have pressed"
         ],
         links: links
     )
+
+    /// Counts the pieces that are really in this build, so the line can't overstate them.
+    private static var libraryLine: String {
+        let pieces = Library.pieceCount
+        let albums = Library.collections.count
+        guard pieces > 0, albums > 1 else { return "The whole Library of pieces to read aloud and to answer" }
+        return "The whole Library: all \(pieces) pieces in \(albums) collections"
+    }
+
+    /// Lessons are only promised when this build carries more of them than the free ones.
+    private static var practiceLine: String {
+        let rest = "ractice that follows your last take, and the 21-day Foundations plan"
+        return Lessons.all.count > Lessons.freeCount ? "Every lesson, p" + rest : "P" + rest
+    }
 
     static let onboarding = OnboardingConfig(
         welcomeTitle: "What does your voice look like?",

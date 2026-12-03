@@ -15,6 +15,8 @@ struct RecordPanel: View {
     var stopHint: String = "Tap to finish"
     /// True gives the panel its own dark block, for screens that are not the studio.
     var boxed = false
+    /// The height of the ribbons. Nil uses the usual height for the kind of panel.
+    var ribbonHeight: CGFloat? = nil
     let onRecording: (Recording) -> Void
 
     @StateObject private var recorder = Recorder()
@@ -46,7 +48,7 @@ struct RecordPanel: View {
                     .accessibilityHidden(true)
             }
             RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
-                .frame(height: boxed ? 150 : 200)
+                .frame(height: ribbonHeight ?? (boxed ? 150 : 200))
                 .opacity(isRecording ? 1 : 0.35)
             if let script {
                 Text(script)
