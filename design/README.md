@@ -32,3 +32,6 @@ The same person reading the same passage should get a recognisably similar print
 
 ## "The Room" concept (`the-room.png`, `make8.js`): being watched
 A drawn audience of eyes that reacts to the speaker: eyes look away or droop when delivery goes flat, rushed or filler-heavy, and come back when it improves. Optional front-camera mirror and, later, eye-contact tracking. Concept only; not scheduled before the first test build. Reactions must follow real measurements, with a short delay so they don't flicker.
+
+## Name and scope (owner, 2026-12-04)
+The app is to be called **Stage Fright** (availability still to be confirmed: Apple's check when the app record is created, then a trademark search). The first release is to be fully featured (weeks, not days): everything built so far plus One Take, Surprise Topic, curveball cards, Mirror mode, Tough Crowd with the owner's recorded voices, record-your-own crowd, the voice games and The Room (wall of AI faces). Logo directions in `stage-fright-logos.png` (`logo.js`): A spotlight, B curtain, C the shakes. Theme to be reworked for the new name; the owner wants a nice logo and a unique, attractive interface.
