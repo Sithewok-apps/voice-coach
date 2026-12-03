@@ -88,34 +88,44 @@ enum Analyzer {
             skipNote: notes.isEmpty ? nil : notes.joined(separator: " "),
             measures: measures,
             duration: recording.duration,
-            voiceprint: VoiceprintData.make(track: track, levels: levels, measures: measures, scores: scores, shape: shape)
+            voiceprint: VoiceprintData.make(track: track, levels: levels, measures: measures, scores: scores, shape: shape),
+            spoken: TakeWords.make(words: recording.words, note: recording.transcriptNote)
         ))
     }
 
     /// Lower-case words with punctuation removed. A recogniser segment can hold more than one word.
     static func words(in spoken: [SpokenWord]) -> [String] {
         var out: [String] = []
-        for word in spoken {
-            let pieces = word.text.lowercased().split(whereSeparator: { !($0.isLetter || $0.isNumber || $0 == "'" || $0 == "’") })
-            out.append(contentsOf: pieces.map { String($0) })
-        }
+        for word in spoken { out.append(contentsOf: tokens(of: word.text)) }
         return out
+    }
+
+    /// The lower-case words in one piece of recognised text, with punctuation removed.
+    static func tokens(of text: String) -> [String] {
+        let pieces = text.lowercased().split(whereSeparator: { !($0.isLetter || $0.isNumber || $0 == "'" || $0 == "’") })
+        return pieces.map { String($0) }
     }
 
     /// Counts filler words and two-word filler phrases. A word is counted once.
     static func countFillers(_ tokens: [String]) -> Int {
-        var count = 0
+        fillerRanges(tokens).count
+    }
+
+    /// Where the fillers are: one range of token positions per filler word or two-word phrase.
+    /// The marked-up view uses the same ranges, so it highlights exactly what was counted.
+    static func fillerRanges(_ tokens: [String]) -> [Range<Int>] {
+        var found: [Range<Int>] = []
         var index = 0
         while index < tokens.count {
             if index + 1 < tokens.count, fillerPhrases.contains([tokens[index], tokens[index + 1]]) {
-                count += 1
+                found.append(index..<(index + 2))
                 index += 2
             } else {
-                if fillerWords.contains(tokens[index]) { count += 1 }
+                if fillerWords.contains(tokens[index]) { found.append(index..<(index + 1)) }
                 index += 1
             }
         }
-        return count
+        return found
     }
 
     /// Mean confidence over the words that have one. Nil when the recogniser reported none.

@@ -102,7 +102,7 @@ struct CheckFlowView: View {
                     script: script,
                     stopHint: "Tap to press"
                 ) { recording in handle(recording) }
-                Text("Your take is measured on this iPhone. The recording isn't saved and never leaves the phone.")
+                Text("Your take is measured on this iPhone. The recording is kept on this iPhone only, so you can play it back later, and never leaves it. You can delete recordings in Settings.")
                     .font(Theme.body(13, relativeTo: .footnote))
                     .foregroundStyle(palette.muted)
             }
@@ -115,7 +115,9 @@ struct CheckFlowView: View {
         Task {
             switch await Analyzer.analyzeInBackground(recording) {
             case .success(let analysis):
-                history.add(analysis)
+                let entry = history.add(analysis)
+                // The sound is kept on the phone for "Before and after"; older audio is cleared out.
+                TakeAudio.keepInBackground(samples: recording.samples, sampleRate: recording.sampleRate, id: entry.id, dropping: history.audioLeavers)
                 streak.markToday()
                 pressedAt = Date()
                 systemScheme = Theme.systemScheme()

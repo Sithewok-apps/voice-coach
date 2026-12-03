@@ -111,6 +111,9 @@ struct Analysis: Sendable, Equatable {
     let duration: Double
     /// What the voiceprint drawing is made from.
     let voiceprint: VoiceprintData
+    /// The words of the take with their timing, for the marked-up view. Nil for a take saved before
+    /// words were kept.
+    let spoken: TakeWords?
 
     /// Measured scores, in the fixed display order.
     var available: [Metric] { Metric.allCases.filter { scores[$0] != nil } }

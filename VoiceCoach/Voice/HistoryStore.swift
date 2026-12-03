@@ -1,7 +1,7 @@
 import Foundation
 
-/// What is kept of a take besides its scores, so its print and result can be shown again.
-/// Numbers only: no audio and no transcript.
+/// What is kept of a take besides its scores, so its print and result can be shown again:
+/// measurements, and the recognised words with their timing. The audio is a separate file (`TakeAudio`).
 struct SavedTake: Codable, Equatable {
     /// `VoiceType` raw value at the time of the take. Kept as text so a type that is renamed or
     /// removed later still decodes (see `VoiceType.init(saved:)`).
@@ -9,9 +9,11 @@ struct SavedTake: Codable, Equatable {
     let voiceprint: VoiceprintData
     let measures: Measures
     let skipNote: String?
+    /// Nil for takes saved before words were kept. Optional, so those takes still decode.
+    let spoken: TakeWords?
 }
 
-/// One saved take. Only numbers are kept: no audio and no transcript.
+/// One saved take: its scores, and what is needed to show its result again.
 struct HistoryEntry: Codable, Identifiable, Equatable {
     let id: UUID
     let date: Date
@@ -38,7 +40,7 @@ struct HistoryEntry: Codable, Identifiable, Equatable {
         for metric in Metric.allCases {
             if let score = scores[metric.rawValue] { measured[metric] = score }
         }
-        return Analysis(total: total, scores: measured, skipNote: take.skipNote, measures: take.measures, duration: duration, voiceprint: take.voiceprint)
+        return Analysis(total: total, scores: measured, skipNote: take.skipNote, measures: take.measures, duration: duration, voiceprint: take.voiceprint, spoken: take.spoken)
     }
 }
 
@@ -78,14 +80,25 @@ final class HistoryStore: ObservableObject {
         (entries.firstIndex { $0.id == entry.id } ?? -1) + 1
     }
 
-    func add(_ analysis: Analysis, date: Date = Date()) {
+    /// Saves a take and returns its entry (its `id` names the take's audio file).
+    @discardableResult
+    func add(_ analysis: Analysis, date: Date = Date()) -> HistoryEntry {
         var scores: [String: Int] = [:]
         for metric in analysis.available {
             if let score = analysis.scores[metric] { scores[metric.rawValue] = score }
         }
-        let take = SavedTake(type: analysis.voiceType.rawValue, voiceprint: analysis.voiceprint, measures: analysis.measures, skipNote: analysis.skipNote)
-        entries.append(HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration, take: take))
+        let take = SavedTake(type: analysis.voiceType.rawValue, voiceprint: analysis.voiceprint, measures: analysis.measures, skipNote: analysis.skipNote, spoken: analysis.spoken)
+        let entry = HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration, take: take)
+        entries.append(entry)
         save()
+        return entry
+    }
+
+    /// The takes whose audio is no longer kept: every take except the first one (kept for good) and
+    /// the most recent `TakeAudio.keepLatest`. Their prints, words and scores stay.
+    var audioLeavers: [UUID] {
+        guard entries.count > TakeAudio.keepLatest + 1 else { return [] }
+        return entries.dropFirst().dropLast(TakeAudio.keepLatest).map { $0.id }
     }
 
     private func load() {

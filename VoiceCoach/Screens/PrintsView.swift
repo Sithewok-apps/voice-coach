@@ -10,6 +10,7 @@ struct PrintsView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var showPaywall = false
     @State private var opened: HistoryEntry?
+    @State private var showBeforeAfter = false
 
     static let shownAtMost = 30
 
@@ -34,6 +35,7 @@ struct PrintsView: View {
                     empty
                 } else if entitlements.isPro {
                     headline
+                    beforeAfterButton
                     wall(recent)
                     if history.entries.count > Self.shownAtMost {
                         Text("Showing the latest \(Self.shownAtMost)").capsLabel(size: 11, tracking: 2, color: palette.muted)
@@ -54,6 +56,29 @@ struct PrintsView: View {
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(item: $opened) { entry in
             SavedResultView(entry: entry, number: history.number(of: entry))
+        }
+        .sheet(isPresented: $showBeforeAfter) { BeforeAfterView() }
+    }
+
+    /// The way in to "Before and after", once the first and the latest take are on different days.
+    /// It is part of Pro: on the free plan the button opens the plans.
+    @ViewBuilder
+    private var beforeAfterButton: some View {
+        if BeforeAfter.pair(history.entries) != nil {
+            Button {
+                if entitlements.isPro {
+                    showBeforeAfter = true
+                } else {
+                    showPaywall = true
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text("Before and after")
+                    Image(systemName: "arrow.right")
+                }
+            }
+            .buttonStyle(.voiceQuiet)
+            .accessibilityHint(entitlements.isPro ? "Your first take against your latest" : "Part of Pro. Opens Pro options")
         }
     }
 
@@ -112,9 +137,10 @@ struct PrintsView: View {
             if let latest = history.latest {
                 wall([latest])
             }
-            Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "take" : "takes"). The full wall of prints and your score history are part of Pro.")
+            Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "take" : "takes"). The full wall of prints, your score history and Before and after are part of Pro.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.soft)
+            beforeAfterButton
             Button("See Pro options") { showPaywall = true }
                 .buttonStyle(.voiceQuiet)
         }

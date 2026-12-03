@@ -41,8 +41,8 @@ targets:
           - SpaceGrotesk-Regular.ttf
           - SpaceGrotesk-SemiBold.ttf
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSMicrophoneUsageDescription: Voice Score records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed on this iPhone and is not saved or sent anywhere.
-        NSSpeechRecognitionUsageDescription: Voice Score turns your recording into text on this iPhone to count your words per minute and filler words. Your audio is never sent to a server.
+        NSMicrophoneUsageDescription: Voice Score records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
+        NSSpeechRecognitionUsageDescription: Voice Score turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
 schemes:
   VoiceCoach:
     build:

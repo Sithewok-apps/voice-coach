@@ -23,6 +23,7 @@ struct ResultView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showPaywall = false
     @State private var showShare = false
+    @State private var showMarkup = false
     @State private var stamped = false
 
     private var palette: Palette { Theme.palette(for: colorScheme) }
@@ -67,6 +68,16 @@ struct ResultView: View {
                     .buttonStyle(.voiceQuiet)
                     .frame(maxWidth: 150)
                 }
+                Button {
+                    showMarkup = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Text("Your words, marked up")
+                        Image(systemName: "arrow.right")
+                    }
+                }
+                .buttonStyle(.voiceQuiet)
+                .accessibilityHint("Shows what you said with fillers, rushed stretches and pauses marked")
                 ResultNotes(analysis: analysis, voiceType: voiceType, visible: visible, locked: locked, tips: tips, showsGrowthTip: entitlements.isPro, palette: palette) {
                     showPaywall = true
                 }
@@ -79,6 +90,9 @@ struct ResultView: View {
         }
         .pageBackground(glow: voiceType.ink.nightGlow)
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
+        .sheet(isPresented: $showMarkup) {
+            MarkedUpView(spoken: analysis.spoken, number: number, date: date)
+        }
         .sheet(isPresented: $showShare) {
             SharePrintView(total: analysis.total, voiceType: voiceType, voiceprint: analysis.voiceprint, initial: finish)
         }

@@ -1,6 +1,61 @@
 # Build notes — Voice Score (working name "Voiceprint", not confirmed)
 
-Written on Linux with **no Swift compiler**. Version 1 and the second pass (review fixes) compiled on CI. The third pass below (the "your voice, pressed" restyle) has **not** been compiled or run on a device yet.
+Written on Linux with **no Swift compiler**. Version 1 and the second pass compiled on CI; the third pass (the "pressed" restyle) is the commit this pass started from. The fourth pass below has **not** been compiled or run on a device.
+
+## Fourth pass: marked-up words, adaptive practice, before and after, new pricing (2026-12-03) — not compiled yet
+
+**Products for App Store Connect** (IDs in `AppConfig.products`; the types must be exactly these)
+| Product ID | Type | Price | Notes |
+|---|---|---|---|
+| `com.sithewok.voicecoach.weekpass` | **Non-renewing subscription** | $4.99 | Pro for 7 days from `purchaseDate`; the app computes the end |
+| `com.sithewok.voicecoach.monthly` | **Auto-renewable subscription**, 1 month | $9.99 | No introductory offer (the paywall no longer describes one) |
+| `com.sithewok.voicecoach.lifetime` | **Non-consumable** | $49.99 | Highlighted, chosen by default |
+The old `…weekly` and `…yearly` IDs are gone from the code.
+
+**Pricing (`Chassis/`)**
+- `ProPlan.swift` (new): `ProductCatalog` (the three IDs, `passDays`, `subscriptionName`), `PlanKind`, `ProPlan` (`free / pass(until:) / subscription / lifetime`), `PlanText` (all plan wording).
+- `Entitlements.swift`: `isPro` is now computed from `plan`. `refresh()` reads lifetime and the running subscription from `Transaction.currentEntitlements`, and every pass from `Transaction.all` (also from `currentEntitlements`): revoked ones ignored, end = purchase date + 7 × 24 h, latest end wins. Priority lifetime > monthly > pass. A task sleeps until the running pass ends and refreshes; `RootView` refreshes whenever the scene becomes active. `canBuy`: the pass only on the free plan with no subscription running; monthly unless it is running or lifetime is owned; lifetime until owned. `buy` refreshes first and refuses what is not on offer. `restore()` = `AppStore.sync()` + `refresh()`, with a message that names the plan (or says when the last pass ended).
+- `PaywallView.swift`: three cards with name and price from the `Product` and the terms spelled out ("7 days. Ends automatically. No renewal." / "Renews every month until you cancel. Cancel anytime in Settings.", period read from the product / "One payment. Yours forever."), Restore, Terms, Privacy. It closes when the plan changes (no longer on first appearance, so a pass or monthly holder can open it to upgrade). `RootView` skips the first-run paywall for someone who already has Pro.
+- `SettingsView.swift`: plan name, a pass's end date and time, "See the other plans" unless lifetime, a warning when lifetime is owned while monthly still renews, and an `extra` section slot (used for Recordings).
+- `SubscriptionText.swift`: trial and introductory-offer wording removed; `renewalLine` added.
+
+**Your words, marked up**
+- `Voice/TakeWords.swift` (new): `TimedWord` (text, start, duration from `SFTranscriptionSegment`, rounded to 10 ms) and `TakeWords` (words, or a note saying why recognition did not run). Saved in `SavedTake.spoken` and carried on `Analysis.spoken`. Old takes decode with `spoken == nil` (optional field, synthesised `Codable`). About 4 KB more per take in `history.json`.
+- `Voice/Markup.swift` (new, pure): fillers from `Analyzer.fillerRanges` (the same rule as the Fillers score, so the highlight matches the count); pauses = gaps between one word's end and the next word's start: ≥ 0.4 s shown, ≤ 1.5 s "useful", > 2.5 s "freeze", in between shown in grey; rushed = any run of 12 words at ≥ 190 wpm, or at ≥ 1.4 × the take's own average and ≥ 150 wpm. If the words have no usable timing (a partial result can report every word at 0 s) only fillers are marked and the screen says so.
+- `Screens/MarkedUpView.swift`, `MarkupParts.swift` (new): three counts, legend, the text as one `AttributedString`. Free plan: two lines (`lineLimit(2)`), counts as "—", then a locked panel that opens the plans. Opened from a button on every result (fresh or from the wall).
+
+**Practice that adapts**
+- `Voice/AdaptivePlan.swift` (new, pure): weakest sub-score of the latest take (ties: fixed `Metric` order) → breathing plus three `DrillKit` drills for it; texts rotate by calendar day; the reason line is built from the metric and score. Drill ids are `foryou-YYYYMMDD-metric-n`, day number 0, so they never advance Foundations. Target for drills on the focus metric: last score + 10, rounded down to 5, kept within 60…85; other drills 70.
+- `Screens/PracticeView.swift` (rewritten), `PracticeCards.swift` (new): a FOR YOU / FOUNDATIONS switch. Pro starts on For you (falls back to the Foundations day, and says so, when there is no take); the free plan starts on Foundations (day 1 free, as before) and sees a locked card under For you.
+
+**Before and after**
+- `Voice/TakeAudio.swift` (new): each take's samples are written off the main thread as AAC `.m4a`, mono, at the microphone's sample rate, asking for 40 kbps (then 48, 32, then the encoder's default), into `Application Support/Recordings/<take id>.m4a`. The folder is created with `FileProtectionType.complete` and excluded from backups. Kept: the first take and the latest 30 (`HistoryStore.audioLeavers` lists the rest, deleted after each save). Audio is saved for free users too, so a later upgrade has a real "before".
+- `Voice/TakePlayer.swift` (new): `AVAudioPlayer`, `.playback` session only while playing, stops on interruption, on headphones being unplugged, on leaving the screen and when the app leaves the foreground. End of playback is noticed by a 0.2 s loop (no delegate, so no `NSObject` subclass on the main actor).
+- `Screens/BeforeAfterView.swift` (new): first take against latest (from the Prints tab once they are on different days; free plan → plans), two `PrintCard`s, play/stop under each or "No recording is kept for this take", score and sub-score changes as plain numbers.
+- `Screens/RecordingsSettings.swift` (new): count, "Delete all recordings" with a confirmation, one-line privacy note. `PRIVACY.md`, the microphone and speech usage strings in `project.yml`, the line under the record panel and `APP_STORE.md` now say recordings and words are kept on the device.
+
+**Lines most likely to fail compiling (fourth pass)**
+- `Screens/MarkupParts.swift:24-40` — `AttributedString` scoped attributes (`part.swiftUI.foregroundColor / backgroundColor / font / underlineStyle = Text.LineStyle.single`). Fallback: drop `.swiftUI` or build the text from `Text + Text`.
+- `Chassis/Entitlements.swift:75,83` — `for await … in Transaction.currentEntitlements` / `Transaction.all` with `guard case .verified(let t) = result, … else { continue }`; `:121` `Task.sleep` for the pass expiry.
+- `Voice/TakeAudio.swift:104-112` — `[String: Any]` settings with `kAudioFormatMPEG4AAC`, `AVAudioFile(forWriting:settings:commonFormat:interleaved:)`; `:62` `(try? moveItem) != nil`; `:89-95` `createDirectory(attributes:)`, `URLResourceValues.isExcludedFromBackup` on a `var` URL.
+- `Screens/PracticeCards.swift:5` — `@ViewBuilder let content: () -> Content` on a stored property; `Screens/PracticeView.swift:32,36,121` — `Binding(get:set:)` built inline for `SquareSwitch`, a `switch` in the view builder, main-actor closures passed as plain `(Drill) -> Bool`.
+- `Chassis/SettingsView.swift:46,68-88` — `if let extra { extra }` (an `AnyView` holding a `Section`) inside `Form`; a `switch` over `ProPlan` in a `@ViewBuilder`.
+- `Chassis/PaywallView.swift:70,103` — `.onChange(of: entitlements.plan)` (needs `ProPlan: Equatable`), `@ViewBuilder` `plans` with `EmptyView()` in one branch.
+- `Voice/TakePlayer.swift:44-46,77,95` — `setCategory(.playback, mode: .default)`, `AVAudioPlayer(contentsOf:)`, `guard let self, …` in a loop, `AVAudioSession.RouteChangeReason(rawValue:)`.
+- `Screens/BeforeAfterView.swift:70,109` — `for … in [a, b] where …`; a `let` inside an `if` in a view builder. `Screens/RecordingsSettings.swift:17,21` — `.onAppear` and `.confirmationDialog` on rows inside a `Section`.
+- `Voice/Markup.swift:105` — `for index in 1..<n where … { return false }`. `Voice/AdaptivePlan.swift:31` — `calendar.ordinality(of: .day, in: .era, for:)`.
+
+**Not tested, and risks (fourth pass)**
+- Nothing was compiled or run. No StoreKit sandbox run: purchase, restore, pass expiry while open, a refunded pass, and whether `Transaction.all` really lists finished non-renewing transactions on a new device after Restore (Apple's documentation says it does).
+- The pass end uses the phone's clock: setting the clock back extends a pass, forward ends it early. Accepted for a $4.99 pass; server validation would be the fix.
+- If lifetime is bought while monthly is running, Apple keeps charging monthly. The paywall small print and Settings say so; the app cannot cancel it.
+- AAC bit rate: whether 40 kbps is accepted for mono at 48 kHz (and at Bluetooth microphone rates) is untested; there are fallbacks, and if every attempt fails the take simply has no recording. File size expected about 150 KB for 30 s.
+- `FileProtectionType.complete`: a take that finishes as the phone locks may not get its audio saved. Playback while locked is not possible (not needed).
+- Word timing from `SFTranscriptionSegment` is approximate, and partial results may carry none. All `Markup` thresholds are untuned; pauses there come from word gaps and can differ from the pause count in Steadiness (which comes from the sound level). The screen says so.
+- The recognised words are now stored in `history.json`, which is in the user's own device backup (the recordings are not). `PRIVACY.md` says this.
+- `foryou-…` ids accumulate in `UserDefaults` (four short strings a practised day); never pruned.
+- There is no switch to stop recordings being kept; only "Delete all recordings". The adaptive session changes during the day if a new take has a different weakest score (by design: "most recent take").
+- Layout unchecked on a device: three plan cards on a small iPhone, the marked-up text at large text sizes, two print cards side by side with play buttons.
 
 ## Third pass: "your voice, pressed" (2026-12-03) — not compiled yet
 Look, print drawing, voice types and history screen only. Scoring, gating, subscriptions, recorder and review fixes are untouched (`Scoring`, `Envelope`, `Recorder`, `AudioCapture`, `SpeechSession`, `Entitlements`, `SubscriptionText` have no diff; `Analyzer` only gained the `TakeShape` call).
@@ -25,13 +80,12 @@ Look, print drawing, voice types and history screen only. Scoring, gating, subsc
 - `PrintsView` + `PrintCard` (pressed-4): paper cards on the wall, newest first, latest 30, each opening that take's result. Pro only, as history was before; free users see their latest print and the same "part of Pro" message. Headline from real data only: "N days." (different calendar days with a take; shown from 2) and "+N points." (latest score minus first score; shown from 2 takes, also when it is negative or level). Nothing is shown otherwise. The Swift Charts line chart is gone.
 - Onboarding and paywall restyled. Paywall: every subscription line is still there, now in the surface's strongest text colour. Onboarding copy no longer promises "a clear, confident voice".
 
-**History file** (`Voice/HistoryStore.swift`): each entry now also saves `take` = voice type name, print data, measurements and skip note (about 2–3 KB a take; still no audio or words). Entries from before decode with `take == nil` and show as a card without a print ("NO PRINT KEPT", not tappable); an unreadable `take` is dropped without losing the entry. Type names are stored as text and read through `VoiceType.init(saved:)`: unknown → Diplomat, `whisper` → Velvet, `dragon` → Kraken.
+**History file** (`Voice/HistoryStore.swift`): each entry now also saves `take` = voice type name, print data, measurements and skip note (about 2–3 KB a take; words and audio came in the fourth pass). Entries from before decode with `take == nil` and show as a card without a print ("NO PRINT KEPT", not tappable); an unreadable `take` is dropped without losing the entry. Type names are stored as text and read through `VoiceType.init(saved:)`: unknown → Diplomat, `whisper` → Velvet, `dragon` → Kraken.
 
 **Icon**: `python3 tools/make_icon.py icon VoiceCoach/Assets.xcassets/AppIcon.appiconset/icon-1024.png` (navy rings on paper, 1024×1024 RGB, no text). `… preview out.png` draws six made-up voices day and night; the last run is `design/print-preview-port.png`. The script is a line-for-line port of `PrintGeometry` and is the only run the drawing maths has had. Accent colour asset: navy by day, amber by night.
 
 **Not done / to check**
 - Nothing here has been compiled or run. No real recording has been drawn: the mapping constants are guesses made on synthetic contours.
-- `APP_STORE.md` (description and screenshots list) still describes the old look and says "voiceprint".
 - The stamp has no rough/inked edge (the mockup uses an SVG displacement filter); paper grain is a simple speckle, not fractal noise.
 - The tab bar has no "●" before the active tab; it is tinted and bold instead.
 - Rare-type thresholds and inks are drafts; names are the owner's drafts.
@@ -160,7 +214,7 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 - Wide lettering: long names ("The Rollercoaster") rely on `minimumScaleFactor`; check the result title, the stamp and the print cards on a small iPhone and at large text sizes.
 - `ImageRenderer` renders the share card outside the app's view tree; every colour on the card is explicit and the finish is passed in. The tiled grain on the 1080-wide card is finer than on screen.
 - Analysis of a 30 s take runs off the main thread; expected well under a second in release builds, slower in debug.
-- StoreKit needs the two subscriptions in one group in App Store Connect. Until they exist the paywall shows "not available" with a retry, and the app stays free.
+- StoreKit needs the three products of the fourth pass in App Store Connect. Until they exist the paywall shows "not available" with a retry, and the app stays free.
 
 ## Decisions where the spec was silent or I deviated
 - **Free tier:** free users can record as often as they like and always see the total plus one sub-score (the first measured, normally Pace), as the build brief says. The spec's "first Voice Score only" limit is not enforced. History is always saved locally but only shown to Pro.
