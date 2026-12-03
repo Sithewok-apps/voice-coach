@@ -29,3 +29,6 @@ The same person reading the same passage should get a recognisably similar print
 - Inks: one colour per common type; special inks for rare tiers (for example copper/silver for semi-rare, gold or two-ink for very rare).
 - Honesty rule: rarity is a design tier set by thresholds. Nothing leaves the phone, so the app has no population data and must never show invented figures such as "1 in 500".
 - All names are drafts for the owner to approve.
+
+## "The Room" concept (`the-room.png`, `make8.js`): being watched
+A drawn audience of eyes that reacts to the speaker: eyes look away or droop when delivery goes flat, rushed or filler-heavy, and come back when it improves. Optional front-camera mirror and, later, eye-contact tracking. Concept only; not scheduled before the first test build. Reactions must follow real measurements, with a short delay so they don't flicker.
