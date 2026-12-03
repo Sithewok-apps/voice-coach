@@ -23,7 +23,7 @@ enum MarkupText {
         var part = AttributedString(text)
         part.swiftUI.foregroundColor = palette.text
         if filler {
-            part.swiftUI.backgroundColor = palette.red.opacity(palette.isNight ? 0.5 : 0.22)
+            part.swiftUI.backgroundColor = palette.pink.opacity(palette.isNight ? 0.5 : 0.22)
             part.swiftUI.font = Theme.body(size, semibold: true)
         }
         if rushed { part.swiftUI.underlineStyle = Text.LineStyle.single }
@@ -38,7 +38,7 @@ enum MarkupText {
         switch kind {
         case .useful: part.swiftUI.foregroundColor = Theme.good
         case .longer: part.swiftUI.foregroundColor = palette.muted
-        case .freeze: part.swiftUI.foregroundColor = palette.redText
+        case .freeze: part.swiftUI.foregroundColor = palette.pink
         }
         return part
     }

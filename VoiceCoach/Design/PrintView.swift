@@ -1,51 +1,35 @@
 import SwiftUI
 
-/// How a print is finished: ink on paper by day, the same lines glowing on black by night.
-enum PrintFinish: String, CaseIterable, Identifiable {
-    case day, night
-
-    var id: String { rawValue }
-
-    init(_ scheme: ColorScheme) {
-        self = scheme == .dark ? .night : .day
-    }
-
-    var palette: Palette { self == .night ? Theme.studio : Theme.paper }
-    var title: String { self == .night ? "Night print" : "Day print" }
-}
-
-/// The print: concentric lines shaped by one take (see `PrintGeometry`), in the voice type's ink.
+/// The print: concentric glowing lines shaped by one take (see `PrintGeometry`), coloured along the
+/// rings in the voice type's colour pair.
 ///
-/// Everything drawn is a pure function of `data`, `ink`, `finish` and `progress`, so the same take
+/// Everything drawn is a pure function of `data`, `ink` and `progress`, so the same take
 /// always gives the same picture, and with `progress` 1 (the default) it renders through
 /// `ImageRenderer` with no animation state. The view draws lines only; the page behind it supplies
-/// the paper or the dark.
+/// the dark stage.
 struct VoiceprintView: View {
     let data: VoiceprintData
     var ink: Ink = VoiceType.storyteller.ink
-    var finish: PrintFinish = .day
     /// How much of the print has been drawn, ring by ring from the centre: 0 nothing, 1 all of it.
     var progress: Double = 1
 
     var body: some View {
         // Plain copies, so the drawing closure needs nothing from the view itself.
         let layout = PrintGeometry.layout(for: data)
-        let night = finish == .night
         var colours: [Color] = []
         for ring in 0..<layout.rings {
             let fraction = layout.rings > 1 ? Double(ring) / Double(layout.rings - 1) : 0
-            colours.append(ink.color(at: fraction, night: night))
+            colours.append(ink.color(at: fraction))
         }
         let ringColours = colours
         let shown = progress
-        let glow = ink.nightColor
+        let glow = ink.glow
         return GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
             Canvas { context, size in
                 PrintPainter.draw(layout, colours: ringColours, progress: shown, in: context, size: size)
             }
-            .opacity(night ? 1 : 0.93)
-            .shadow(color: night ? glow.opacity(0.55) : Color.clear, radius: night ? side * 0.018 : 0)
+            .shadow(color: glow.opacity(0.6), radius: max(2, side * 0.02))
             .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .aspectRatio(1, contentMode: .fit)
@@ -74,17 +58,16 @@ enum PrintPainter {
     }
 }
 
-/// The print being pressed, for the result screen: the take's ribbons fade while the rings draw
-/// outward one by one over about 1.2 seconds. `onPressed` fires once when the print is complete.
+/// The print forming, for the result screen: the take's ribbons fade while the rings draw
+/// outward one by one over about 1.2 seconds. `onFormed` fires once when the print is complete.
 /// With Reduce Motion, or with `animated` false, the finished print simply appears.
 struct FormingVoiceprint: View {
     static let seconds = 1.2
 
     let data: VoiceprintData
     let ink: Ink
-    let finish: PrintFinish
     var animated = true
-    var onPressed: () -> Void = {}
+    var onFormed: () -> Void = {}
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var started: Date?
@@ -93,15 +76,15 @@ struct FormingVoiceprint: View {
     var body: some View {
         Group {
             if finished || reduceMotion || !animated {
-                VoiceprintView(data: data, ink: ink, finish: finish)
+                VoiceprintView(data: data, ink: ink)
             } else {
                 TimelineView(.animation) { timeline in
                     let t = time(at: timeline.date)
                     ZStack {
-                        RibbonsView(values: data.contour.map { ($0 + 1) / 2 }, count: 14, swing: 0.3, tint: ink.color(at: 0.5, night: finish == .night))
+                        RibbonsView(values: data.contour.map { ($0 + 1) / 2 }, count: 14, swing: 0.3, tint: ink.glow)
                             .opacity(max(0, 1 - t * 3))
                             .scaleEffect(x: 1 - 0.5 * t, y: 1 - 0.5 * t)
-                        VoiceprintView(data: data, ink: ink, finish: finish, progress: 1 - (1 - t) * (1 - t))
+                        VoiceprintView(data: data, ink: ink, progress: 1 - (1 - t) * (1 - t))
                     }
                 }
             }
@@ -113,11 +96,11 @@ struct FormingVoiceprint: View {
                 try? await Task.sleep(nanoseconds: 1_250_000_000)
             }
             finished = true
-            onPressed()
+            onFormed()
         }
     }
 
-    /// 0 when the pressing starts, 1 when it is done.
+    /// 0 when the drawing starts, 1 when it is done.
     private func time(at date: Date) -> Double {
         guard let started else { return 0 }
         return min(max(date.timeIntervalSince(started) / Self.seconds, 0), 1)

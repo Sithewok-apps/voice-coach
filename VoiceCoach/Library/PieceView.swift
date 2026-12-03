@@ -7,10 +7,9 @@ struct PieceView: View {
     let piece: Piece
 
     @EnvironmentObject private var history: HistoryStore
-    @Environment(\.colorScheme) private var colorScheme
     @State private var showTake = false
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     /// "Great Speeches · Level 1"
     private var label: String {
@@ -43,13 +42,13 @@ struct PieceView: View {
                     Text("Good practice for · \(focus)").capsLabel(size: 11, tracking: 1.5, color: palette.muted)
                 }
                 if let pressedLine {
-                    Text(pressedLine).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.redText)
+                    Text(pressedLine).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
                 }
                 Button {
                     showTake = true
                 } label: {
                     HStack(spacing: 12) {
-                        Circle().fill(palette.red).frame(width: 12, height: 12)
+                        Circle().fill(palette.pink).frame(width: 12, height: 12)
                         Text("Press a take")
                         Spacer(minLength: 8)
                         Image(systemName: "arrow.right")
@@ -66,7 +65,7 @@ struct PieceView: View {
             .padding(.top, 12)
             .padding(.bottom, 24)
         }
-        .pageBackground()
+        .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .fullScreenCover(isPresented: $showTake) { CheckFlowView(piece: piece) }
@@ -129,7 +128,7 @@ struct PieceRecordPage: View {
     let label: String
     let onRecording: (Recording) -> Void
 
-    private var palette: Palette { Theme.studio }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {

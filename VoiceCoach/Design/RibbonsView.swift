@@ -14,7 +14,7 @@ struct RibbonsView: View {
     var swing: Double = 0.52
     /// Shifts the small ripple along the lines; animate it to make them drift.
     var phase: Double = 0
-    /// One colour for every line. Nil uses the studio's amber-to-orange range.
+    /// One colour for every line. Nil uses the accent range, violet at the outer lines to pink in the middle.
     var tint: Color? = nil
     /// Draws a thin vertical line where the recording has got to.
     var showsCursor = false
@@ -30,7 +30,7 @@ struct RibbonsView: View {
         return Canvas { context, size in
             RibbonsPainter.draw(series, progress: reached, count: lines, swing: height, phase: shift, tint: colour, cursor: cursor, in: context, size: size)
         }
-        .shadow(color: (tint ?? Theme.rgb(0xFF963C)).opacity(tint == nil ? 0.5 : 0.25), radius: 8)
+        .shadow(color: (tint ?? Theme.rgb(0xE66BFF)).opacity(tint == nil ? 0.55 : 0.3), radius: 8)
         .accessibilityHidden(true)
     }
 }
@@ -64,8 +64,7 @@ enum RibbonsPainter {
                     let point = CGPoint(x: x, y: middle - follow + offset + wave)
                     if step == 0 { path.move(to: point) } else { path.addLine(to: point) }
                 }
-                let lightness = 0.58 + 0.10 * sin(Double(line))
-                let colour = tint ?? Theme.hsl(18 + f * 26, 1, lightness)
+                let colour = tint ?? Theme.mix(0x8F6BFF, 0xFF7AE0, 1 - fromMiddle * 2)
                 context.stroke(path, with: .color(colour.opacity(0.25 + 0.7 * (1 - fromMiddle * 2))), style: style)
             }
         }
@@ -75,7 +74,7 @@ enum RibbonsPainter {
             let x = reached * width
             line.move(to: CGPoint(x: x, y: height * 0.12))
             line.addLine(to: CGPoint(x: x, y: height * 0.88))
-            context.stroke(line, with: .color(Theme.studio.text.opacity(0.7)), lineWidth: 1.5)
+            context.stroke(line, with: .color(Theme.nerve.text.opacity(0.7)), lineWidth: 1.5)
         }
     }
 

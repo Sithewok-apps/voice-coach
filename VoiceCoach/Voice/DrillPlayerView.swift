@@ -66,7 +66,7 @@ struct DrillPlayerView: View {
                 .font(Theme.body(17))
                 .foregroundStyle(Theme.ink)
             }
-            .pageBackground()
+            .stageBackground()
             .navigationTitle(drill.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

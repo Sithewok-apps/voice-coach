@@ -7,7 +7,7 @@ struct StudioView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showCheck = false
 
-    private var palette: Palette { Theme.studio }
+    private var palette: Palette { Theme.nerve }
 
     /// The line follows the pitch contour of the latest take. Before the first take it is a fixed sample.
     private var line: [Double] {
@@ -51,7 +51,7 @@ struct StudioView: View {
                         showCheck = true
                     } label: {
                         HStack(spacing: 12) {
-                            Circle().fill(palette.red).frame(width: 12, height: 12)
+                            Circle().fill(palette.pink).frame(width: 12, height: 12)
                             Text("Record a take")
                             Spacer(minLength: 8)
                             Image(systemName: "arrow.right")
@@ -67,8 +67,7 @@ struct StudioView: View {
                 .frame(minHeight: geometry.size.height)
             }
         }
-        .studioBackground(centerY: 0.42)
-        .environment(\.colorScheme, .dark)
+        .stageBackground(centerY: 0.42)
         .fullScreenCover(isPresented: $showCheck) { CheckFlowView() }
     }
 
@@ -91,7 +90,7 @@ struct StudioView: View {
             if history.saveFailed {
                 Text("Your latest take couldn't be saved to this iPhone's storage.")
                     .font(Theme.body(13, relativeTo: .footnote))
-                    .foregroundStyle(palette.redText)
+                    .foregroundStyle(palette.pink)
             }
         }
     }

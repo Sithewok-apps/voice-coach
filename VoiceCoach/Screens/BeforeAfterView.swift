@@ -30,13 +30,12 @@ enum BeforeAfter {
 struct BeforeAfterView: View {
     @EnvironmentObject private var history: HistoryStore
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var player = TakePlayer()
     /// The takes whose recording is on this iPhone, checked when the screen opens.
     @State private var kept: Set<UUID> = []
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         NavigationStack {
@@ -51,7 +50,7 @@ struct BeforeAfterView: View {
                         .padding(24)
                 }
             }
-            .pageBackground()
+            .stageBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
@@ -90,7 +89,7 @@ struct BeforeAfterView: View {
             if let problem = player.problem {
                 Text(problem)
                     .font(Theme.body(14, relativeTo: .footnote))
-                    .foregroundStyle(palette.redText)
+                    .foregroundStyle(palette.pink)
             }
             ChangeTable(first: first, latest: latest, palette: palette)
             Text("Scores are estimates measured on this iPhone. A different text, room or distance from the microphone moves them, so read each change as a rough guide. Recordings stay on this iPhone; you can delete them in Settings.")

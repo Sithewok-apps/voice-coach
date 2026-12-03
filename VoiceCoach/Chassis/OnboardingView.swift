@@ -31,7 +31,7 @@ struct OnboardingView: View {
 
     private var lastStep: Int { config.questions.count + 1 }
 
-    private var palette: Palette { Theme.studio }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -61,9 +61,8 @@ struct OnboardingView: View {
             }
         }
         .padding(24)
-        .studioBackground()
+        .stageBackground()
         // First run happens in the studio, so these pages are dark whatever the phone is set to.
-        .environment(\.colorScheme, .dark)
         .animation(.default, value: step)
     }
 

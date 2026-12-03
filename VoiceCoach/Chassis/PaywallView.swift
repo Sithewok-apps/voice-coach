@@ -24,9 +24,8 @@ struct PaywallView: View {
 
     @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         NavigationStack {
@@ -46,7 +45,7 @@ struct PaywallView: View {
                 }
                 .padding(20)
             }
-            .pageBackground()
+            .stageBackground()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(entitlements.isPro ? "Close" : "Not now") { dismiss() }
@@ -109,10 +108,10 @@ struct PaywallView: View {
                 Text(product.displayName).capsLabel(bold: true, color: palette.text)
                 Spacer(minLength: 8)
                 Text("Pay once")
-                    .capsLabel(size: 11, tracking: 2, bold: true, color: palette.redText)
+                    .capsLabel(size: 11, tracking: 2, bold: true, color: palette.pink)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .overlay(Rectangle().strokeBorder(palette.redText, lineWidth: 2))
+                    .overlay(Rectangle().strokeBorder(palette.pink, lineWidth: 2))
                     .rotationEffect(.degrees(-5))
                     .accessibilityHidden(true)
             }

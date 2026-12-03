@@ -8,10 +8,9 @@ struct CollectionView: View {
 
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var entitlements: Entitlements
-    @Environment(\.colorScheme) private var colorScheme
     @State private var showPaywall = false
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         let pressed = history.pressedPieces
@@ -28,7 +27,7 @@ struct CollectionView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 24)
         }
-        .pageBackground()
+        .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
@@ -50,7 +49,7 @@ struct CollectionView: View {
             }
             if !entitlements.isPro && count > Library.freePerCollection {
                 Text("The first \(Library.freePerCollection) are free")
-                    .capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.redText)
+                    .capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
             }
         }
         .padding(.top, 12)

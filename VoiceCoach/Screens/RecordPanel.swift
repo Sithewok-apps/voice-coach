@@ -25,7 +25,7 @@ struct RecordPanel: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
-    private var palette: Palette { Theme.studio }
+    private var palette: Palette { Theme.nerve }
     private var isRecording: Bool { recorder.phase == .recording }
     private var isWorking: Bool { recorder.phase == .starting || recorder.phase == .finishing }
 
@@ -44,7 +44,7 @@ struct RecordPanel: View {
                 Text(label).capsLabel(color: palette.muted)
                 Spacer()
                 Text(isRecording ? "● Rec \(LabelText.clock(recorder.elapsed))" : "Ready")
-                    .capsLabel(bold: isRecording, color: isRecording ? palette.redText : palette.muted)
+                    .capsLabel(bold: isRecording, color: isRecording ? palette.pink : palette.muted)
                     .accessibilityHidden(true)
             }
             RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
@@ -65,9 +65,8 @@ struct RecordPanel: View {
         .padding(boxed ? 18 : 0)
         .frame(maxWidth: .infinity)
         .background {
-            if boxed { StudioBackground(centerY: 0.3) }
+            if boxed { StageBackground(centerY: 0.3) }
         }
-        .environment(\.colorScheme, .dark)
         .onAppear { recorder.onFinish = onRecording }
         .onDisappear { recorder.cancel() }
         .onChange(of: scenePhase) {
@@ -110,9 +109,9 @@ struct RecordPanel: View {
                 if isWorking {
                     ProgressView().tint(palette.text)
                 } else if isRecording {
-                    Rectangle().fill(palette.red).frame(width: 34, height: 34)
+                    Rectangle().fill(palette.pink).frame(width: 34, height: 34)
                 } else {
-                    Circle().fill(palette.red).frame(width: 38, height: 38)
+                    Circle().fill(palette.pink).frame(width: 38, height: 38)
                 }
             }
             .frame(width: 92, height: 92)
@@ -149,7 +148,7 @@ struct RecordPanel: View {
             Text(message)
                 .font(Theme.body(16, relativeTo: .callout))
                 .multilineTextAlignment(.center)
-                .foregroundStyle(palette.redText)
+                .foregroundStyle(palette.pink)
         }
     }
 }

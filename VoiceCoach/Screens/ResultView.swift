@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// One take, pressed: the print, the stamp, the voice type, the label-style scores, tips and sharing.
-/// By day it is ink on paper; by night the same lines glow on black.
+/// One finished take: the glowing print, the voice type in italic serif, the scores, the Composure
+/// panel when curveballs were on, tips and sharing.
 /// Free users see the print, the type, the total and one sub-score. The purchase unlocks the rest.
 @MainActor
 struct ResultView: View {
@@ -11,23 +11,23 @@ struct ResultView: View {
     /// Which saved take this is (1 for the first), for the Nº on its label.
     let number: Int
     let date: Date
-    /// True for a take that was just recorded: the print is pressed on screen and the stamp lands
-    /// with a light tap. False for a take opened from the wall of prints.
+    /// True for a take that was just recorded: the print draws itself on screen and a light tap
+    /// marks the moment it is complete. False for a take opened from the wall of prints.
     var animated = true
+    /// One Take and curveball details saved with the take. Nil when no stakes were raised.
+    var extras: TakeExtras? = nil
     /// "Record another take". Nil hides the button.
     var onAgain: (() -> Void)? = nil
     let onPractise: () -> Void
 
     @EnvironmentObject private var entitlements: Entitlements
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showPaywall = false
     @State private var showShare = false
     @State private var showMarkup = false
-    @State private var stamped = false
+    @State private var formed = false
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
-    private var finish: PrintFinish { PrintFinish(colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     /// The sub-scores this user can see: all of them once unlocked, otherwise the first one measured.
     private var visible: [Metric] {
@@ -51,7 +51,9 @@ struct ResultView: View {
                     Text("\(LabelText.longDate(date)) · \(LabelText.clock(analysis.duration))")
                         .capsLabel(bold: true, color: palette.text)
                 }
-                pressedPrint
+                FormingVoiceprint(data: analysis.voiceprint, ink: voiceType.ink, animated: animated) { printFormed() }
+                    .frame(maxWidth: 440)
+                    .frame(maxWidth: .infinity)
                 identity
                 ScoreTable(total: analysis.total, scores: analysis.scores, visible: visible, locked: locked, palette: palette) {
                     showPaywall = true
@@ -78,6 +80,9 @@ struct ResultView: View {
                 }
                 .buttonStyle(.voiceQuiet)
                 .accessibilityHint("Shows what you said with fillers, rushed stretches and pauses marked")
+                if let results = extras?.composure, !results.isEmpty {
+                    ComposurePanel(results: results, unlocked: entitlements.isPro) { showPaywall = true }
+                }
                 ResultNotes(analysis: analysis, voiceType: voiceType, visible: visible, locked: locked, tips: tips, showsGrowthTip: entitlements.isPro, palette: palette) {
                     showPaywall = true
                 }
@@ -88,37 +93,23 @@ struct ResultView: View {
             }
             .padding(20)
         }
-        .pageBackground(glow: voiceType.ink.nightGlow)
+        .stageBackground(glow: voiceType.ink.stageGlow)
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(isPresented: $showMarkup) {
             MarkedUpView(spoken: analysis.spoken, number: number, date: date)
         }
         .sheet(isPresented: $showShare) {
-            SharePrintView(total: analysis.total, voiceType: voiceType, voiceprint: analysis.voiceprint, initial: finish)
+            SharePrintView(total: analysis.total, voiceType: voiceType, voiceprint: analysis.voiceprint)
         }
     }
 
-    /// The print with the red stamp over its lower right corner.
-    private var pressedPrint: some View {
-        ZStack(alignment: .bottomTrailing) {
-            FormingVoiceprint(data: analysis.voiceprint, ink: voiceType.ink, finish: finish, animated: animated) { press() }
-                .frame(maxWidth: 440)
-                .frame(maxWidth: .infinity)
-            StampView(typeName: voiceType.name, score: analysis.total, palette: palette)
-                .opacity(stamped || !animated ? 1 : 0)
-                .scaleEffect(stamped || !animated ? 1 : 1.4)
-                .padding(.trailing, 2)
-                .padding(.bottom, 6)
-        }
-    }
-
-    /// The stamp lands once the print is complete, with a light tap for a fresh take.
-    private func press() {
-        guard !stamped else { return }
+    /// A light tap when the print of a fresh take is complete; the type name fades in with it.
+    private func printFormed() {
+        guard !formed else { return }
         if animated && !reduceMotion {
-            withAnimation(.spring(response: 0.26, dampingFraction: 0.6)) { stamped = true }
+            withAnimation(.easeOut(duration: 0.3)) { formed = true }
         } else {
-            stamped = true
+            formed = true
         }
         if animated { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
     }
@@ -130,16 +121,25 @@ struct ResultView: View {
                 Text("Your voice is").capsLabel(tracking: 4, color: palette.muted)
                 if let tier = voiceType.tier.label {
                     Text(tier)
-                        .capsLabel(size: 10, tracking: 2, bold: true, color: palette.redText)
+                        .capsLabel(size: 10, tracking: 2, bold: true, color: palette.pink)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .overlay(Capsule().strokeBorder(palette.pink, lineWidth: 1.5))
+                        .accessibilityLabel("\(tier) type")
+                }
+                if extras?.oneTake == true {
+                    Text("One take")
+                        .capsLabel(size: 10, tracking: 2, bold: true, color: palette.text)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
-                        .overlay(Rectangle().strokeBorder(palette.redText, lineWidth: 1.5))
-                        .accessibilityLabel("\(tier) type")
+                        .overlay(Capsule().strokeBorder(palette.rule, lineWidth: 1.5))
+                        .accessibilityLabel("Recorded as one take, with no retakes")
                 }
             }
             Text(voiceType.name)
-                .font(Theme.display(32, relativeTo: .largeTitle))
-                .foregroundStyle(palette.isNight ? palette.text : voiceType.ink.dayColor)
+                .font(Theme.display(40, relativeTo: .largeTitle, italic: true))
+                .foregroundStyle(palette.text)
+                .opacity(formed || !animated ? 1 : 0.25)
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
                 .accessibilityAddTraits(.isHeader)

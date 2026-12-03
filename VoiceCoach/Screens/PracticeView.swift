@@ -30,7 +30,7 @@ struct PracticeView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     header
-                    SquareSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: Binding(get: { mode }, set: { picked = $0 }))
+                    PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: Binding(get: { mode }, set: { picked = $0 }))
                         .accessibilityElement(children: .contain)
                         .accessibilityLabel("Which practice")
                     streakCard
@@ -43,7 +43,7 @@ struct PracticeView: View {
                 }
                 .padding(20)
             }
-            .pageBackground()
+            .stageBackground()
             // The header below stands in for the system title bar.
             .toolbar(.hidden, for: .navigationBar)
         }

@@ -18,7 +18,6 @@ struct RootView: View {
     @AppStorage("onboardingFocus") private var onboardingFocus = ""
     @EnvironmentObject private var router: Router
     @EnvironmentObject private var entitlements: Entitlements
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @State private var showPaywall = false
 
@@ -32,7 +31,7 @@ struct RootView: View {
     }
 
     var body: some View {
-        let palette = Theme.palette(for: colorScheme)
+        let palette = Theme.nerve
         return Group {
             if onboardingDone {
                 TabView(selection: $router.tab) {
@@ -49,7 +48,7 @@ struct RootView: View {
                         .tabItem { Text("PRACTICE") }
                         .tag(AppTab.practice)
                 }
-                .tint(palette.isNight ? palette.accent : palette.redText)
+                .tint(palette.isNight ? palette.accent : palette.pink)
             } else {
                 OnboardingView(
                     config: AppConfig.onboarding,

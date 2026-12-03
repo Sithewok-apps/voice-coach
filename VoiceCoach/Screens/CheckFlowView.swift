@@ -33,7 +33,7 @@ struct CheckFlowView: View {
     /// The phone's own appearance, read when a result is about to show (this cover is dark until then).
     @State private var systemScheme: ColorScheme = .light
 
-    private var palette: Palette { Theme.studio }
+    private var palette: Palette { Theme.nerve }
 
     /// Changes with each saved take, so people don't read the same passage every time. Never random.
     private var script: String {
@@ -62,15 +62,14 @@ struct CheckFlowView: View {
                             recordPage
                         }
                     }
-                    .studioBackground(centerY: 0.3)
-                    .environment(\.colorScheme, .dark)
+                    .stageBackground(centerY: 0.3)
                 case .analyzing:
                     ProgressView {
                         Text("Pressing your print…").capsLabel(color: palette.soft)
                     }
                     .tint(palette.accent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .studioBackground(centerY: 0.3)
+                    .stageBackground(centerY: 0.3)
                 case .result(let analysis):
                     ResultView(
                         analysis: analysis,
@@ -103,7 +102,7 @@ struct CheckFlowView: View {
     private var recordPage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                SquareSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
+                PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
                     .accessibilityElement(children: .contain)
                     .accessibilityLabel("What to say")
                 Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")

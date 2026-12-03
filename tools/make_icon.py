@@ -1,14 +1,15 @@
 """App icon and print preview. A Python port of VoiceCoach/Design/PrintGeometry.swift (keep the two in step).
 
   python3 tools/make_icon.py icon VoiceCoach/Assets.xcassets/AppIcon.appiconset/icon-1024.png
-  python3 tools/make_icon.py preview out.png     # a sheet of made-up voices, day and night
+  python3 tools/make_icon.py preview out.png     # a sheet of made-up voices
 
-The icon is navy ink rings on the paper colour: 1024 x 1024, RGB (no alpha), no text.
+The icon is TEMPORARY: one glowing violet-to-pink ring print on the dark indigo ground,
+1024 x 1024, RGB (no alpha), no text. The owner will supply the final butterfly icon.
 """
 import math, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
-PAPER = (0xEF, 0xE7, 0xD6); INK = (0x1C, 0x2A, 0x4A); DARK = (0x0E, 0x0D, 0x0B)
+GROUND = (0x0B, 0x09, 0x18); GLOW = (0x2B, 0x1A, 0x66); VIOLET = (0x8F, 0x6B, 0xFF); PINK = (0xFF, 0x8F, 0xD6)
 POINTS = 360; RIPPLE_WAVES = 20.0; MIN_GAP = 0.012
 
 
@@ -110,12 +111,36 @@ def wave(parts, n=180):
 SAMPLE = dict(contour=wave([(0.52, 3, 0.9), (0.32, 7, 1.9), (0.18, 13, 0.6)]), lobes=7, movement=0.6, weight=0.75, swing=0, steadiness=0.55)
 
 
+def ground(size, ss):
+    """The Nerve ground: #0b0918 with a soft violet radial glow (#2b1a66) behind the middle."""
+    small = 256
+    img = Image.new('RGB', (small, small), GROUND); px = img.load()
+    for y in range(small):
+        for x in range(small):
+            t = min(1.0, math.hypot(x - small / 2, y - small * 0.5) / (small * 0.62))
+            t = t * t * (3 - 2 * t)
+            px[x, y] = tuple(int(g + (c - g) * (1 - t)) for g, c in zip(GROUND, GLOW))
+    return img.resize((size * ss, size * ss), Image.BICUBIC)
+
+
+def lit(base, lines, ss, blur, strength):
+    """Adds the lines and a blurred halo of them to the ground, so they read as light."""
+    halo = lines.filter(ImageFilter.GaussianBlur(blur * ss)).point(lambda v: int(v * strength))
+    return ImageChops.lighter(ImageChops.add(base, halo), lines)
+
+
+def violet_to_pink(f):
+    return tuple(int(a + (b - a) * f) for a, b in zip(VIOLET, PINK))
+
+
 def icon(path):
+    """Temporary icon: one glowing violet-to-pink ring print on dark indigo. The owner supplies the final one."""
     size, ss = 1024, 3
-    img = Image.new('RGB', (size * ss, size * ss), PAPER)
+    lines = Image.new('RGB', (size * ss, size * ss), (0, 0, 0))
     # Fewer, heavier, smoother rings than a real print, so the mark still reads at small sizes.
     mark = dict(SAMPLE, movement=0.4, steadiness=1.0)
-    draw_print(img, mark, (70, 86, size - 140), INK, ss, fixed=(9, size / 46))
+    draw_print(lines, mark, (90, 106, size - 180), violet_to_pink, ss, fixed=(9, size / 58))
+    img = lit(ground(size, ss), lines, ss, 16, 0.5)
     img = img.resize((size, size), Image.LANCZOS).convert('RGB')
     img.save(path); print(path, img.size, img.mode)
 
@@ -132,17 +157,10 @@ def preview(path):
                          gaps=[(0.30, 0.31, 0.7), (0.62, 0.63, 0.7), (0.89, 0.90, 0.7)])),
     ]
     cell, ss = 300, 3
-    day = Image.new('RGB', (cell * len(voices) * ss, cell * ss), PAPER)
-    night = Image.new('RGB', (cell * len(voices) * ss, cell * ss), DARK)
-    lines = Image.new('RGB', night.size, (0, 0, 0))
+    lines = Image.new('RGB', (cell * len(voices) * ss, cell * ss), (0, 0, 0))
     for n, (_, d) in enumerate(voices):
-        draw_print(day, d, (n * cell + 10, 10, cell - 20), INK, ss)
-        glow = lambda f: tuple(int(a + (b - a) * f) for a, b in zip((0x5B, 0x9B, 0xF0), (0x94, 0xBE, 0xF5)))
-        draw_print(lines, d, (n * cell + 10, 10, cell - 20), glow, ss)
-    halo = lines.filter(ImageFilter.GaussianBlur(6 * ss)).point(lambda v: int(v * 0.6))
-    night = ImageChops.add(ImageChops.add(night, halo), lines)
-    sheet = Image.new('RGB', (day.width, day.height * 2), DARK)
-    sheet.paste(day, (0, 0)); sheet.paste(night, (0, day.height))
+        draw_print(lines, d, (n * cell + 10, 10, cell - 20), violet_to_pink, ss)
+    sheet = lit(Image.new('RGB', lines.size, GROUND), lines, ss, 6, 0.6)
     sheet = sheet.resize((sheet.width // ss, sheet.height // ss), Image.LANCZOS)
     sheet.save(path); print(path, sheet.size)
 

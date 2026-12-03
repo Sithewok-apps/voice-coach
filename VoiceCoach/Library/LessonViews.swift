@@ -139,7 +139,7 @@ struct LessonView: View {
             .padding(.top, 12)
             .padding(.bottom, 28)
         }
-        .pageBackground()
+        .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }

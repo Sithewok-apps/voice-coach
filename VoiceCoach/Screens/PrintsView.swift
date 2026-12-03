@@ -7,19 +7,18 @@ struct PrintsView: View {
     @EnvironmentObject private var entitlements: Entitlements
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var router: Router
-    @Environment(\.colorScheme) private var colorScheme
     @State private var showPaywall = false
     @State private var opened: HistoryEntry?
     @State private var showBeforeAfter = false
 
     static let shownAtMost = 30
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
     /// Newest first, capped so the wall stays quick to draw.
     private var recent: [HistoryEntry] { Array(history.entries.suffix(Self.shownAtMost).reversed()) }
 
     private var countLine: String {
-        history.entries.count == 1 ? "1 pressed" : "\(history.entries.count) pressed"
+        history.entries.count == 1 ? "1 take" : "\(history.entries.count) takes"
     }
 
     var body: some View {
@@ -46,13 +45,13 @@ struct PrintsView: View {
                 if history.saveFailed {
                     Text("Your latest take couldn't be saved to this iPhone's storage.")
                         .font(Theme.body(13, relativeTo: .footnote))
-                        .foregroundStyle(palette.redText)
+                        .foregroundStyle(Theme.warning)
                 }
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 24)
         }
-        .pageBackground()
+        .stageBackground()
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(item: $opened) { entry in
             SavedResultView(entry: entry, number: history.number(of: entry))
@@ -90,13 +89,16 @@ struct PrintsView: View {
         if days != nil || change != nil {
             VStack(alignment: .leading, spacing: 2) {
                 if let days {
-                    Text(days).foregroundStyle(palette.text)
+                    Text(days)
+                        .font(Theme.display(36, relativeTo: .largeTitle))
+                        .foregroundStyle(palette.text)
                 }
                 if let change {
-                    Text(change).foregroundStyle(palette.isNight ? palette.accent : palette.redText)
+                    Text(change)
+                        .font(Theme.display(36, relativeTo: .largeTitle, italic: true))
+                        .foregroundStyle(Theme.gradient)
                 }
             }
-            .font(Theme.display(30, relativeTo: .largeTitle))
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
             .accessibilityHint("Days with a take, and your latest score against your first")
@@ -105,12 +107,11 @@ struct PrintsView: View {
 
     private func wall(_ entries: [HistoryEntry]) -> some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 16) {
-            ForEach(Array(entries.enumerated()), id: \.element.id) { index, entry in
+            ForEach(entries) { entry in
                 Button {
                     if entry.take != nil { opened = entry }
                 } label: {
-                    PrintCard(entry: entry, number: history.number(of: entry), onDarkWall: palette.isNight)
-                        .rotationEffect(.degrees(index % 2 == 0 ? -0.7 : 0.6))
+                    PrintCard(entry: entry, number: history.number(of: entry))
                 }
                 .buttonStyle(.plain)
                 .disabled(entry.take == nil)
@@ -122,12 +123,12 @@ struct PrintsView: View {
     private var empty: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("No prints yet")
-                .font(Theme.display(28, relativeTo: .largeTitle))
+                .font(Theme.display(34, relativeTo: .largeTitle))
                 .foregroundStyle(palette.text)
-            Text("Record your first take in the Studio and it will hang here.")
+            Text("Record your first take on the Stage and its print will hang here.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.soft)
-            Button("Go to the Studio") { router.tab = .studio }
+            Button("Go to the Stage") { router.tab = .stage }
                 .buttonStyle(.voiceQuiet)
         }
     }
@@ -147,7 +148,7 @@ struct PrintsView: View {
     }
 }
 
-/// A saved take opened from the wall: its result, without the pressing animation.
+/// A saved take opened from the wall: its result, without the drawing animation.
 @MainActor
 struct SavedResultView: View {
     let entry: HistoryEntry
@@ -166,6 +167,7 @@ struct SavedResultView: View {
                         number: number,
                         date: entry.date,
                         animated: false,
+                        extras: entry.extras,
                         onAgain: nil,
                         onPractise: {
                             dismiss()

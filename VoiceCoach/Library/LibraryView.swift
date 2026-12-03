@@ -5,9 +5,8 @@ import SwiftUI
 struct LibraryView: View {
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var entitlements: Entitlements
-    @Environment(\.colorScheme) private var colorScheme
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     private var countLine: String {
         let count = Library.pieceCount
@@ -40,7 +39,7 @@ struct LibraryView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 24)
             }
-            .pageBackground()
+            .stageBackground()
             // The header below stands in for the system title bar.
             .toolbar(.hidden, for: .navigationBar)
         }
@@ -142,7 +141,7 @@ struct AlbumSleeve: View {
                     .padding(CGFloat(7 + ring * 6))
             }
             Circle()
-                .fill(palette.red)
+                .fill(palette.pink)
                 .frame(width: 9, height: 9)
         }
         .accessibilityHidden(true)

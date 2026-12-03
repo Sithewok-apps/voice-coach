@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The share card, laid out for exactly 1080 × 1920: the print, the stamp, the voice type, what it
-/// means and a small app name, as ink on paper (day) or light on black (night).
+/// The share card, laid out for exactly 1080 × 1920: the glowing print on the dark stage, the voice
+/// type in italic serif, what it means, the score and a small app name.
 /// No names, dates, take numbers or other personal details. It uses fixed sizes, explicit colours
 /// and no environment objects or animation, so `ImageRenderer` can draw it.
 struct ScoreCardView: View {
@@ -11,36 +11,23 @@ struct ScoreCardView: View {
     let total: Int
     let voiceType: VoiceType
     let voiceprint: VoiceprintData
-    let finish: PrintFinish
 
     var body: some View {
-        let palette = finish.palette
+        let palette = Theme.nerve
         let ink = voiceType.ink
         return ZStack {
-            if finish == .night {
-                StudioBackground(glow: ink.nightGlow, centerY: 0.34)
-            } else {
-                PaperBackground()
-            }
+            StageBackground(glow: ink.stageGlow, centerY: 0.34)
             VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Text("MY VOICE, PRESSED")
-                    Spacer()
-                    Text(finish.title.uppercased())
-                }
-                .font(Theme.label(28, bold: true, fixed: true))
-                .tracking(7)
-                .foregroundStyle(palette.muted)
-                .padding(.top, 130)
+                Text("MY VOICE PRINT")
+                    .font(Theme.label(28, bold: true, fixed: true))
+                    .tracking(7)
+                    .foregroundStyle(palette.muted)
+                    .padding(.top, 130)
 
-                ZStack(alignment: .bottomTrailing) {
-                    VoiceprintView(data: voiceprint, ink: ink, finish: finish)
-                        .frame(width: 900, height: 900)
-                        .frame(width: 940)
-                    StampView(typeName: voiceType.name, score: total, palette: palette, scale: 2.5)
-                        .padding(.bottom, 26)
-                }
-                .padding(.top, 40)
+                VoiceprintView(data: voiceprint, ink: ink)
+                    .frame(width: 900, height: 900)
+                    .frame(width: 940)
+                    .padding(.top, 40)
 
                 HStack(spacing: 24) {
                     Text("MY VOICE IS")
@@ -51,38 +38,39 @@ struct ScoreCardView: View {
                         Text(tier.uppercased())
                             .font(Theme.label(24, bold: true, fixed: true))
                             .tracking(5)
-                            .foregroundStyle(palette.redText)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 7)
-                            .overlay(Rectangle().strokeBorder(palette.redText, lineWidth: 3))
+                            .foregroundStyle(palette.pink)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 8)
+                            .overlay(Capsule().strokeBorder(palette.pink, lineWidth: 3))
                     }
                 }
                 .padding(.top, 70)
 
                 Text(voiceType.name)
-                    .font(Theme.display(84, fixed: true))
-                    .foregroundStyle(finish == .night ? palette.text : ink.dayColor)
+                    .font(Theme.display(100, italic: true, fixed: true))
+                    .foregroundStyle(palette.text)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .padding(.top, 18)
+                    .padding(.top, 14)
 
                 Text(voiceType.summary)
                     .font(Theme.body(40, fixed: true))
                     .lineSpacing(12)
                     .foregroundStyle(palette.soft)
-                    .padding(.top, 30)
+                    .padding(.top, 26)
 
                 Spacer(minLength: 0)
 
-                Rule(color: palette.rule, thickness: 4)
+                Rule(color: palette.hairline, thickness: 3)
                 HStack {
                     Text(appName.uppercased())
+                        .foregroundStyle(palette.text)
                     Spacer()
                     Text("SCORE \(total)")
+                        .foregroundStyle(palette.pink)
                 }
                 .font(Theme.label(28, bold: true, fixed: true))
                 .tracking(7)
-                .foregroundStyle(palette.text)
                 .padding(.top, 28)
                 .padding(.bottom, 100)
             }
@@ -93,24 +81,19 @@ struct ScoreCardView: View {
     }
 }
 
-/// Choosing the finish before sharing: a preview of the card, a day/night switch and the share button.
+/// Before sharing: a preview of the card and the share button.
 @MainActor
 struct SharePrintView: View {
     let total: Int
     let voiceType: VoiceType
     let voiceprint: VoiceprintData
-    /// The finish that matches the screen the user came from.
-    let initial: PrintFinish
 
     @Environment(\.dismiss) private var dismiss
-    @State private var chosen: PrintFinish?
     @State private var shared: SharedImage?
     @State private var shareFailed = false
 
-    private var finish: PrintFinish { chosen ?? initial }
-
     private var card: ScoreCardView {
-        ScoreCardView(appName: AppConfig.appName, total: total, voiceType: voiceType, voiceprint: voiceprint, finish: finish)
+        ScoreCardView(appName: AppConfig.appName, total: total, voiceType: voiceType, voiceprint: voiceprint)
     }
 
     var body: some View {
@@ -121,22 +104,16 @@ struct SharePrintView: View {
                     card
                         .scaleEffect(scale)
                         .frame(width: ScoreCardView.size.width * scale, height: ScoreCardView.size.height * scale)
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Preview of your share card, \(finish.title)")
-                SquareSwitch(
-                    options: PrintFinish.allCases,
-                    title: { $0.title },
-                    selection: Binding(get: { finish }, set: { chosen = $0 })
-                )
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("Finish")
+                .accessibilityLabel("Preview of your share card")
                 Button("Share") { share() }
                     .buttonStyle(.voicePrimary)
             }
             .padding(20)
-            .pageBackground()
+            .stageBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }

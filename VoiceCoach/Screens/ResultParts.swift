@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The scores as a ruled table in label lettering: SCORE first, then each measured sub-score, three
-/// to a row between 2 pt rules. A locked sub-score shows "—" and opens the paywall.
+/// The scores as rounded cards: SCORE first, then each measured sub-score, three to a row.
+/// A locked sub-score shows "—" and opens the paywall.
 struct ScoreTable: View {
     let total: Int
     let scores: [Metric: Int]
@@ -36,59 +36,58 @@ struct ScoreTable: View {
 
     var body: some View {
         let table = rows
-        return VStack(spacing: 0) {
-            Rule(color: palette.rule)
+        return VStack(spacing: 10) {
             ForEach(table.indices, id: \.self) { rowIndex in
-                HStack(spacing: 0) {
+                HStack(spacing: 10) {
                     ForEach(0..<3, id: \.self) { column in
-                        if column > 0 {
-                            Rectangle().fill(palette.rule).frame(width: 2)
-                        }
                         if column < table[rowIndex].count {
-                            cell(table[rowIndex][column], first: column == 0)
+                            cell(table[rowIndex][column])
                         } else {
                             Color.clear.frame(maxWidth: .infinity)
                         }
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
-                Rule(color: palette.rule)
             }
         }
     }
 
     @ViewBuilder
-    private func cell(_ cell: Cell, first: Bool) -> some View {
+    private func cell(_ cell: Cell) -> some View {
         if cell.isLocked {
             Button(action: onLocked) {
-                face(cell, first: first)
+                face(cell)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(cell.title), locked")
             .accessibilityHint("Opens the unlock page")
         } else {
-            face(cell, first: first)
+            face(cell)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(cell.score.map { "\(cell.title) \($0) out of 100" } ?? cell.title)
         }
     }
 
-    private func face(_ cell: Cell, first: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+    /// One rounded card: the number in the headline serif over its label. The total is in pink.
+    private func face(_ cell: Cell) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        return VStack(spacing: 4) {
+            Text(cell.score.map { String($0) } ?? "—")
+                .font(Theme.display(28, relativeTo: .title2))
+                .foregroundStyle(cell.isLocked ? palette.muted : (cell.id == "total" ? palette.pink : palette.text))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Text(cell.title)
                 .capsLabel(size: 10, tracking: 1.5, color: palette.muted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            Text(cell.score.map { String($0) } ?? "—")
-                .font(Theme.display(24, relativeTo: .title2))
-                .foregroundStyle(cell.isLocked ? palette.muted : palette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
         }
-        .padding(.vertical, 12)
-        .padding(.leading, first ? 0 : 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(Rectangle())
+        .padding(.vertical, 14)
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity)
+        .background(palette.surface.opacity(0.85), in: shape)
+        .overlay(shape.strokeBorder(palette.hairline, lineWidth: 1))
+        .contentShape(shape)
     }
 }
 

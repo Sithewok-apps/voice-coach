@@ -11,10 +11,9 @@ struct MarkedUpView: View {
 
     @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var colorScheme
     @State private var showPaywall = false
 
-    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var palette: Palette { Theme.nerve }
 
     var body: some View {
         let take = Markup.mark(spoken?.words ?? [])
@@ -42,7 +41,7 @@ struct MarkedUpView: View {
                 }
                 .padding(20)
             }
-            .pageBackground()
+            .stageBackground()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
@@ -88,7 +87,7 @@ struct MarkedUpView: View {
     /// Free users stop after two lines.
     private var lockedPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Locked").capsLabel(bold: true, color: palette.redText)
+            Text("Locked").capsLabel(bold: true, color: palette.pink)
             Text("These are the first two lines. The rest of the take, marked up, and the three counts open with the one-time unlock.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.text)

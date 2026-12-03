@@ -1,56 +1,60 @@
 import SwiftUI
 
-/// One take on the wall of prints: a paper card with the print, its Nº, date, type and score,
-/// and the title of the Library piece when the take was pressed from one.
-/// Cards are always paper, like prints pinned to a wall, whatever the appearance of the screen.
+/// One take on the wall of prints: a rounded dark card with the glowing print in its type's own
+/// colours, the type in italic serif, the score, its Nº and date, the title of the Library piece
+/// when the take was of one, and "One take" when it was recorded with no retakes.
 struct PrintCard: View {
     let entry: HistoryEntry
     let number: Int
-    /// True on the dark wall, where the card needs no border.
-    let onDarkWall: Bool
 
-    private var paper: Palette { Theme.paper }
-    /// The title of the Library piece this take was pressed from. Nil for any other take.
+    private var palette: Palette { Theme.nerve }
+    /// The title of the Library piece this take was of. Nil for any other take.
     private var pieceTitle: String? { Library.piece(entry.piece)?.title }
+    private var isOneTake: Bool { entry.extras?.oneTake == true }
 
     var body: some View {
         let type = entry.voiceType
+        let shape = RoundedRectangle(cornerRadius: ThemeCard.radius, style: .continuous)
         return VStack(alignment: .leading, spacing: 8) {
             if let take = entry.take, let type {
-                VoiceprintView(data: take.voiceprint, ink: type.ink, finish: .day)
+                VoiceprintView(data: take.voiceprint, ink: type.ink)
             } else {
                 // A take saved before prints were kept: there is nothing true to draw.
                 Color.clear
                     .aspectRatio(1, contentMode: .fit)
                     .overlay(
                         Text("No print kept")
-                            .capsLabel(size: 10, tracking: 2, color: paper.muted)
+                            .capsLabel(size: 10, tracking: 2, color: palette.muted)
                     )
             }
-            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(LabelText.number(number)) · \(LabelText.shortDate(entry.date))")
-                        .capsLabel(size: 9.5, tracking: 1.2, bold: true, color: paper.text)
-                    Text(type?.name ?? "Early take")
-                        .capsLabel(size: 9.5, tracking: 1.2, bold: true, color: paper.redText)
-                    if let pieceTitle {
-                        Text(pieceTitle)
-                            .capsLabel(size: 9, tracking: 0.8, color: paper.muted)
-                    }
-                }
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(type?.name ?? "Early take")
+                    .font(Theme.display(17, relativeTo: .headline, italic: true))
+                    .foregroundStyle(palette.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                 Spacer(minLength: 2)
                 Text("\(entry.total)")
-                    .font(Theme.display(22, relativeTo: .title2))
-                    .foregroundStyle(paper.text)
+                    .font(Theme.display(20, relativeTo: .title3))
+                    .foregroundStyle(palette.text)
                     .lineLimit(1)
             }
+            VStack(alignment: .leading, spacing: 3) {
+                Text("\(LabelText.number(number)) · \(LabelText.shortDate(entry.date))")
+                    .capsLabel(size: 9.5, tracking: 1.2, color: palette.muted)
+                if isOneTake {
+                    Text("One take").capsLabel(size: 9.5, tracking: 1.2, bold: true, color: palette.pink)
+                }
+                if let pieceTitle {
+                    Text(pieceTitle).capsLabel(size: 9, tracking: 0.8, color: palette.muted)
+                }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
         }
         .padding(12)
-        .background(PaperBackground(color: onDarkWall ? paper.background : paper.surface))
-        .overlay(Rectangle().strokeBorder(paper.hairline, lineWidth: onDarkWall ? 0 : 1))
-        .shadow(color: Color.black.opacity(onDarkWall ? 0.5 : 0.14), radius: 6, x: 0, y: 3)
+        .background(palette.surface.opacity(0.85), in: shape)
+        .overlay(shape.strokeBorder(palette.hairline, lineWidth: 1))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(spoken(type))
     }
@@ -59,7 +63,8 @@ struct PrintCard: View {
         let day = entry.date.formatted(date: .abbreviated, time: .omitted)
         let name = type.map { $0.name + ", " } ?? ""
         let piece = pieceTitle.map { $0 + ", " } ?? ""
-        return "Print number \(number), \(day), \(piece)\(name)Voice Score \(entry.total) out of 100"
+        let oneTake = isOneTake ? "one take, " : ""
+        return "Print number \(number), \(day), \(piece)\(name)\(oneTake)Voice Score \(entry.total) out of 100"
     }
 }
 
