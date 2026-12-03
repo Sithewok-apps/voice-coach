@@ -24,7 +24,7 @@ enum AppConfig {
 
     static let onboarding = OnboardingConfig(
         welcomeTitle: "A clear, confident voice in 5 minutes a day",
-        welcomeText: "Record 30 seconds, get your Voice Score, and practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
+        welcomeText: "Record 30 seconds, see your voiceprint and your Voice Score, and practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
         questions: [
             QuizQuestion(id: "focus", prompt: "What would you most like to work on?", options: [
                 "Speaking at a steady pace",
@@ -49,14 +49,15 @@ enum AppConfig {
                 "In the evening"
             ])
         ],
-        summaryTitle: "Your plan",
+        summaryTitle: "How it works",
+        // The quiz answers are saved but don't change the plan yet, so this page promises nothing personal.
         summary: { answers in
             var lines: [String] = []
-            if let focus = answers["focus"] { lines.append("Your focus: \(focus.lowercased())") }
-            if let place = answers["where"] { lines.append("Practice you can use in \(place.lowercased())") }
-            lines.append("21 days of short drills, about 5 minutes a day")
-            lines.append("A Voice Score from 0 to 100 to see how you're doing")
+            if let focus = answers["focus"] { lines.append("Your goal: \(focus.lowercased())") }
             lines.append("Start with one 30-second recording")
+            lines.append("See your voiceprint, your voice type and a Voice Score from 0 to 100")
+            lines.append("Practise with the 21-day plan of short drills, about 5 minutes a day")
+            lines.append("Everything is measured on this iPhone")
             return lines
         },
         finishLabel: "Continue"

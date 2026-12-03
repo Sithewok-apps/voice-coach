@@ -30,6 +30,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSMicrophoneUsageDescription: Voice Score records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed on this iPhone and is not saved or sent anywhere.
         NSSpeechRecognitionUsageDescription: Voice Score turns your recording into text on this iPhone to count your words per minute and filler words. Your audio is never sent to a server.

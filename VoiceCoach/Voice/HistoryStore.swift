@@ -44,6 +44,11 @@ final class HistoryStore: ObservableObject {
         decoder.dateDecodingStrategy = .iso8601
         if let saved = try? decoder.decode([HistoryEntry].self, from: data) {
             entries = saved.sorted { $0.date < $1.date }
+        } else {
+            // Unreadable file: keep it as history.bad.json so the next save can't overwrite it.
+            let backup = fileURL.deletingLastPathComponent().appendingPathComponent("history.bad.json")
+            try? FileManager.default.removeItem(at: backup)
+            try? FileManager.default.moveItem(at: fileURL, to: backup)
         }
     }
 

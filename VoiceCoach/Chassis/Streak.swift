@@ -11,7 +11,7 @@ final class Streak: ObservableObject {
     private let defaults: UserDefaults
     private let calendar: Calendar
 
-    init(key: String = "streak", defaults: UserDefaults = .standard, calendar: Calendar = .current) {
+    init(key: String = "streak", defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
         self.key = key
         self.defaults = defaults
         self.calendar = calendar

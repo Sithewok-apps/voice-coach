@@ -68,6 +68,9 @@ final class Recorder: ObservableObject {
 
         let made = SpeechSession.make(authorized: speechAllowed, locale: Self.locale)
         let capture = AudioCapture()
+        capture.onConfigurationChange = { [weak self] in
+            Task { @MainActor [weak self] in self?.handleConfigurationChange(run: thisRun) }
+        }
         made.session?.begin()
         do {
             try capture.start(maxSeconds: maxSeconds, request: made.session?.request)
@@ -107,10 +110,10 @@ final class Recorder: ObservableObject {
         level = 0
 
         var words: [SpokenWord]?
-        if let speech {
-            words = await speech.finish()
-            self.speech = nil
-        }
+        // Take the session out first: a new take may start while we wait for the transcript.
+        let session = speech
+        speech = nil
+        if let session { words = await session.finish() }
         // Cancelled (or interrupted) while waiting for the transcript.
         guard run == thisRun, phase == .finishing else { return }
 
@@ -146,5 +149,13 @@ final class Recorder: ObservableObject {
               isBusy else { return }
         cancel()
         phase = .failed("The recording was interrupted. Tap the button to try again.")
+    }
+
+    /// The microphone changed mid-take (for example headphones were plugged in). The engine has
+    /// stopped, so the take can't be trusted: drop it and say why.
+    private func handleConfigurationChange(run changedRun: Int) {
+        guard run == changedRun, phase == .recording else { return }
+        cancel()
+        phase = .failed("The microphone changed during the take (for example, headphones were connected). Tap the button to record again.")
     }
 }

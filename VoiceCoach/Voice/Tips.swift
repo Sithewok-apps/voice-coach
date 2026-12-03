@@ -35,9 +35,9 @@ enum Tips {
         case .pace:
             let wpm = Int((measures.wordsPerMinute ?? 0).rounded())
             if wpm > 170 {
-                return "You spoke at about \(wpm) words a minute, which is quick. Aim for 140 to 170: finish each sentence, breathe, then start the next."
+                return "You spoke at about \(wpm) words a minute, which is quick. Aim for 130 to 170: finish each sentence, breathe, then start the next."
             }
-            return "You spoke at about \(wpm) words a minute, which is on the slow side. Aim for 140 to 170: keep your pauses, but move through each phrase without stopping mid-thought."
+            return "You spoke at about \(wpm) words a minute, which is on the slow side. Aim for 130 to 170: keep your pauses, but move through each phrase without stopping mid-thought."
         case .fillers:
             let count = measures.fillerCount ?? 0
             return "We counted \(count) filler \(count == 1 ? "word" : "words"). When you feel one coming, close your mouth and pause instead. A short silence sounds more confident than \"um\"."

@@ -8,25 +8,32 @@ struct RootView: View {
     @State private var showPaywall = false
 
     var body: some View {
-        if onboardingDone {
-            TabView {
-                TodayView()
-                    .tabItem { Label("Today", systemImage: "sun.max") }
-                ProgressTab()
-                    .tabItem { Label("Progress", systemImage: "chart.line.uptrend.xyaxis") }
-                NavigationStack {
-                    SettingsView(paywall: AppConfig.paywall)
-                        .navigationTitle("Settings")
+        Group {
+            if onboardingDone {
+                TabView {
+                    TodayView()
+                        .tabItem { Label("Today", systemImage: "sun.max") }
+                    ProgressTab()
+                        .tabItem { Label("Progress", systemImage: "chart.line.uptrend.xyaxis") }
+                    NavigationStack {
+                        SettingsView(paywall: AppConfig.paywall)
+                            .navigationTitle("Settings")
+                    }
+                    .tabItem { Label("Settings", systemImage: "gearshape") }
                 }
-                .tabItem { Label("Settings", systemImage: "gearshape") }
-            }
-            .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
-        } else {
-            OnboardingView(config: AppConfig.onboarding) { answers in
-                onboardingFocus = answers["focus"] ?? ""
-                onboardingDone = true
-                showPaywall = true
+                .tint(Theme.pink)
+            } else {
+                OnboardingView(
+                    config: AppConfig.onboarding,
+                    hero: AnyView(VoiceprintView(data: VoiceprintData.sample).accessibilityHidden(true))
+                ) { answers in
+                    onboardingFocus = answers["focus"] ?? ""
+                    onboardingDone = true
+                    showPaywall = true
+                }
             }
         }
+        // On the group, not on a branch, so the sheet survives the switch from onboarding to the tabs.
+        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
     }
 }

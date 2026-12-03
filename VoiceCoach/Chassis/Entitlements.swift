@@ -78,7 +78,11 @@ final class Entitlements: ObservableObject {
         do {
             switch try await product.purchase() {
             case .success(let result):
-                if case .verified(let transaction) = result { await transaction.finish() }
+                if case .verified(let transaction) = result {
+                    await transaction.finish()
+                } else {
+                    message = "We couldn't confirm the purchase. Tap Restore purchases."
+                }
                 await refresh()
             case .pending:
                 message = "Your purchase is waiting for approval. Pro will unlock once it's approved."

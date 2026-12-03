@@ -14,6 +14,9 @@ struct VoiceCoachApp: App {
                 .environmentObject(history)
                 .environmentObject(streak)
                 .environmentObject(progress)
+                // The Voiceprint look is dark only.
+                .preferredColorScheme(.dark)
+                .tint(Theme.pink)
         }
     }
 }

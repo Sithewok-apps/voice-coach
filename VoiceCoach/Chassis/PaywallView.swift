@@ -32,10 +32,16 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(config.title).font(.largeTitle.bold())
-                    VStack(alignment: .leading, spacing: 10) {
+                    Text(config.title)
+                        .displayFont(.title)
+                        .foregroundStyle(Theme.ink)
+                    VStack(alignment: .leading, spacing: 12) {
                         ForEach(config.benefits, id: \.self) { line in
-                            Label(line, systemImage: "checkmark.circle.fill")
+                            Label {
+                                Text(line).foregroundStyle(Theme.ink)
+                            } icon: {
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.cyan)
+                            }
                         }
                     }
                     if entitlements.products.isEmpty {
@@ -47,17 +53,25 @@ struct PaywallView: View {
                         if let product = selected { buyButton(product) }
                     }
                     Button("Restore purchases") { Task { await entitlements.restore() } }
-                        .frame(maxWidth: .infinity)
+                        .buttonStyle(.voiceQuiet)
                         .disabled(entitlements.buying)
                     legal
                 }
-                .padding()
+                .padding(20)
             }
+            .glowBackground()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Not now") { dismiss() } }
             }
             .task { await entitlements.loadProducts() }
-            .onChange(of: entitlements.isPro) { if entitlements.isPro { dismiss() } }
+            // `initial: true` so someone who already subscribes never sees a Subscribe button, and
+            // clearing the message means no stale alert shows up over the next screen.
+            .onChange(of: entitlements.isPro, initial: true) {
+                if entitlements.isPro {
+                    entitlements.message = nil
+                    dismiss()
+                }
+            }
             .alert(entitlements.message ?? "", isPresented: .init(get: { entitlements.message != nil }, set: { if !$0 { entitlements.message = nil } })) {
                 Button("OK", role: .cancel) {}
             }
@@ -75,21 +89,18 @@ struct PaywallView: View {
         } label: {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(product.displayName).font(.headline)
-                    Text(SubscriptionText.priceLine(product))
+                    Text(product.displayName).font(.headline).foregroundStyle(Theme.ink)
+                    Text(SubscriptionText.priceLine(product)).foregroundStyle(Theme.ink)
                     if let offer = offerLine(product) {
-                        Text(offer).font(.subheadline).foregroundStyle(.secondary)
+                        Text(offer).font(.subheadline).foregroundStyle(Theme.soft)
                     }
                 }
                 Spacer()
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(isSelected ? Theme.pink : Theme.muted)
             }
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(isSelected ? Color.accentColor : Color.clear, lineWidth: 2))
+            .themeCard(selected: isSelected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
@@ -97,26 +108,21 @@ struct PaywallView: View {
 
     private func buyButton(_ product: Product) -> some View {
         let trial = entitlements.introEligible.contains(product.id) && SubscriptionText.hasFreeTrial(product)
-        return VStack(spacing: 8) {
+        return VStack(spacing: 10) {
             Button {
                 Task { await entitlements.buy(product) }
             } label: {
-                Group {
-                    if entitlements.buying {
-                        ProgressView()
-                    } else {
-                        Text(trial ? "Start free trial" : "Subscribe")
-                    }
+                if entitlements.buying {
+                    ProgressView().tint(Color.white)
+                } else {
+                    Text(trial ? "Start free trial" : "Subscribe")
                 }
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.voicePrimary)
             .disabled(entitlements.buying)
             Text("\(offerLine(product) ?? SubscriptionText.priceLine(product)). Renews automatically. Cancel anytime.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.soft)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
         }
@@ -126,27 +132,31 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 10) {
             if entitlements.loading {
                 HStack(spacing: 10) {
-                    ProgressView()
+                    ProgressView().tint(Theme.lilac)
                     Text("Loading subscription options…")
                 }
             } else {
                 Text("Subscription options aren't available right now. Check your connection and try again.")
                 Button("Try again") { Task { await entitlements.loadProducts() } }
+                    .buttonStyle(.voiceQuiet)
             }
         }
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Theme.soft)
     }
 
+    /// The subscription small print and the two legal links. Kept at full contrast so it is easy to read.
     private var legal: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Text("Payment is charged to your Apple Account when you confirm. If you start with a free trial, you are charged when the trial ends unless you cancel at least 24 hours before. The subscription then renews automatically at the price shown, for the same length each time, until you cancel. Cancel anytime in the Settings app: tap your name, then Subscriptions.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
-            HStack(spacing: 20) {
+                .foregroundStyle(Theme.soft)
+            HStack(spacing: 24) {
                 Link("Terms of Use", destination: config.links.terms)
                 Link("Privacy Policy", destination: config.links.privacy)
             }
-            .font(.footnote)
+            .font(.footnote.weight(.semibold))
+            .underline()
+            .tint(Theme.lilac)
         }
     }
 }

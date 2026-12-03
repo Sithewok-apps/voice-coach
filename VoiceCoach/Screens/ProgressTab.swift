@@ -26,11 +26,13 @@ struct ProgressTab: View {
                     if history.saveFailed {
                         Text("Your latest score couldn't be saved to this iPhone's storage.")
                             .font(.footnote)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Theme.coral)
                     }
                 }
-                .padding()
+                .padding(20)
+                .foregroundStyle(Theme.ink)
             }
+            .background(Theme.background)
             .navigationTitle("Progress")
         }
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
@@ -39,7 +41,9 @@ struct ProgressTab: View {
     private var chart: some View {
         Chart(history.entries) { entry in
             LineMark(x: .value("Date", entry.date), y: .value("Score", entry.total))
+                .foregroundStyle(Theme.pink)
             PointMark(x: .value("Date", entry.date), y: .value("Score", entry.total))
+                .foregroundStyle(Theme.pink)
         }
         .chartYScale(domain: 0...100)
         .frame(height: 220)
@@ -53,26 +57,26 @@ struct ProgressTab: View {
         return HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.date.formatted(date: .abbreviated, time: .shortened)).font(.subheadline.weight(.medium))
-                Text(parts.joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary)
+                Text(parts.joined(separator: " · ")).font(.footnote).foregroundStyle(Theme.muted)
             }
             Spacer()
-            Text("\(entry.total)").font(.title3.bold()).monospacedDigit()
+            Text("\(entry.total)").displayFont(.title3).monospacedDigit()
         }
     }
 
     private var lockedView: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let latest = history.latest {
-                Text("Latest score: \(latest.total) out of 100").font(.title3.bold())
+                Text("Latest score: \(latest.total) out of 100").displayFont(.title3)
             }
             Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "score" : "scores"). The progress chart and full history are part of Pro.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.soft)
             Button {
                 showPaywall = true
             } label: {
-                Label("See Pro options", systemImage: "lock.open").frame(maxWidth: .infinity)
+                Label("See Pro options", systemImage: "lock.open")
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.voiceQuiet)
         }
     }
 }

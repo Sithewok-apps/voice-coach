@@ -18,9 +18,9 @@ enum Scoring {
         }
     }
 
-    /// Pace: 100 from 140 to 170 words per minute. Falls in a straight line to 0 at 80 (slow) and at 240 (fast).
+    /// Pace: 100 from 130 to 170 words per minute. Falls in a straight line to 0 at 80 (slow) and at 240 (fast).
     static func pace(wordsPerMinute wpm: Double) -> Int {
-        if wpm < 140 { return whole(ramp(wpm, zeroAt: 80, fullAt: 140)) }
+        if wpm < 130 { return whole(ramp(wpm, zeroAt: 80, fullAt: 130)) }
         if wpm > 170 { return whole(ramp(wpm, zeroAt: 240, fullAt: 170)) }
         return 100
     }

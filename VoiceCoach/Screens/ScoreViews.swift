@@ -1,38 +1,15 @@
 import SwiftUI
 
 enum ScoreStyle {
-    /// One colour scale for every score, so a number always looks the same.
+    /// One colour scale for every score bar, so a number always looks the same.
     static func color(for score: Int) -> Color {
-        if score >= 80 { return .green }
-        if score >= 60 { return .orange }
-        return .red
+        if score >= 80 { return Theme.cyan }
+        if score >= 60 { return Theme.orange }
+        return Theme.pink
     }
 }
 
-/// The big ring with the score in the middle.
-struct ScoreRing: View {
-    let score: Int
-    var lineWidth: CGFloat = 16
-    var caption = "Voice Score"
-
-    var body: some View {
-        ZStack {
-            Circle().stroke(Color.secondary.opacity(0.2), lineWidth: lineWidth)
-            Circle()
-                .trim(from: 0, to: CGFloat(min(max(score, 0), 100)) / 100)
-                .stroke(ScoreStyle.color(for: score), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-            VStack(spacing: 2) {
-                Text("\(score)").font(.system(size: 64, weight: .bold, design: .rounded))
-                Text(caption).font(.subheadline).foregroundStyle(.secondary)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(caption) \(score) out of 100")
-    }
-}
-
-/// A sub-score with its bar, or a locked row when `score` is nil.
+/// A sub-score with its bar, or a locked row when `score` is nil. Used by the drills.
 struct SubScoreRow: View {
     let metric: Metric
     let score: Int?
@@ -43,15 +20,16 @@ struct SubScoreRow: View {
                 Label(metric.title, systemImage: metric.symbol).font(.headline)
                 Spacer()
                 if let score {
-                    Text("\(score)").font(.headline).monospacedDigit()
+                    Text("\(score)").displayFont(.headline).monospacedDigit()
                 } else {
-                    Image(systemName: "lock.fill").foregroundStyle(.secondary)
+                    Image(systemName: "lock.fill").foregroundStyle(Theme.muted)
                 }
             }
+            .foregroundStyle(Theme.ink)
             if let score {
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
-                        Capsule().fill(Color.secondary.opacity(0.2))
+                        Capsule().fill(Theme.line)
                         Capsule()
                             .fill(ScoreStyle.color(for: score))
                             .frame(width: geometry.size.width * CGFloat(min(max(score, 0), 100)) / 100)
@@ -59,26 +37,40 @@ struct SubScoreRow: View {
                 }
                 .frame(height: 8)
             }
-            Text(metric.blurb).font(.footnote).foregroundStyle(.secondary)
+            Text(metric.blurb).font(.footnote).foregroundStyle(Theme.muted)
         }
         .accessibilityElement(children: .combine)
     }
 }
 
-/// A row of bars that fill with the live microphone level (0...1).
-struct LevelMeter: View {
-    let level: Double
-    private let bars = 24
+/// A sub-score as a small bordered chip: the number in the metric's colour over its name in caps.
+/// With a nil `score` it shows a lock instead (the result screen wraps that in a button to the paywall).
+struct ScoreChip: View {
+    let metric: Metric
+    let score: Int?
 
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<bars, id: \.self) { index in
-                Capsule()
-                    .fill(Double(index) < level * Double(bars) ? Color.accentColor : Color.secondary.opacity(0.25))
-                    .frame(width: 6, height: 28)
+        VStack(spacing: 6) {
+            if let score {
+                Text("\(score)")
+                    .displayFont(.title2)
+                    .foregroundStyle(Theme.color(for: metric))
+            } else {
+                Image(systemName: "lock.fill")
+                    .font(.title3)
+                    .foregroundStyle(Theme.muted)
             }
+            Text(metric.title)
+                .capsLabel(tracking: 1)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
-        .animation(.linear(duration: 0.05), value: level)
-        .accessibilityHidden(true)
+        .padding(.vertical, 14)
+        .padding(.horizontal, 6)
+        .frame(maxWidth: .infinity, minHeight: 76)
+        .background(Theme.card.opacity(0.5), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(score.map { "\(metric.title) \($0) out of 100" } ?? "\(metric.title), locked")
     }
 }

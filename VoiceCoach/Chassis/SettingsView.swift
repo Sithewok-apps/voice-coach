@@ -34,13 +34,17 @@ struct SettingsView: View {
                     if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }
                 }
             }
+            .listRowBackground(Theme.card)
             Section("About") {
                 Link("Privacy Policy", destination: paywall.links.privacy)
                 Link("Terms of Use", destination: paywall.links.terms)
                 Link("Support", destination: paywall.links.support)
                 LabeledContent("Version", value: version)
             }
+            .listRowBackground(Theme.card)
         }
+        .scrollContentBackground(.hidden)
+        .background(Theme.background)
         .sheet(isPresented: $showPaywall) { PaywallView(config: paywall) }
         .alert(note ?? "", isPresented: .init(get: { note != nil }, set: { if !$0 { note = nil } })) {
             Button("OK", role: .cancel) {}

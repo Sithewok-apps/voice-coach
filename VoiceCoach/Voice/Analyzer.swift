@@ -7,8 +7,13 @@ enum Analyzer {
     /// Filler words and phrases from the spec. "umm", "uhm" and "uhh" are spellings of "um" and "uh".
     static let fillerWords: Set<String> = ["um", "umm", "uhm", "uh", "uhh", "like", "basically", "actually", "literally"]
     static let fillerPhrases: [[String]] = [["you", "know"], ["kind", "of"], ["sort", "of"]]
-    /// Pitch needs at least this many voiced 20 ms frames (1 second) to say anything.
-    static let minimumVoicedFrames = 50
+    /// The stretch from the first to the last speech sound must be at least this long.
+    static let minimumSpeakingSeconds = 6.0
+    /// Fewer recognised words than this can't give a fair Pace, Fillers or Clarity score.
+    static let minimumWords = 8
+    /// Pitch needs at least this many voiced 20 ms frames (1.5 seconds) to say anything. A take with
+    /// neither this much voiced sound nor `minimumWords` words gets no score at all.
+    static let minimumVoicedFrames = 75
     /// Pitch values further than this from the median are treated as octave slips and dropped.
     static let maxSemitonesFromMedian = 9.0
 
@@ -17,6 +22,7 @@ enum Analyzer {
         guard let envelope = Envelope.measure(samples: recording.samples, sampleRate: recording.sampleRate) else {
             return .failure(.noSpeech)
         }
+        guard envelope.speakingSpan >= minimumSpeakingSeconds else { return .failure(.tooShort) }
 
         var measures = Measures()
         var scores: [Metric: Int] = [:]
@@ -31,6 +37,11 @@ enum Analyzer {
         scores[.steadiness] = Scoring.steadiness(pauseShare: envelope.pauseShare, longPauses: envelope.longPauseCount, loudnessSD: envelope.loudnessSD)
 
         let track = PitchTracker.track(samples: recording.samples, sampleRate: recording.sampleRate)
+        let tokens = words(in: recording.words ?? [])
+        // Silence, room noise or a one-second take: nothing here is worth a score.
+        guard tokens.count >= minimumWords || track.voiced.count >= minimumVoicedFrames else {
+            return .failure(.noSpeech)
+        }
         if let pitch = pitchSpread(track.voiced) {
             measures.pitchSemitoneSD = pitch.spread
             measures.medianPitchHz = pitch.median
@@ -39,10 +50,9 @@ enum Analyzer {
             notes.append("Expression was skipped because we couldn't follow your pitch clearly. A quieter room usually helps.")
         }
 
-        let tokens = words(in: recording.words ?? [])
         let minutes = max(envelope.speakingSpan, 1) / 60
-        if tokens.isEmpty {
-            let reason = recording.transcriptNote ?? "We couldn't make out any words in this take."
+        if tokens.count < minimumWords {
+            let reason = recording.transcriptNote ?? "We couldn't make out enough words in this take."
             notes.append("Pace, Fillers and Clarity were skipped. \(reason)")
         } else {
             let fillerCount = countFillers(tokens)
@@ -60,12 +70,14 @@ enum Analyzer {
             }
         }
 
+        let levels = Envelope.frameLevels(samples: recording.samples, sampleRate: recording.sampleRate)
         return .success(Analysis(
             total: Scoring.total(scores),
             scores: scores,
             skipNote: notes.isEmpty ? nil : notes.joined(separator: " "),
             measures: measures,
-            duration: recording.duration
+            duration: recording.duration,
+            voiceprint: VoiceprintData.make(track: track, levels: levels, measures: measures, scores: scores)
         ))
     }
 

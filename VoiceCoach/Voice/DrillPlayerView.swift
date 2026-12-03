@@ -34,21 +34,20 @@ struct DrillPlayerView: View {
                     if let metric = drill.metric {
                         Label("Target: \(metric.title) score of \(drill.target) or more", systemImage: "target")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Theme.muted)
                     }
                     if let script = drill.script {
                         Text(script)
                             .font(.title3)
-                            .padding()
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
+                            .lineSpacing(5)
+                            .themeCard()
                     }
                     if let beats = drill.beatsPerMinute { MetronomeDot(beatsPerMinute: beats) }
 
                     if drill.metric == nil {
                         BreathingGuide(seconds: drill.seconds) { breathingDone = true }
                     } else if analyzing {
-                        ProgressView("Measuring…").frame(maxWidth: .infinity)
+                        ProgressView("Measuring…").tint(Theme.pink).frame(maxWidth: .infinity)
                     } else {
                         RecordPanel(maxSeconds: Double(drill.seconds)) { recording in handle(recording) }
                     }
@@ -59,13 +58,15 @@ struct DrillPlayerView: View {
                         onDone()
                         dismiss()
                     } label: {
-                        Text("Mark as done").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                        Text("Mark as done")
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.voicePrimary)
                     .disabled(!canFinish)
                 }
-                .padding()
+                .padding(20)
+                .foregroundStyle(Theme.ink)
             }
+            .background(Theme.background)
             .navigationTitle(drill.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -88,9 +89,9 @@ struct DrillPlayerView: View {
         case .unscored(let reason):
             Label("This drill couldn't be scored, but the practice still counts. \(reason)", systemImage: "info.circle")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.muted)
         case .problem(let message):
-            Text(message).font(.subheadline).foregroundStyle(.red)
+            Text(message).font(.subheadline).foregroundStyle(Theme.coral)
         }
     }
 

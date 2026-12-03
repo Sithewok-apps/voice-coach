@@ -8,7 +8,7 @@ enum Passages {
         "Every morning the harbour wakes before the town does. Small boats rock on the grey water while the first ferry sounds its horn. A baker carries warm trays across the square, and the smell of bread follows him. By eight o'clock the cafes are open, the market is busy, and the gulls are arguing over scraps. It is an ordinary day, and that is exactly what makes it lovely.",
         "When you explain something new, start with why it matters. Give one example that people can picture. Use short sentences, and leave a little space between them. If you lose your place, do not apologise. Simply breathe, find your next point and carry on. Most listeners never notice a pause. What they notice is whether you sound interested in what you are saying, so let your voice rise and fall.",
         "A walk is the simplest way I know to clear my head. I leave my phone in my pocket and pay attention to small things: the sound of my steps, the colour of the sky, a dog pulling at its lead. After ten minutes my shoulders drop. After twenty, the problem I was stuck on usually looks smaller. I come home with fewer worries and at least one better idea.",
-        "Thank you all for coming. I would like to share three things today. First, where we are now. Second, what we learned over the past few months. Third, what happens next and how you can help. I will keep it short, and there will be time for questions at the end. If anything is unclear along the way, please stop me. Let us begin with where we are.",
+        "Thank you all for coming. I want to share three things today. First, where we are now. Second, what we learned over the past few months. Third, what happens next and how you can help. I will keep it short, and there will be time for questions at the end. If anything is unclear along the way, please stop me. Let us begin with where we are.",
         "Learning any skill follows the same quiet pattern. At first it feels awkward, and progress is hard to see. Then, one day, something that used to take effort happens without thinking. The secret is not talent. It is showing up for a few minutes, most days, and paying attention to one small thing at a time. Speaking is no different. A little practice, repeated often, adds up to real change."
     ]
 
@@ -40,11 +40,11 @@ enum Passages {
     static let talkPrompts: [String] = [
         "Describe your morning so far, step by step.",
         "Explain how to make your favourite meal.",
-        "Talk about a place you would like to visit, and why.",
+        "Talk about a place you want to visit, and why.",
         "Describe your job or studies to someone who has never heard of them.",
         "Tell the story of a film or book you enjoyed.",
         "Give your opinion: are mornings or evenings better?",
-        "Teach a simple skill you know well, as if to a friend."
+        "Teach a simple skill you are good at, as if to a friend."
     ]
 
     /// Picks by position, wrapping around. Never random, so the choice is repeatable.

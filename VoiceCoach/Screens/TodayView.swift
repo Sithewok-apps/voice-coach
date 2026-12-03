@@ -17,13 +17,16 @@ struct TodayView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    header
                     streakCard
                     checkCard
                     if let day { sessionCard(day) }
                 }
-                .padding()
+                .padding(20)
             }
-            .navigationTitle("Today")
+            .glowBackground()
+            // The header below stands in for the system title bar.
+            .toolbar(.hidden, for: .navigationBar)
         }
         .fullScreenCover(isPresented: $showCheck) { CheckFlowView() }
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
@@ -38,11 +41,24 @@ struct TodayView: View {
         streak.markToday()
     }
 
+    /// The date in small caps over a wide, heavy "Today".
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Date().formatted(.dateTime.weekday(.wide).day().month(.abbreviated))).capsLabel()
+            Text("Today")
+                .displayFont(.largeTitle)
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+    }
+
     private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12, content: content)
-            .padding()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+            .foregroundStyle(Theme.ink)
+            .themeCard()
     }
 
     private var streakCard: some View {
@@ -50,46 +66,50 @@ struct TodayView: View {
         let title: String = days == 1 ? "1 day streak" : "\(days) day streak"
         let note: String = streak.doneToday() ? "You've practised today. See you tomorrow." : "Record a score or finish a drill to keep your streak going."
         return card {
-            Label(title, systemImage: "flame.fill")
-                .font(.title2.bold())
+            Label {
+                Text(title).displayFont(.title3)
+            } icon: {
+                Image(systemName: "flame.fill").font(.title3).foregroundStyle(Theme.orange)
+            }
             Text(note)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Theme.soft)
             if streak.best > 1 {
-                Text("Best: \(streak.best) days").font(.footnote).foregroundStyle(.secondary)
+                Text("Best: \(streak.best) days").font(.footnote).foregroundStyle(Theme.muted)
             }
         }
     }
 
     private var checkCard: some View {
         card {
-            Text("Voice Score").font(.title3.bold())
+            Text("Voice Score").displayFont(.title3)
             if let latest = history.latest {
-                Text("Last score: \(latest.total) out of 100").foregroundStyle(.secondary)
+                Text("Last score: \(latest.total) out of 100").foregroundStyle(Theme.soft)
             } else {
-                Text("Record 20 to 30 seconds and see how you sound.").foregroundStyle(.secondary)
+                Text("Record 20 to 30 seconds and see your voiceprint.").foregroundStyle(Theme.soft)
             }
             Button {
                 showCheck = true
             } label: {
-                Label("Check my Voice Score", systemImage: "mic.fill").frame(maxWidth: .infinity)
+                Label("Check my Voice Score", systemImage: "mic.fill")
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.voicePrimary)
         }
     }
 
     private func sessionCard(_ day: PlanDay) -> some View {
         let locked = day.number > Plan.freeDays && !entitlements.isPro
         return card {
-            Text("Day \(day.number) of \(Plan.days.count): \(day.title)").font(.title3.bold())
-            Text("\(day.drills.count) drills, about 5 minutes").foregroundStyle(.secondary)
+            Text("Day \(day.number) of \(Plan.days.count)").capsLabel()
+            Text(day.title).displayFont(.title3)
+            Text("\(day.drills.count) drills, about 5 minutes").foregroundStyle(Theme.soft)
             if locked {
                 Text("Day 1 is free. The rest of the 21-day plan is part of Pro.")
                 Button {
                     showPaywall = true
                 } label: {
-                    Label("See Pro options", systemImage: "lock.open").frame(maxWidth: .infinity)
+                    Label("See Pro options", systemImage: "lock.open")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.voiceQuiet)
             } else {
                 ForEach(day.drills) { drill in drillRow(drill) }
                 if progress.finishedPlan {
@@ -109,16 +129,18 @@ struct TodayView: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: progress.isDone(drill) ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(progress.isDone(drill) ? Color.green : Color.secondary)
+                    .foregroundStyle(progress.isDone(drill) ? Theme.cyan : Theme.muted)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(drill.title).font(.body.weight(.medium))
                     Text(detail)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Theme.muted)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Theme.muted)
             }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

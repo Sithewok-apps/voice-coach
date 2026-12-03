@@ -93,6 +93,8 @@ struct Analysis: Sendable, Equatable {
     let skipNote: String?
     let measures: Measures
     let duration: Double
+    /// What the voiceprint drawing is made from.
+    let voiceprint: VoiceprintData
 
     /// Measured scores, in the fixed display order.
     var available: [Metric] { Metric.allCases.filter { scores[$0] != nil } }
@@ -106,7 +108,7 @@ enum AnalysisFailure: Error, Equatable, Sendable {
     var message: String {
         switch self {
         case .tooShort:
-            return "That was a bit short. Please speak for at least \(Int(Analyzer.minimumSeconds)) seconds so there's enough to measure."
+            return "That was a bit short. Please keep talking for at least \(Int(Analyzer.minimumSeconds)) seconds so there's enough to measure."
         case .noSpeech:
             return "We couldn't hear enough speech. Hold the phone a little closer, find a quieter spot and try again."
         }

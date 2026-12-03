@@ -43,10 +43,10 @@ struct BreathingGuide: View {
                 Text("Nicely done.").font(.headline)
             } else if running {
                 Text(inhaling ? "Breathe in" : "Breathe out").font(.title3.weight(.semibold))
-                Text("\(seconds - elapsed) seconds left").foregroundStyle(.secondary).monospacedDigit()
+                Text("\(seconds - elapsed) seconds left").foregroundStyle(Theme.muted).monospacedDigit()
             } else {
                 Button("Start") { running = true }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.voicePrimary)
             }
         }
         .frame(maxWidth: .infinity)

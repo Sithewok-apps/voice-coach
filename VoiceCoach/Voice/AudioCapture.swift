@@ -23,6 +23,11 @@ final class AudioCapture: @unchecked Sendable {
 
     private var engine: AVAudioEngine?
     private var tapInstalled = false
+    private var configurationObserver: NSObjectProtocol?
+
+    /// Called (on any thread) when the audio hardware changes while recording, for example when
+    /// headphones are plugged in. The engine stops itself when that happens. Set before `start`.
+    var onConfigurationChange: (@Sendable () -> Void)?
 
     /// Starts the audio session and the engine. Each buffer is copied for analysis and, when `request`
     /// is given, also handed to on-device speech recognition.
@@ -53,11 +58,21 @@ final class AudioCapture: @unchecked Sendable {
         tapInstalled = true
         engine.prepare()
         try engine.start()
+        // Registered after the engine is running, so the engine's own start-up isn't reported.
+        configurationObserver = NotificationCenter.default.addObserver(
+            forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil
+        ) { [weak self] _ in
+            self?.onConfigurationChange?()
+        }
     }
 
     /// Stops recording and returns what was captured. Safe to call more than once.
     @discardableResult
     func stop() -> (samples: [Float], sampleRate: Double) {
+        if let configurationObserver {
+            NotificationCenter.default.removeObserver(configurationObserver)
+            self.configurationObserver = nil
+        }
         if let engine {
             if tapInstalled {
                 engine.inputNode.removeTap(onBus: 0)
