@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// "Your words, marked up": what was said in one take, with filler words highlighted, rushed
-/// stretches underlined and pauses shown where they fell. Pro sees all of it; the free plan sees the
+/// stretches underlined and pauses shown where they fell. Unlocked, all of it shows; free users see the
 /// first two lines. Works for a fresh take and for one opened from the wall (old takes have no words).
 @MainActor
 struct MarkedUpView: View {
@@ -85,14 +85,14 @@ struct MarkedUpView: View {
             .foregroundStyle(palette.muted)
     }
 
-    /// The free plan stops after two lines.
+    /// Free users stop after two lines.
     private var lockedPanel: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Part of Pro").capsLabel(bold: true, color: palette.redText)
-            Text("These are the first two lines. The rest of the take, marked up, and the three counts are part of Pro.")
+            Text("Locked").capsLabel(bold: true, color: palette.redText)
+            Text("These are the first two lines. The rest of the take, marked up, and the three counts open with the one-time unlock.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.text)
-            Button("See Pro options") { showPaywall = true }
+            Button("Unlock everything") { showPaywall = true }
                 .buttonStyle(.voiceQuiet)
         }
         .themeCard()

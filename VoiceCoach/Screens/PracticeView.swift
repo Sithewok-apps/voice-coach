@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The practice tab: the streak and today's session. "For you" follows the latest take (Pro);
-/// "Foundations" is the 21-day plan. Settings is behind the link at the top.
+/// The practice tab: the streak, today's session and the lessons. "For you" follows the latest
+/// take (unlocked by the purchase); "Foundations" is the 21-day plan. Settings is behind the link
+/// at the top.
 @MainActor
 struct PracticeView: View {
     enum Mode: String, CaseIterable, Identifiable {
@@ -16,7 +17,7 @@ struct PracticeView: View {
     @EnvironmentObject private var history: HistoryStore
     @State private var showPaywall = false
     @State private var activeDrill: Drill?
-    /// Nil until the user chooses: Pro starts on "For you", the free plan on "Foundations".
+    /// Nil until the user chooses: unlocked starts on "For you", free on "Foundations".
     @State private var picked: Mode?
 
     private var mode: Mode { picked ?? (entitlements.isPro ? .forYou : .foundations) }
@@ -37,6 +38,8 @@ struct PracticeView: View {
                     case .forYou: forYou
                     case .foundations: foundations
                     }
+                    // With the purchase, the lessons point at one about the latest take's weakest score.
+                    LessonsSection(focus: entitlements.isPro ? adaptive?.focus : nil) { showPaywall = true }
                 }
                 .padding(20)
             }
@@ -107,7 +110,7 @@ struct PracticeView: View {
     private var forYou: some View {
         if !entitlements.isPro {
             LockedCard(
-                label: "For you · part of Pro",
+                label: "For you · locked",
                 title: "Practice that follows your last take",
                 text: "Each day's session is chosen from the drill library to work on the weakest score of your latest take, and says why. Foundations day 1 is free."
             ) { showPaywall = true }
@@ -141,7 +144,7 @@ struct PracticeView: View {
                 LockedCard(
                     label: "Foundations · day \(day.number) of \(Plan.days.count)",
                     title: day.title,
-                    text: "Day 1 is free. The rest of the 21-day Foundations plan is part of Pro."
+                    text: "Day 1 is free. The rest of the 21-day Foundations plan opens with the one-time unlock."
                 ) { showPaywall = true }
             } else {
                 SessionCard(

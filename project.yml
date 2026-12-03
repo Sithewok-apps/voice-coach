@@ -15,7 +15,13 @@ targets:
     # VoiceCoach/Fonts holds the bundled .ttf files and their OFL licences. XcodeGen puts every
     # non-source file under a source folder into Copy Bundle Resources, so they land in the app
     # bundle's root, which is where UIAppFonts below looks for them.
-    sources: [VoiceCoach]
+    # The same rule bundles VoiceCoach/Content/collections.json and lessons.json (the Library and
+    # the Lessons), which the app reads with Bundle.main.url(forResource:withExtension:).
+    # The notes on where the texts came from (Content/*.md) are for the repository, not the app.
+    sources:
+      - path: VoiceCoach
+        excludes:
+          - "Content/*.md"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sithewok.voicecoach

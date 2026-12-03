@@ -40,7 +40,7 @@ struct PlanDay: Identifiable {
 
 enum Plan {
     static let days: [PlanDay] = PlanData.build()
-    /// Days 1...freeDays are free. The rest are part of Pro.
+    /// Days 1...freeDays are free. The purchase unlocks the rest.
     static let freeDays = 1
 
     static func day(_ number: Int) -> PlanDay? {

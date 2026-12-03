@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The three tabs.
+/// The four tabs.
 enum AppTab: Hashable {
-    case studio, prints, practice
+    case studio, library, prints, practice
 }
 
 /// Which tab is showing. Shared, so a result screen can send the user on to Practice.
@@ -11,7 +11,7 @@ final class Router: ObservableObject {
     @Published var tab: AppTab = .studio
 }
 
-/// First run: onboarding, then the paywall once (it can be closed). After that: the three tabs.
+/// First run: onboarding, then the paywall once (it can be closed). After that: the four tabs.
 @MainActor
 struct RootView: View {
     @AppStorage("onboardingDone") private var onboardingDone = false
@@ -39,6 +39,9 @@ struct RootView: View {
                     StudioView()
                         .tabItem { Text("STUDIO") }
                         .tag(AppTab.studio)
+                    LibraryView()
+                        .tabItem { Text("LIBRARY") }
+                        .tag(AppTab.library)
                     PrintsView()
                         .tabItem { Text("PRINTS") }
                         .tag(AppTab.prints)
@@ -54,7 +57,7 @@ struct RootView: View {
                 ) { answers in
                     onboardingFocus = answers["focus"] ?? ""
                     onboardingDone = true
-                    // Someone who already has Pro (a reinstall, say) is not shown the plans again.
+                    // Someone who already owns the unlock (a reinstall, say) is not asked again.
                     showPaywall = !entitlements.isPro
                 }
             }
@@ -62,7 +65,7 @@ struct RootView: View {
         .preferredColorScheme(forcedScheme)
         // On the group, not on a branch, so the sheet survives the switch from onboarding to the tabs.
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
-        // A pass can end, or a purchase can be made on another device, while the app is away.
+        // A purchase, a refund or a Family Sharing change can happen while the app is away.
         .onChange(of: scenePhase) {
             if scenePhase == .active { Task { await entitlements.refresh() } }
         }

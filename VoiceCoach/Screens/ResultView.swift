@@ -3,7 +3,7 @@ import UIKit
 
 /// One take, pressed: the print, the stamp, the voice type, the label-style scores, tips and sharing.
 /// By day it is ink on paper; by night the same lines glow on black.
-/// Free users see the print, the type, the total and one sub-score. The rest is part of Pro.
+/// Free users see the print, the type, the total and one sub-score. The purchase unlocks the rest.
 @MainActor
 struct ResultView: View {
     let analysis: Analysis
@@ -29,7 +29,7 @@ struct ResultView: View {
     private var palette: Palette { Theme.palette(for: colorScheme) }
     private var finish: PrintFinish { PrintFinish(colorScheme) }
 
-    /// The sub-scores this user can see: all of them with Pro, otherwise the first one measured.
+    /// The sub-scores this user can see: all of them once unlocked, otherwise the first one measured.
     private var visible: [Metric] {
         entitlements.isPro ? analysis.available : Array(analysis.available.prefix(1))
     }

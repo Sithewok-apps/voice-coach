@@ -2,13 +2,11 @@
 
 - **Name options (≤30):** `Voiceprint` (current working name, **not confirmed**; needs an App Store and trademark check) · `Voice Score` (the name still used in the app and in `project.yml`) · `Voice Score: Speak Clearly` · `Clear Voice Coach`. The text below still says "Voice Score"; change it in one go once the name is chosen.
 - **Subtitle (≤30):** Your voice, pressed in ink
-- **Category:** Education (secondary: Productivity). **Price:** Free, with in-app purchases. **Devices:** iPhone.
+- **Category:** Education (secondary: Productivity). **Price:** Free, with one in-app purchase. **Devices:** iPhone.
 - **Keywords (≤100):** speaking,speech,public speaking,filler words,pace,pitch,presentation,practice,voice,recording
 - **Privacy:** Data Not Collected. **Privacy URL:** (public PRIVACY.md link). **Terms:** Apple's standard licence agreement (EULA).
-- **In-app purchases (create with exactly these types):**
-  - `com.sithewok.voicecoach.weekpass`: **non-renewing subscription**, $4.99. Display name "7-day pass". Pro for 7 days from purchase; the app works out the end date.
-  - `com.sithewok.voicecoach.monthly`: **auto-renewable subscription**, 1 month, $9.99, **no introductory offer**. Subscription group "Voice Score Pro". Display name "Monthly".
-  - `com.sithewok.voicecoach.lifetime`: **non-consumable**, $49.99. Display name "Lifetime".
+- **In-app purchase (one; create it with exactly this type):**
+  - `com.sithewok.voicecoach.unlock`: **non-consumable**, $4.99. Display name "Unlock everything". Turn **Family Sharing** on for it. No subscription group, no other products.
 
 ## Description
 What does your voice look like?
@@ -23,42 +21,47 @@ Each take gets a voice type (sixteen of them, from The Storyteller to four very 
 • Steadiness: your pauses and how even your loudness is
 • Clarity: how easily your words are recognised
 
+The Library gives you something worth saying: 190 pieces in six collections. Read a classic speech or poem aloud, answer an interview question, give a toast, or work through tongue twisters. Each piece shows its author and year where it has them, and the pieces you have pressed are marked.
+
+Lessons are short reads, 24 of them, on pace, pauses, fillers, expression, clarity, breath, structure and nerves. Each ends with one thing to try and a piece from the Library to try it on.
+
 Then practise with short drills: calm breathing, paced reading, pause practice, pitch glides, emphasis and articulation lines. Each recorded drill is scored the same way, with a target to aim for.
 
 Private by design. Your voice is measured on your iPhone. Recordings stay on the device, are never uploaded, and you can delete them all in Settings. Speech is turned into text on the device only. No account, no ads, no tracking.
 
-Free: record as many takes as you like and get the print, the voice type, the Voice Score with one sub-score, the share card (day or night finish) and day 1 of the Foundations plan.
+Free: record as many takes as you like and get the print, the voice type, the Voice Score with one sub-score, the share card (day or night finish), the first three pieces of every Library collection, the first four lessons and day 1 of the Foundations plan.
 
-Voice Score Pro adds:
+One price: $4.99 once. Yours forever. No subscription. It unlocks:
 • All five sub-scores on every take, with a plain tip for each weak spot
 • Your words, marked up: what you said, with filler words highlighted, rushed stretches underlined and pauses shown where they fell
+• The whole Library: every piece in every collection
+• Every lesson
 • Practice that adapts: each day's session is picked to work on the weakest score of your latest take, and tells you why. The 21-day Foundations plan is there too
 • Before and after: your first take against your latest, prints side by side, score changes as plain numbers, and both recordings to play back
 • The wall of prints: every take you have pressed
 
-Three ways to get Pro:
-• 7-day pass, $4.99. 7 days. Ends automatically. No renewal.
-• Monthly, $9.99 a month. Renews every month until you cancel. Cancel anytime in Settings.
-• Lifetime, $49.99. One payment. Yours forever.
-
-Voice Score is a practice tool. Scores are estimates made on your device; a different text, room or microphone distance changes them, and the app does not promise any result. It does not give medical or speech-therapy advice. Speech scores and the marked-up words work in English.
+Voice Score is a practice tool. Scores are estimates made on your device; a different text, room or microphone distance changes them, and the app does not promise any result. It does not give medical or speech-therapy advice. Speech scores and the marked-up words work in English, and the Library and lessons are in English.
 
 ## Purchase terms (end of description)
-Prices are in US dollars and may vary by country. Payment is charged to your Apple Account at confirmation of purchase. The 7-day pass is a non-renewing purchase: it gives Voice Score Pro for 7 days and then ends by itself. The monthly plan is an auto-renewing subscription at $9.99 per month; it renews automatically unless you cancel at least 24 hours before the end of the current period, and you can manage or cancel it anytime in Settings > your name > Subscriptions. Lifetime is a single payment. There is no free trial. Privacy Policy: (PRIVACY.md link). Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+The price is in US dollars and may vary by country. Payment is charged to your Apple Account at confirmation of purchase. It is a single payment for a non-consumable purchase: nothing renews and there is nothing to cancel. Restore brings it back on any iPhone signed in to the same Apple Account, and it can be shared through Family Sharing. Privacy Policy: (PRIVACY.md link). Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+Before submitting, check the two counts in the description (190 pieces in six collections, 24 lessons) against `VoiceCoach/Content/collections.json` and `lessons.json`, and that Family Sharing really is on for the product; if it is not, delete the Family Sharing sentence.
 
 ## Screenshots (the "pressed" look; take them from a real device once it runs)
 1. Studio (dark): the living line and "What does your voice look like?"
 2. Recording: ribbons, the text to read, the square stop control.
 3. The print on paper with the red stamp, the voice type and the score table.
-4. Your words, marked up.
-5. Before and after: two prints side by side with the changes.
-6. The wall of prints.
+4. The Library: the collections as albums.
+5. A piece: a poem or speech with its author and year, and "Press a take".
+6. Your words, marked up.
+7. Before and after: two prints side by side with the changes.
+8. The wall of prints.
 No device frames, no claims in the captions beyond what the screen shows.
 
 ## Review notes
-- No account or sign-in is needed. Complete the four first-run questions, close the plans page with "Not now", then tap "Record a take" on the Studio tab and read the passage aloud for 20 to 30 seconds.
+- No account or sign-in is needed. Complete the four first-run questions, close the unlock page with "Not now", then tap "Record a take" on the Studio tab and read the passage aloud for 20 to 30 seconds.
 - The microphone is used only while the record control is active. Audio is analysed on the device. Each take is also saved on the device as a small AAC file (first take and latest 30) so the user can play it back in "Before and after"; it is never uploaded, is excluded from backups, and can be deleted in Practice > Settings > "Delete all recordings". The app makes no network requests other than Apple's StoreKit.
 - Speech recognition uses `requiresOnDeviceRecognition`. If on-device recognition is unavailable or the permission is declined, the app still works: it skips the Pace, Fillers and Clarity scores and the marked-up words, and says so.
-- The plans page is reachable from Practice > Settings > "See Pro options", from the locked scores on a result, from "Your words, marked up", from "Before and after" on the Prints tab and from the Practice tab. It shows each product's name and price from StoreKit and its terms in full, plus Restore, Terms of Use and Privacy Policy. Restore is also in Settings, where the current plan (and a pass's end date) is shown.
-- The 7-day pass is a non-renewing subscription. The app gives Pro for 7 days from the transaction's purchase date and does not offer the pass again while one is running or another plan is owned. Restore brings back a pass that has not ended, on any device signed in to the same Apple Account.
-- Free users can record as often as they like and always see the print, the voice type, the total score and one sub-score, and can share.
+- There is one in-app purchase, a non-consumable (`com.sithewok.voicecoach.unlock`). The unlock page is reachable from Practice > Settings > "Unlock everything", from the locked scores on a result, from "Your words, marked up", from "Before and after" on the Prints tab, from a locked piece in the Library and from a locked lesson or session on the Practice tab. It shows the product's name and price from StoreKit, "Restore purchase", Terms of Use and Privacy Policy. Restore is also in Settings.
+- The Library's quoted texts were chosen as public domain in the United States (first published before 1929); `VoiceCoach/Content/SOURCES.md` in the repository lists the source of each. Prompts, tongue twisters without a named source and all lessons were written for this app.
+- Free users can record as often as they like and always see the print, the voice type, the total score and one sub-score, and can share. The first three pieces of each Library collection and the first four lessons are free.

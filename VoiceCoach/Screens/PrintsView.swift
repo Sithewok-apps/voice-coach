@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The second tab: every take as a print on the wall, newest first. The wall is part of Pro;
-/// free users see their latest print.
+/// The Prints tab: every take as a print on the wall, newest first. The wall opens with the
+/// purchase; free users see their latest print.
 @MainActor
 struct PrintsView: View {
     @EnvironmentObject private var entitlements: Entitlements
@@ -61,7 +61,7 @@ struct PrintsView: View {
     }
 
     /// The way in to "Before and after", once the first and the latest take are on different days.
-    /// It is part of Pro: on the free plan the button opens the plans.
+    /// It is locked until the purchase: for free users the button opens the unlock page.
     @ViewBuilder
     private var beforeAfterButton: some View {
         if BeforeAfter.pair(history.entries) != nil {
@@ -78,7 +78,7 @@ struct PrintsView: View {
                 }
             }
             .buttonStyle(.voiceQuiet)
-            .accessibilityHint(entitlements.isPro ? "Your first take against your latest" : "Part of Pro. Opens Pro options")
+            .accessibilityHint(entitlements.isPro ? "Your first take against your latest" : "Locked. Opens the unlock page")
         }
     }
 
@@ -137,11 +137,11 @@ struct PrintsView: View {
             if let latest = history.latest {
                 wall([latest])
             }
-            Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "take" : "takes"). The full wall of prints, your score history and Before and after are part of Pro.")
+            Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "take" : "takes"). The full wall of prints and Before and after open with the one-time unlock.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.soft)
             beforeAfterButton
-            Button("See Pro options") { showPaywall = true }
+            Button("Unlock everything") { showPaywall = true }
                 .buttonStyle(.voiceQuiet)
         }
     }

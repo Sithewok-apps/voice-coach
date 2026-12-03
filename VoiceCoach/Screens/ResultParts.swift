@@ -65,7 +65,7 @@ struct ScoreTable: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(cell.title), locked")
-            .accessibilityHint("Opens Pro options")
+            .accessibilityHint("Opens the unlock page")
         } else {
             face(cell, first: first)
                 .accessibilityElement(children: .ignore)
@@ -92,7 +92,7 @@ struct ScoreTable: View {
     }
 }
 
-/// Everything under the buttons on the result: the way to Pro, what each visible score means,
+/// Everything under the buttons on the result: the way to the unlock page, what each visible score means,
 /// any note about skipped scores, and the tips.
 struct ResultNotes: View {
     let analysis: Analysis
@@ -100,7 +100,7 @@ struct ResultNotes: View {
     let visible: [Metric]
     let locked: [Metric]
     let tips: [CoachTip]
-    /// The type's own tip is part of Pro.
+    /// The type's own tip opens with the purchase.
     let showsGrowthTip: Bool
     let palette: Palette
     let onUnlock: () -> Void
@@ -108,7 +108,7 @@ struct ResultNotes: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if !locked.isEmpty {
-                Button("See every score and tip with Pro", action: onUnlock)
+                Button("Unlock every score and tip", action: onUnlock)
                     .buttonStyle(.voiceQuiet)
             }
             VStack(alignment: .leading, spacing: 6) {

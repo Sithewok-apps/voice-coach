@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// One take on the wall of prints: a paper card with the print, its Nº, date, type and score.
+/// One take on the wall of prints: a paper card with the print, its Nº, date, type and score,
+/// and the title of the Library piece when the take was pressed from one.
 /// Cards are always paper, like prints pinned to a wall, whatever the appearance of the screen.
 struct PrintCard: View {
     let entry: HistoryEntry
@@ -9,6 +10,8 @@ struct PrintCard: View {
     let onDarkWall: Bool
 
     private var paper: Palette { Theme.paper }
+    /// The title of the Library piece this take was pressed from. Nil for any other take.
+    private var pieceTitle: String? { Library.piece(entry.piece)?.title }
 
     var body: some View {
         let type = entry.voiceType
@@ -30,6 +33,10 @@ struct PrintCard: View {
                         .capsLabel(size: 9.5, tracking: 1.2, bold: true, color: paper.text)
                     Text(type?.name ?? "Early take")
                         .capsLabel(size: 9.5, tracking: 1.2, bold: true, color: paper.redText)
+                    if let pieceTitle {
+                        Text(pieceTitle)
+                            .capsLabel(size: 9, tracking: 0.8, color: paper.muted)
+                    }
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -51,7 +58,8 @@ struct PrintCard: View {
     private func spoken(_ type: VoiceType?) -> String {
         let day = entry.date.formatted(date: .abbreviated, time: .omitted)
         let name = type.map { $0.name + ", " } ?? ""
-        return "Print number \(number), \(day), \(name)Voice Score \(entry.total) out of 100"
+        let piece = pieceTitle.map { $0 + ", " } ?? ""
+        return "Print number \(number), \(day), \(piece)\(name)Voice Score \(entry.total) out of 100"
     }
 }
 

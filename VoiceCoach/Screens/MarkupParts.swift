@@ -47,7 +47,7 @@ enum MarkupText {
 /// The three counts over the marked-up words, as a ruled row in label lettering.
 struct MarkupCounts: View {
     let take: MarkedTake
-    /// Free plan: the counts are part of Pro and show as "—".
+    /// Free: the counts are locked and show as "—".
     let locked: Bool
     let palette: Palette
 

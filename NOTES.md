@@ -1,23 +1,60 @@
 # Build notes — Voice Score (working name "Voiceprint", not confirmed)
 
-Written on Linux with **no Swift compiler**. Version 1 and the second pass compiled on CI; the third pass (the "pressed" restyle) is the commit this pass started from. The fourth pass below has **not** been compiled or run on a device.
+Written on Linux with **no Swift compiler**. Earlier passes compiled on CI. The fifth pass below has **not** been compiled or run on a device.
 
-## Fourth pass: marked-up words, adaptive practice, before and after, new pricing (2026-12-03) — not compiled yet
+## Fifth pass: one price, the Library, Lessons (2026-12-03) — not compiled yet
 
-**Products for App Store Connect** (IDs in `AppConfig.products`; the types must be exactly these)
+**The one product for App Store Connect** (ID in `AppConfig.unlockProductID`)
 | Product ID | Type | Price | Notes |
 |---|---|---|---|
-| `com.sithewok.voicecoach.weekpass` | **Non-renewing subscription** | $4.99 | Pro for 7 days from `purchaseDate`; the app computes the end |
-| `com.sithewok.voicecoach.monthly` | **Auto-renewable subscription**, 1 month | $9.99 | No introductory offer (the paywall no longer describes one) |
-| `com.sithewok.voicecoach.lifetime` | **Non-consumable** | $49.99 | Highlighted, chosen by default |
-The old `…weekly` and `…yearly` IDs are gone from the code.
+| `com.sithewok.voicecoach.unlock` | **Non-consumable** | $4.99 | Unlocks everything for good. Turn **Family Sharing** on for it. Suggested display name "Unlock everything" (the paywall prints the name and price it gets from the App Store). |
+The week pass, the monthly subscription and the `…lifetime` ID are gone from the code, with every plan row, expiry timer and subscription line. If the old products were ever created in App Store Connect, remove them from sale; no subscription group is needed.
 
-**Pricing (`Chassis/`)**
-- `ProPlan.swift` (new): `ProductCatalog` (the three IDs, `passDays`, `subscriptionName`), `PlanKind`, `ProPlan` (`free / pass(until:) / subscription / lifetime`), `PlanText` (all plan wording).
-- `Entitlements.swift`: `isPro` is now computed from `plan`. `refresh()` reads lifetime and the running subscription from `Transaction.currentEntitlements`, and every pass from `Transaction.all` (also from `currentEntitlements`): revoked ones ignored, end = purchase date + 7 × 24 h, latest end wins. Priority lifetime > monthly > pass. A task sleeps until the running pass ends and refreshes; `RootView` refreshes whenever the scene becomes active. `canBuy`: the pass only on the free plan with no subscription running; monthly unless it is running or lifetime is owned; lifetime until owned. `buy` refreshes first and refuses what is not on offer. `restore()` = `AppStore.sync()` + `refresh()`, with a message that names the plan (or says when the last pass ended).
-- `PaywallView.swift`: three cards with name and price from the `Product` and the terms spelled out ("7 days. Ends automatically. No renewal." / "Renews every month until you cancel. Cancel anytime in Settings.", period read from the product / "One payment. Yours forever."), Restore, Terms, Privacy. It closes when the plan changes (no longer on first appearance, so a pass or monthly holder can open it to upgrade). `RootView` skips the first-run paywall for someone who already has Pro.
-- `SettingsView.swift`: plan name, a pass's end date and time, "See the other plans" unless lifetime, a warning when lifetime is owned while monthly still renews, and an `extra` section slot (used for Recordings).
-- `SubscriptionText.swift`: trial and introductory-offer wording removed; `renewalLine` added.
+**One price (`Chassis/`)**
+- `Entitlements.swift` (rewritten): `init(productID:)`, `product` (nil until loaded), `isPro` = a verified, unrevoked transaction for that ID in `Transaction.currentEntitlements` (this also covers Family Sharing). Kept: `buying` guard against double taps, `restore()` (`AppStore.sync()` then `refresh()`), the three-try product fetch (`loadProduct()`: at once, after 3 s, after 15 s), the `Transaction.updates` listener, the unverified-purchase message, the "waiting for approval" message. `RootView` still refreshes when the app becomes active (refunds, Family Sharing changes).
+- `PaywallView.swift` (rewritten): what you get, a price card ("$4.99 once. Yours forever. No subscription." with the price read from the product), "Unlock for $4.99", Restore, Terms, Privacy. A Family Sharing line shows only when `product.isFamilyShareable`. Until the product loads: "Fetching the price…", then a calm note with "Try again". It closes when `isPro` becomes true.
+- `SettingsView.swift`: a "Purchase" section (status, "Unlock everything" when free, Restore). No plan rows, no "manage subscription".
+- Removed: `Chassis/ProPlan.swift`, `Chassis/SubscriptionText.swift`.
+- Wording: "Pro" is no longer shown anywhere. Locked things say "Locked" and the button is "Unlock everything". (`isPro` is still the property name in code.)
+- `AppConfig.paywall.benefits` counts the Library's pieces from the bundled file, and only promises "every lesson" when the build carries more lessons than the free four.
+
+**The Library (`VoiceCoach/Library/`, all new)**
+- `LibraryModels.swift`: `Piece`, `PieceCollection`, `LibraryFile`, plus `Lossy` and `Flexible` for forgiving decoding (a malformed piece or collection is skipped, the rest load; `year` may be a number or text; `level` is kept within 1…3; an unknown `kind` reads as "read"). `Metric(skill:)` maps "pauses" to Steadiness.
+- `Library.swift`: `BundledFile.decode` and `Library` (static, read once from `collections.json`; empty if the file is missing or invalid; `Library.freePerCollection = 3`).
+- `LibraryView.swift` (the LIBRARY tab: albums with a drawn sleeve, title, blurb, "40 pieces · 3 pressed"), `CollectionView.swift` (ruled track list: number, title, author and year where present, level, a tick when pressed, a lock when locked), `PieceView.swift` (the text on a card with author, source and year, or the prompt and "How to answer"; "Press a take").
+- Taking a piece: `CheckFlowView(piece:)`. `PieceRecordPage` keeps the recording desk at the top (ribbons 84 pt high through the new `RecordPanel.ribbonHeight`) and scrolls the text under it. A `respond` piece shows its prompt (first line of `text`) and guidance (the lines after it). The take is saved with `HistoryEntry.piece` (optional; old takes decode as nil), so the Library shows progress and `PrintCard` shows the piece title on the wall and in Before and after.
+- A take is still at most 30 seconds. The longest texts (about 130 words) will not fit; the piece screen says "read as far as the take goes".
+- Tabs are now STUDIO / LIBRARY / PRINTS / PRACTICE (`AppTab.library`).
+- `project.yml`: the JSON files are bundled by XcodeGen's default rule for non-source files under `sources` (the same rule that bundles the fonts). `Content/*.md` is now excluded from the app.
+
+**Lessons**
+- `Library/Lessons.swift`: `Lesson` (`try` is read into `tryIt`), `LessonsFile`, `Lessons` (static, from `lessons.json`; `freeCount = 4`; `suggested(for:read:)`), `LessonMarks` (read lesson ids in `UserDefaults` under `lessonsRead`; created in `VoiceCoachApp`).
+- `Library/LessonViews.swift`: `LessonsSection` (on the Practice tab under the session: title, skill, minutes, a ticked box once read, lock from the fifth lesson on), `LessonRow`, `LessonView` (title, summary, paragraphs, "Try it" panel, a button to the lesson's piece). The lesson is marked read when its last line scrolls into view.
+- With the purchase, the section starts with one lesson about the weakest sub-score of the latest take ("After your last take · Pace"). Free users do not get it, because it would give away a locked sub-score. Lessons whose skill is not a sub-score ("breath", "structure", "nerves") are never suggested.
+- A lesson's piece follows the Library's rule. Today the free lessons 2 and 3 point at `interview-024` and `everyday-010`, which are not among the first three of their collections, so a free reader sees a lock on that button. Either re-point those two lessons or accept it.
+
+**Lines most likely to fail compiling (fifth pass)**
+- `Library/LibraryModels.swift:9,16-28,109,145` — `try? Value(from: decoder)` in the generic `Lossy`; generic helpers over `KeyedDecodingContainer<Key>` called as `Flexible.text(container, .id)`; `self.init(…)` (the memberwise initialiser) from an `init(from:)` in an extension.
+- `Library/Lessons.swift:38,55` — `try? container.decodeIfPresent([Lossy<String>].self, …)`; the same `self.init`.
+- `Chassis/PaywallView.swift:58,129` — `.onChange(of: entitlements.isPro) { }`; `Product.isFamilyShareable`.
+- `Chassis/Entitlements.swift:53,65` — `Product.products(for: [wanted])` inside `guard let … try? await`; `for await` over `Transaction.currentEntitlements` with a three-part `guard … else { continue }`.
+- `Library/LessonViews.swift:52,112,136,170-178` — `Button(action:) { label }`, `LazyVStack` with a trailing `.onAppear`, `.buttonStyle(.voiceQuiet)` on a `NavigationLink`.
+- `Library/CollectionView.swift:33`, `Library/PieceView.swift:38,71-72`, `Library/LibraryView.swift:45` — `.toolbar(.visible / .hidden, for: .navigationBar)` on pushed and root views, a `switch` in a view builder, `.fullScreenCover` on a pushed view.
+- `Screens/CheckFlowView.swift:59` — `if let piece { … } else { … }` in a `Group` inside a `switch` case. `Screens/PrintCard.swift:36` — `if let pieceTitle` on a private computed property.
+- `Library/Library.swift:26,36` — a `private static let` whose type is a `private` nested struct declared after it.
+- `Voice/Markup.swift:14` already has a nested `MarkedTake.Piece`; the new top-level `Piece` does not clash, but inside `MarkedTake` the short name means the nested one.
+
+**Not tested, and risks (fifth pass)**
+- Nothing was compiled or run. No StoreKit sandbox run: purchase, Ask to Buy, restore, refund, Family Sharing.
+- Whether XcodeGen really copies `collections.json` and `lessons.json` to the bundle root was not run here (it is its documented default, and the loader also looks in a `Content` folder). If the Library tab shows "The shelves are empty" on a device, look there first.
+- Layout unchecked on a device: four lettered tabs on a small iPhone, the piece recording page (desk above, text below) on a small screen and at large text sizes, 24 lessons in one card on the Practice tab, long poem lines wrapping.
+- "Read to the end" relies on `LazyVStack` building its last row only when it is near the screen; a short lesson is marked read as soon as it opens.
+- A piece id that later disappears from `collections.json` simply stops showing a title on the print; the take is unaffected.
+- The sections below are older passes. Where they say "Pro", read "unlocked by the purchase"; where they say "the plans", read "the unlock page".
+
+## Fourth pass: marked-up words, adaptive practice, before and after (2026-12-03)
+
+**Pricing**: this pass sold three products with plans and a pass that expired. All of that was replaced in the fifth pass (one non-consumable); see above. The old product IDs must not be created.
 
 **Your words, marked up**
 - `Voice/TakeWords.swift` (new): `TimedWord` (text, start, duration from `SFTranscriptionSegment`, rounded to 10 ms) and `TakeWords` (words, or a note saying why recognition did not run). Saved in `SavedTake.spoken` and carried on `Analysis.spoken`. Old takes decode with `spoken == nil` (optional field, synthesised `Codable`). About 4 KB more per take in `history.json`.
@@ -36,26 +73,21 @@ The old `…weekly` and `…yearly` IDs are gone from the code.
 
 **Lines most likely to fail compiling (fourth pass)**
 - `Screens/MarkupParts.swift:24-40` — `AttributedString` scoped attributes (`part.swiftUI.foregroundColor / backgroundColor / font / underlineStyle = Text.LineStyle.single`). Fallback: drop `.swiftUI` or build the text from `Text + Text`.
-- `Chassis/Entitlements.swift:75,83` — `for await … in Transaction.currentEntitlements` / `Transaction.all` with `guard case .verified(let t) = result, … else { continue }`; `:121` `Task.sleep` for the pass expiry.
 - `Voice/TakeAudio.swift:104-112` — `[String: Any]` settings with `kAudioFormatMPEG4AAC`, `AVAudioFile(forWriting:settings:commonFormat:interleaved:)`; `:62` `(try? moveItem) != nil`; `:89-95` `createDirectory(attributes:)`, `URLResourceValues.isExcludedFromBackup` on a `var` URL.
 - `Screens/PracticeCards.swift:5` — `@ViewBuilder let content: () -> Content` on a stored property; `Screens/PracticeView.swift:32,36,121` — `Binding(get:set:)` built inline for `SquareSwitch`, a `switch` in the view builder, main-actor closures passed as plain `(Drill) -> Bool`.
-- `Chassis/SettingsView.swift:46,68-88` — `if let extra { extra }` (an `AnyView` holding a `Section`) inside `Form`; a `switch` over `ProPlan` in a `@ViewBuilder`.
-- `Chassis/PaywallView.swift:70,103` — `.onChange(of: entitlements.plan)` (needs `ProPlan: Equatable`), `@ViewBuilder` `plans` with `EmptyView()` in one branch.
 - `Voice/TakePlayer.swift:44-46,77,95` — `setCategory(.playback, mode: .default)`, `AVAudioPlayer(contentsOf:)`, `guard let self, …` in a loop, `AVAudioSession.RouteChangeReason(rawValue:)`.
 - `Screens/BeforeAfterView.swift:70,109` — `for … in [a, b] where …`; a `let` inside an `if` in a view builder. `Screens/RecordingsSettings.swift:17,21` — `.onAppear` and `.confirmationDialog` on rows inside a `Section`.
 - `Voice/Markup.swift:105` — `for index in 1..<n where … { return false }`. `Voice/AdaptivePlan.swift:31` — `calendar.ordinality(of: .day, in: .era, for:)`.
 
 **Not tested, and risks (fourth pass)**
-- Nothing was compiled or run. No StoreKit sandbox run: purchase, restore, pass expiry while open, a refunded pass, and whether `Transaction.all` really lists finished non-renewing transactions on a new device after Restore (Apple's documentation says it does).
-- The pass end uses the phone's clock: setting the clock back extends a pass, forward ends it early. Accepted for a $4.99 pass; server validation would be the fix.
-- If lifetime is bought while monthly is running, Apple keeps charging monthly. The paywall small print and Settings say so; the app cannot cancel it.
+- Nothing was compiled or run when this pass was written.
 - AAC bit rate: whether 40 kbps is accepted for mono at 48 kHz (and at Bluetooth microphone rates) is untested; there are fallbacks, and if every attempt fails the take simply has no recording. File size expected about 150 KB for 30 s.
 - `FileProtectionType.complete`: a take that finishes as the phone locks may not get its audio saved. Playback while locked is not possible (not needed).
 - Word timing from `SFTranscriptionSegment` is approximate, and partial results may carry none. All `Markup` thresholds are untuned; pauses there come from word gaps and can differ from the pause count in Steadiness (which comes from the sound level). The screen says so.
 - The recognised words are now stored in `history.json`, which is in the user's own device backup (the recordings are not). `PRIVACY.md` says this.
 - `foryou-…` ids accumulate in `UserDefaults` (four short strings a practised day); never pruned.
 - There is no switch to stop recordings being kept; only "Delete all recordings". The adaptive session changes during the day if a new take has a different weakest score (by design: "most recent take").
-- Layout unchecked on a device: three plan cards on a small iPhone, the marked-up text at large text sizes, two print cards side by side with play buttons.
+- Layout unchecked on a device: the marked-up text at large text sizes, two print cards side by side with play buttons.
 
 ## Third pass: "your voice, pressed" (2026-12-03) — not compiled yet
 Look, print drawing, voice types and history screen only. Scoring, gating, subscriptions, recorder and review fixes are untouched (`Scoring`, `Envelope`, `Recorder`, `AudioCapture`, `SpeechSession`, `Entitlements`, `SubscriptionText` have no diff; `Analyzer` only gained the `TakeShape` call).
@@ -141,7 +173,7 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 
 ## What was built
 - `project.yml`, `.github/workflows/testflight.yml`, asset catalog (icon 1024×1024 RGB, accent colour), `PrivacyInfo.xcprivacy` — all mirror move-to-reminders.
-- `VoiceCoach/Chassis/` (generic, no voice code): `Entitlements`, `SubscriptionText`, `PaywallView`, `OnboardingView`, `Streak`, `ShareCard`, `SettingsView`.
+- `VoiceCoach/Chassis/` (generic, no voice code): `Entitlements`, `PaywallView`, `OnboardingView`, `Streak`, `ShareCard`, `SettingsView`.
 - `VoiceCoach/Voice/`: `Recorder` (+ `AudioCapture`, `SpeechSession`), `PitchTracker` (YIN), `Envelope`, `Analyzer`, `Scoring`, `Tips`, `Plan`/`PlanData`/`Passages`/`PlanProgress`, `DrillPlayerView`/`DrillGuides`, `HistoryStore`.
 - `VoiceCoach/Screens/`: `RootView` (onboarding → paywall once → tabs), `StudioView`, `PrintsView` + `PrintCard`, `PracticeView`, `CheckFlowView`, `RecordPanel`, `ResultView` + `ResultParts`, `ScoreCardView` (share card and `SharePrintView`), `ScoreViews`.
 - `AppConfig.swift` holds product IDs, links, paywall and onboarding copy.
@@ -185,8 +217,8 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 
 ## APIs I am less than fully sure of (first pass; these compiled on CI)
 - `Voice/SpeechSession.swift:8,15` — `AVAudioApplication.shared.recordPermission` (cases `.granted/.denied/.undetermined`) and `AVAudioApplication.requestRecordPermission { }` (iOS 17 class method with completion handler). Fallback if it fails: `AVAudioSession.sharedInstance().requestRecordPermission`.
-- `Chassis/SubscriptionText.swift:10-16,42-58` — `Product.SubscriptionPeriod.Unit` (`.day/.week/.month/.year`) and `Product.SubscriptionOffer.PaymentMode` (`.freeTrial/.payAsYouGo/.payUpFront`) are compared with `==` rather than `switch`, so it compiles whether they are enums or structs with static members.
-- `Chassis/Entitlements.swift:51` — `await subscription.isEligibleForIntroOffer` inside an `if let …, await …` condition (instance async property on `Product.SubscriptionInfo`).
+- (Removed in the fifth pass) `Chassis/SubscriptionText.swift:10-16,42-58` — `Product.SubscriptionPeriod.Unit` (`.day/.week/.month/.year`) and `Product.SubscriptionOffer.PaymentMode` (`.freeTrial/.payAsYouGo/.payUpFront`) are compared with `==` rather than `switch`, so it compiles whether they are enums or structs with static members.
+- (Removed in the fifth pass) `Chassis/Entitlements.swift:51` — `await subscription.isEligibleForIntroOffer` inside an `if let …, await …` condition (instance async property on `Product.SubscriptionInfo`).
 - `Voice/Recorder.swift:41-44` — Combine `.sink` closure in a `@MainActor` init calling a main-actor method synchronously (relies on the closure inheriting main-actor isolation in Swift 5 mode).
 - `Voice/Recorder.swift:90` — `guard let self, …` inside a `while` loop in a `[weak self]` task.
 - `Voice/AudioCapture.swift:49` — tap block captures a non-Sendable `SFSpeechAudioBufferRecognitionRequest`; a warning at most in Swift 5 mode. `AudioCapture` and `SpeechSession` are deliberately not main-actor types so the tap and recogniser callbacks are never main-actor closures (avoids the Swift 6 runtime isolation crash on audio threads).
@@ -214,7 +246,7 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 - Wide lettering: long names ("The Rollercoaster") rely on `minimumScaleFactor`; check the result title, the stamp and the print cards on a small iPhone and at large text sizes.
 - `ImageRenderer` renders the share card outside the app's view tree; every colour on the card is explicit and the finish is passed in. The tiled grain on the 1080-wide card is finer than on screen.
 - Analysis of a 30 s take runs off the main thread; expected well under a second in release builds, slower in debug.
-- StoreKit needs the three products of the fourth pass in App Store Connect. Until they exist the paywall shows "not available" with a retry, and the app stays free.
+- StoreKit needs the one product of the fifth pass (`com.sithewok.voicecoach.unlock`, non-consumable) in App Store Connect. Until it exists the paywall waits for the price, offers "Try again", and the app stays free.
 
 ## Decisions where the spec was silent or I deviated
 - **Free tier:** free users can record as often as they like and always see the total plus one sub-score (the first measured, normally Pace), as the build brief says. The spec's "first Voice Score only" limit is not enforced. History is always saved locally but only shown to Pro.
@@ -227,7 +259,7 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 
 ## Reviewer: look at these first
 1. `Voice/Recorder.swift`, `AudioCapture.swift`, `SpeechSession.swift` — concurrency, the stop/cancel/auto-stop state machine, permission paths.
-2. `Chassis/Entitlements.swift`, `SubscriptionText.swift`, `PaywallView.swift` — StoreKit 2 names, and subscription wording against App Review guideline 3.1.2.
+2. `Chassis/Entitlements.swift`, `PaywallView.swift` — StoreKit 2 names for the single non-consumable; Restore and the price wording. (No subscription is sold, so guideline 3.1.2 no longer applies.)
 3. `Voice/PitchTracker.swift`, `Envelope.swift` — index bounds in the unsafe-buffer loops.
 4. Memberwise initialisers of views used across files (private wrapped properties with defaults are fine; a plain `private var x = …` would make the initialiser private — none found).
 5. Copy: `AppConfig.swift`, `Tips.swift`, `Plan.swift`, `APP_STORE.md` for claims (no "deeper voice", no medical claims, no fake urgency).

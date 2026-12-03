@@ -65,7 +65,7 @@ struct SessionCard: View {
     }
 }
 
-/// A card for something that is part of Pro: what it is, and the way to the plans.
+/// A card for something the purchase unlocks: what it is, and the way to the unlock page.
 struct LockedCard: View {
     let label: String
     let title: String
@@ -77,7 +77,7 @@ struct LockedCard: View {
             Text(label).capsLabel()
             Text(title).displayFont(.title3)
             Text(text).fixedSize(horizontal: false, vertical: true)
-            Button("See Pro options", action: onUnlock)
+            Button("Unlock everything", action: onUnlock)
                 .buttonStyle(.voiceQuiet)
         }
     }
