@@ -8,3 +8,13 @@ Owner-approved direction (2026-12-03), pending the owner's reaction to these moc
 - `pressed-4-prints.png`: history as a wall of numbered prints, not charts.
 
 Rules: the art comes from the take's own data; ribbons while speaking → rings when pressed → ink on paper for the result and share card; dark while recording, paper once pressed; wide heavy display lettering plus monospaced label details (Nº, dates, takes); square controls, thin rules, no gradients on buttons; vocabulary: take, press, print, type; no mascots, stock photos, laurel badges or phone mockups.
+
+## How prints differ (`print-range.png`, simulated voices; `make5.js`)
+Each measured trait drives one visible property, so different voices give clearly different prints:
+- pitch movement (expression) → how far the outline pushes in and out;
+- pace and phrase length → how many lobes;
+- pauses → breaks in the rings;
+- loudness → line weight and how many rings;
+- loudness swings → bands of tight and loose rings;
+- steadiness → smooth or jittery lines.
+The same person reading the same passage should get a recognisably similar print. Not yet tested on real recordings.
