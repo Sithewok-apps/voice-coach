@@ -48,7 +48,7 @@ struct DrillPlayerView: View {
                     } else if analyzing {
                         ProgressView("Measuring…").tint(Theme.accent).frame(maxWidth: .infinity)
                     } else {
-                        RecordPanel(maxSeconds: Double(drill.seconds), label: "Drill take", boxed: true) { recording in handle(recording) }
+                        RecordPanel(maxSeconds: Double(drill.seconds), label: "Drill take", boxed: true, onRecording: { recording in handle(recording) })
                     }
 
                     if let outcome { outcomeView(outcome) }

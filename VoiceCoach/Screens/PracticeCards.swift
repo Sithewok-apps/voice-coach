@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The square card the Practice tab is built from.
+/// The card the Practice tab is built from.
 struct PracticeCard<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
@@ -48,7 +48,7 @@ struct SessionCard: View {
             onOpen(drill)
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: done ? "checkmark.square.fill" : "square")
+                Image(systemName: done ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(done ? Theme.good : Theme.muted)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(drill.title).font(Theme.body(17, semibold: true))

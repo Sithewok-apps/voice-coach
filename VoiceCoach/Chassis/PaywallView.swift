@@ -71,8 +71,8 @@ struct PaywallView: View {
             ForEach(config.benefits, id: \.self) { line in
                 Rule(color: palette.hairline, thickness: 1)
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Rectangle()
-                        .fill(palette.accent)
+                    Circle()
+                        .fill(palette.pink)
                         .frame(width: 8, height: 8)
                         .accessibilityHidden(true)
                     Text(line)
@@ -101,7 +101,7 @@ struct PaywallView: View {
         }
     }
 
-    /// The price in wide lettering with the terms under it, and a red "pay once" stamp.
+    /// The price in the headline serif with the terms under it, and a small "pay once" pill.
     private func priceCard(_ product: Product) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
@@ -109,10 +109,9 @@ struct PaywallView: View {
                 Spacer(minLength: 8)
                 Text("Pay once")
                     .capsLabel(size: 11, tracking: 2, bold: true, color: palette.pink)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .overlay(Rectangle().strokeBorder(palette.pink, lineWidth: 2))
-                    .rotationEffect(.degrees(-5))
+                    .overlay(Capsule().strokeBorder(palette.pink, lineWidth: 1.5))
                     .accessibilityHidden(true)
             }
             Text(product.displayPrice)

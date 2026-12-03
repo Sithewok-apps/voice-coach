@@ -18,7 +18,6 @@ struct VoiceCoachApp: App {
                 .environmentObject(progress)
                 .environmentObject(router)
                 .environmentObject(lessonMarks)
-                // No forced appearance here: the studio is dark, print screens follow the phone (see RootView).
                 .tint(Theme.accent)
         }
     }

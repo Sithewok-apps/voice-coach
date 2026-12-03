@@ -10,7 +10,7 @@ jobs:
     uses: Sithewok-apps/ios-pipeline/.github/workflows/testflight.yml@main
     with:
       app_identifier: com.sithewok.voicecoach
-      app_name: Voice Score
+      app_name: Stage Fright
       xcode_project: VoiceCoach.xcodeproj
       scheme: VoiceCoach
       target: VoiceCoach

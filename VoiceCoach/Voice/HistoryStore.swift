@@ -23,12 +23,15 @@ struct HistoryEntry: Codable, Identifiable, Equatable {
     let duration: Double
     /// Nil for takes saved before prints were kept.
     let take: SavedTake?
-    /// The id of the Library piece this take was pressed from. Nil for a take from the Studio or
+    /// The id of the Library piece this take was of. Nil for a take from the Stage or
     /// a drill, and for takes saved before the Library existed.
     let piece: String?
+    /// One Take and curveball details. Nil for an ordinary take and for takes saved before the
+    /// stakes existed.
+    let extras: TakeExtras?
 
     enum CodingKeys: String, CodingKey {
-        case id, date, total, scores, duration, take, piece
+        case id, date, total, scores, duration, take, piece, extras
     }
 
     func score(_ metric: Metric) -> Int? { scores[metric.rawValue] }
@@ -59,6 +62,7 @@ extension HistoryEntry {
         duration = try container.decode(Double.self, forKey: .duration)
         take = try? container.decodeIfPresent(SavedTake.self, forKey: .take)
         piece = try? container.decodeIfPresent(String.self, forKey: .piece)
+        extras = try? container.decodeIfPresent(TakeExtras.self, forKey: .extras)
     }
 }
 
@@ -85,20 +89,21 @@ final class HistoryStore: ObservableObject {
     }
 
     /// The ids of the Library pieces that have at least one take.
-    var pressedPieces: Set<String> {
+    var takenPieces: Set<String> {
         Set(entries.compactMap { $0.piece })
     }
 
     /// Saves a take and returns its entry (its `id` names the take's audio file).
-    /// `piece` is the id of the Library piece it was pressed from, if any.
+    /// `piece` is the id of the Library piece it was of, if any. `extras` carries One Take and
+    /// curveball details; an empty one is not stored.
     @discardableResult
-    func add(_ analysis: Analysis, date: Date = Date(), piece: String? = nil) -> HistoryEntry {
+    func add(_ analysis: Analysis, date: Date = Date(), piece: String? = nil, extras: TakeExtras? = nil) -> HistoryEntry {
         var scores: [String: Int] = [:]
         for metric in analysis.available {
             if let score = analysis.scores[metric] { scores[metric.rawValue] = score }
         }
         let take = SavedTake(type: analysis.voiceType.rawValue, voiceprint: analysis.voiceprint, measures: analysis.measures, skipNote: analysis.skipNote, spoken: analysis.spoken)
-        let entry = HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration, take: take, piece: piece)
+        let entry = HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration, take: take, piece: piece, extras: (extras?.isEmpty ?? true) ? nil : extras)
         entries.append(entry)
         save()
         return entry

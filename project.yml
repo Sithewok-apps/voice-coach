@@ -33,22 +33,26 @@ targets:
     info:
       path: VoiceCoach/Info.plist
       properties:
-        CFBundleDisplayName: Voice Score
+        CFBundleDisplayName: Stage Fright
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
         UIAppFonts:
-          - Unbounded-Medium.ttf
-          - Unbounded-ExtraBold.ttf
+          - PlayfairDisplay-SemiBold.ttf
+          - PlayfairDisplay-Bold.ttf
+          - PlayfairDisplay-BoldItalic.ttf
           - JetBrainsMono-Medium.ttf
           - JetBrainsMono-Bold.ttf
           - SpaceGrotesk-Regular.ttf
           - SpaceGrotesk-SemiBold.ttf
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSMicrophoneUsageDescription: Voice Score records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
-        NSSpeechRecognitionUsageDescription: Voice Score turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
+        # The app is dark only ("The Nerve" theme).
+        UIUserInterfaceStyle: Dark
+        NSCameraUsageDescription: Mirror shows you the front camera while you record a take, so you can watch yourself speak. It is a live preview only. Nothing from the camera is recorded, saved or sent anywhere. Mirror is off unless you turn it on.
+        NSMicrophoneUsageDescription: Stage Fright records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
+        NSSpeechRecognitionUsageDescription: Stage Fright turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
 schemes:
   VoiceCoach:
     build:

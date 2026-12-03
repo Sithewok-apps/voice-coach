@@ -43,7 +43,7 @@ extension Metric {
     }
 }
 
-/// One thing to press a take of: a text to read aloud, or a prompt to answer in your own words.
+/// One thing to record a take of: a text to read aloud, or a prompt to answer in your own words.
 struct Piece: Identifiable, Hashable, Sendable {
     enum Kind: String, Sendable {
         case respond, read
@@ -120,7 +120,7 @@ extension Piece: Decodable {
     }
 }
 
-/// An "album" of pieces on one theme.
+/// A collection of pieces on one theme.
 struct PieceCollection: Identifiable, Hashable, Sendable {
     let id: String
     let title: String

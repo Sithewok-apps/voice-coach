@@ -9,8 +9,8 @@ struct MetronomeDot: View {
         let half = 30.0 / Double(max(beatsPerMinute, 1))
         TimelineView(.periodic(from: Date(timeIntervalSinceReferenceDate: 0), by: half)) { context in
             let tick = Int(context.date.timeIntervalSinceReferenceDate / half)
-            Rectangle()
-                .fill(Theme.accent)
+            Circle()
+                .fill(Theme.pink)
                 .frame(width: 32, height: 32)
                 .scaleEffect(tick % 2 == 0 ? 1.0 : 0.55)
                 .animation(.easeOut(duration: half * 0.8), value: tick)

@@ -26,6 +26,9 @@ final class Recorder: ObservableObject {
     @Published private(set) var elapsed: Double = 0
     @Published private(set) var maxSeconds: Double = Recorder.hardLimit
 
+    /// Set before `start` to let the phone tap during the take (curveball cards). Off by default.
+    var allowsHaptics = false
+
     /// Called on the main actor with the finished take (after Stop, or when the time runs out).
     var onFinish: ((Recording) -> Void)?
 
@@ -73,7 +76,7 @@ final class Recorder: ObservableObject {
         }
         made.session?.begin()
         do {
-            try capture.start(maxSeconds: maxSeconds, request: made.session?.request)
+            try capture.start(maxSeconds: maxSeconds, request: made.session?.request, haptics: allowsHaptics)
         } catch {
             capture.stop()
             made.session?.cancel()

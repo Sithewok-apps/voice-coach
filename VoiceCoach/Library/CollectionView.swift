@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One collection: its pieces as a ruled track list. Free pieces and, once unlocked, all the
+/// One collection: its pieces as a list. Free pieces and, once unlocked, all the
 /// others open the piece; locked ones show a small lock and open the purchase page.
 @MainActor
 struct CollectionView: View {
@@ -13,14 +13,14 @@ struct CollectionView: View {
     private var palette: Palette { Theme.nerve }
 
     var body: some View {
-        let pressed = history.pressedPieces
+        let taken = history.takenPieces
         return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                header(pressedCount: Library.count(of: pressed, in: collection))
+                header(takenCount: Library.count(of: taken, in: collection))
                     .padding(.bottom, 16)
                 ForEach(Array(collection.pieces.enumerated()), id: \.element.id) { index, piece in
                     Rule(color: palette.hairline, thickness: 1)
-                    row(piece, number: index + 1, pressed: pressed.contains(piece.id))
+                    row(piece, number: index + 1, taken: taken.contains(piece.id))
                 }
                 Rule(color: palette.hairline, thickness: 1)
             }
@@ -33,9 +33,9 @@ struct CollectionView: View {
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
     }
 
-    private func header(pressedCount: Int) -> some View {
+    private func header(takenCount: Int) -> some View {
         let count = collection.pieces.count
-        let label = (count == 1 ? "1 piece" : "\(count) pieces") + " · \(pressedCount) pressed"
+        let label = (count == 1 ? "1 piece" : "\(count) pieces") + " · \(takenCount) done"
         return VStack(alignment: .leading, spacing: 8) {
             Text(label).capsLabel(color: palette.muted)
             Text(collection.title)
@@ -57,13 +57,13 @@ struct CollectionView: View {
 
     /// A free or unlocked piece opens; a locked one opens the purchase page.
     @ViewBuilder
-    private func row(_ piece: Piece, number: Int, pressed: Bool) -> some View {
+    private func row(_ piece: Piece, number: Int, taken: Bool) -> some View {
         let locked = !entitlements.isPro && !Library.isFree(piece)
         if locked {
             Button {
                 showPaywall = true
             } label: {
-                PieceRow(piece: piece, number: number, pressed: pressed, locked: true, palette: palette)
+                PieceRow(piece: piece, number: number, taken: taken, locked: true, palette: palette)
             }
             .buttonStyle(.plain)
             .accessibilityHint("Locked. Opens the unlock page")
@@ -71,19 +71,19 @@ struct CollectionView: View {
             NavigationLink {
                 PieceView(piece: piece)
             } label: {
-                PieceRow(piece: piece, number: number, pressed: pressed, locked: false, palette: palette)
+                PieceRow(piece: piece, number: number, taken: taken, locked: false, palette: palette)
             }
             .buttonStyle(.plain)
         }
     }
 }
 
-/// One line of the track list: number, title, the author and year where the piece has them, its
-/// level, and a mark: pressed, locked, or an arrow.
+/// One line of the list: number, title, the author and year where the piece has them, its
+/// level, and a mark: taken, locked, or an arrow.
 struct PieceRow: View {
     let piece: Piece
     let number: Int
-    let pressed: Bool
+    let taken: Bool
     let locked: Bool
     let palette: Palette
 
@@ -108,7 +108,7 @@ struct PieceRow: View {
         .frame(minHeight: 56)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityValue(pressed ? "Pressed" : "")
+        .accessibilityValue(taken ? "Taken" : "")
     }
 
     @ViewBuilder
@@ -118,8 +118,8 @@ struct PieceRow: View {
                 .font(.footnote)
                 .foregroundStyle(palette.muted)
                 .accessibilityLabel("Locked")
-        } else if pressed {
-            Image(systemName: "checkmark.square.fill")
+        } else if taken {
+            Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(Theme.good)
                 .accessibilityHidden(true)
         } else {

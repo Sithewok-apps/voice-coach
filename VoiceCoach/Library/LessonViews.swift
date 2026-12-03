@@ -34,7 +34,7 @@ struct LessonsSection: View {
                 Text(countLine).foregroundStyle(Theme.soft)
                 if let lesson = suggestion, let focus {
                     Text("After your last take · \(focus.title)")
-                        .capsLabel(size: 11, tracking: 1.5, bold: true, color: Theme.warning)
+                        .capsLabel(size: 11, tracking: 1.5, bold: true, color: Theme.pink)
                     row(lesson)
                     Rule(color: Theme.line, thickness: 1)
                 }
@@ -65,7 +65,7 @@ struct LessonsSection: View {
     }
 }
 
-/// One lesson in the list: a box that is ticked once read, the title, the skill and the minutes.
+/// One lesson in the list: a circle that is ticked once read, the title, the skill and the minutes.
 struct LessonRow: View {
     let lesson: Lesson
     let read: Bool
@@ -73,7 +73,7 @@ struct LessonRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: read ? "checkmark.square.fill" : "square")
+            Image(systemName: read ? "checkmark.circle.fill" : "circle")
                 .foregroundStyle(read ? Theme.good : Theme.muted)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
@@ -121,7 +121,7 @@ struct LessonView: View {
                         .lineSpacing(4)
                         .foregroundStyle(Theme.soft)
                 }
-                Rule(color: Theme.ink, thickness: 2)
+                Rule(color: Theme.line, thickness: 1)
                 ForEach(Array(lesson.body.enumerated()), id: \.offset) { _, paragraph in
                     Text(paragraph)
                         .font(Theme.body(18))
@@ -147,7 +147,7 @@ struct LessonView: View {
 
     private var tryPanel: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Try it").capsLabel(bold: true, color: Theme.warning)
+            Text("Try it").capsLabel(bold: true, color: Theme.pink)
             Text(lesson.tryIt)
                 .font(Theme.body(18, semibold: true))
                 .lineSpacing(4)

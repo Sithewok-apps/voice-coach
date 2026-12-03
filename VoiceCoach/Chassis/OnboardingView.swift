@@ -62,17 +62,16 @@ struct OnboardingView: View {
         }
         .padding(24)
         .stageBackground()
-        // First run happens in the studio, so these pages are dark whatever the phone is set to.
         .animation(.default, value: step)
     }
 
-    /// One thin square segment per page; the ones reached so far are lit.
+    /// One thin segment per page; the ones reached so far are lit.
     private var stepBar: some View {
         HStack(spacing: 6) {
             ForEach(0...lastStep, id: \.self) { index in
-                Rectangle()
-                    .fill(index <= step ? palette.accent : palette.hairline)
-                    .frame(height: 3)
+                Capsule()
+                    .fill(index <= step ? palette.pink : palette.hairline)
+                    .frame(height: 4)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -112,10 +111,10 @@ struct OnboardingView: View {
                     HStack {
                         Text(option).font(Theme.body(17, semibold: true))
                         Spacer()
-                        Rectangle()
+                        Circle()
                             .fill(chosen ? palette.accent : Color.clear)
-                            .frame(width: 14, height: 14)
-                            .overlay(Rectangle().strokeBorder(chosen ? palette.accent : palette.muted, lineWidth: 2))
+                            .frame(width: 16, height: 16)
+                            .overlay(Circle().strokeBorder(chosen ? palette.accent : palette.muted, lineWidth: 2))
                     }
                     .foregroundStyle(palette.text)
                     .themeCard(selected: chosen)

@@ -128,7 +128,7 @@ struct PracticeView: View {
             SessionCard(
                 label: "Foundations · day \(day.number) of \(Plan.days.count)",
                 day: day,
-                reason: "No take to go on yet, so today follows Foundations. Record a take in the Studio and practice will follow it.",
+                reason: "No take to go on yet, so today follows Foundations. Record a take on the Stage and practice will follow it.",
                 footnote: foundationsNote(day),
                 isDone: { progress.isDone($0) },
                 onOpen: { activeDrill = $0 }

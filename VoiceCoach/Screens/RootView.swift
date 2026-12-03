@@ -2,13 +2,13 @@ import SwiftUI
 
 /// The four tabs.
 enum AppTab: Hashable {
-    case studio, library, prints, practice
+    case stage, library, prints, practice
 }
 
 /// Which tab is showing. Shared, so a result screen can send the user on to Practice.
 @MainActor
 final class Router: ObservableObject {
-    @Published var tab: AppTab = .studio
+    @Published var tab: AppTab = .stage
 }
 
 /// First run: onboarding, then the paywall once (it can be closed). After that: the four tabs.
@@ -25,19 +25,13 @@ struct RootView: View {
         Chrome.apply()
     }
 
-    /// The studio and the first-run pages are always dark. Everything else follows the phone.
-    private var forcedScheme: ColorScheme? {
-        (!onboardingDone || router.tab == .studio) ? .dark : nil
-    }
-
     var body: some View {
-        let palette = Theme.nerve
-        return Group {
+        Group {
             if onboardingDone {
                 TabView(selection: $router.tab) {
-                    StudioView()
-                        .tabItem { Text("STUDIO") }
-                        .tag(AppTab.studio)
+                    StageView()
+                        .tabItem { Text("STAGE") }
+                        .tag(AppTab.stage)
                     LibraryView()
                         .tabItem { Text("LIBRARY") }
                         .tag(AppTab.library)
@@ -48,11 +42,11 @@ struct RootView: View {
                         .tabItem { Text("PRACTICE") }
                         .tag(AppTab.practice)
                 }
-                .tint(palette.isNight ? palette.accent : palette.pink)
+                .tint(Theme.pink)
             } else {
                 OnboardingView(
                     config: AppConfig.onboarding,
-                    hero: AnyView(VoiceprintView(data: VoiceprintData.sample, ink: VoiceType.diplomat.ink, finish: .night).accessibilityHidden(true))
+                    hero: AnyView(VoiceprintView(data: VoiceprintData.sample, ink: VoiceType.storyteller.ink).accessibilityHidden(true))
                 ) { answers in
                     onboardingFocus = answers["focus"] ?? ""
                     onboardingDone = true
@@ -61,7 +55,8 @@ struct RootView: View {
                 }
             }
         }
-        .preferredColorScheme(forcedScheme)
+        // The app is dark only (Info.plist also sets UIUserInterfaceStyle to Dark).
+        .preferredColorScheme(.dark)
         // On the group, not on a branch, so the sheet survives the switch from onboarding to the tabs.
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         // A purchase, a refund or a Family Sharing change can happen while the app is away.

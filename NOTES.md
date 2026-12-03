@@ -1,6 +1,57 @@
-# Build notes — Voice Score (working name "Voiceprint", not confirmed)
+# Build notes — Stage Fright (bundle id and target still `voicecoach` / `VoiceCoach`)
 
-Written on Linux with **no Swift compiler**. Earlier passes compiled on CI. The fifth pass below has **not** been compiled or run on a device.
+Written on Linux with **no Swift compiler**. `main` compiled on CI before this pass. The sixth pass below has **not** been compiled or run on a device.
+
+## Sixth pass: "Stage Fright", The Nerve theme, Raise the stakes (2026-12-03) — not compiled yet
+
+**Name.** Display name `Stage Fright` (`project.yml`, `AppConfig.appName`), tagline "Turn nerves into confidence." (`AppConfig.tagline`, the Stage headline, the onboarding title). Bundle id `com.sithewok.voicecoach`, product id `com.sithewok.voicecoach.unlock`, target and scheme `VoiceCoach` are unchanged. `.github/workflows/testflight.yml` still passes `app_name: Voice Score`: change it when the App Store Connect record exists under its final name. The 0–100 number is still called the "Voice Score" in the app.
+
+**Fonts: Playfair Display is bundled.** Three static TTFs fetched from Google Fonts (fonts.gstatic.com, v40) with the OFL text from google/fonts: `PlayfairDisplay-SemiBold.ttf` (600), `PlayfairDisplay-Bold.ttf` (700), `PlayfairDisplay-BoldItalic.ttf` (700 italic), `OFL-PlayfairDisplay.txt`. PostScript names read with `fc-scan`: `PlayfairDisplay-SemiBold`, `PlayfairDisplay-Bold`, `PlayfairDisplay-BoldItalic`. Registered in `UIAppFonts`. The Unbounded files, licence and registration are removed. No `.serif` fallback was needed; if a font is missing at run time `Font.custom` falls back to the system font. All access is still through `Theme.display(_:relativeTo:heavy:italic:fixed:)`, `Theme.label`, `Theme.body`.
+
+**Theme (`Design/`)**
+- Dark only: `UIUserInterfaceStyle: Dark` in `project.yml` plus `.preferredColorScheme(.dark)` in `RootView`. `Theme.paper`, `Theme.palette(for:)`, the appearance-following colours, `PaperBackground`, `PageBackground`, `PrintFinish` (day/night), the share card's finish switch, `Theme.systemScheme()` and `StampView.swift` are gone.
+- `Theme.swift`: one `Palette`, `Theme.nerve` (ground `#0b0918`, text `#f4efe6`, muted `#a59fc0`, hairline `#27223f`, violet `#8f6bff`, pink `#ff8fd6`), `Theme.glow` `#2b1a66`, `Theme.gradient` (violet → pink), `Theme.mix`. `Surfaces.swift`: `StageBackground` / `.stageBackground(glow:centerY:)`, `Rule`, `Chrome`. `Controls.swift`: pill `SolidButtonStyle` (gradient, dark text) and `OutlineButtonStyle` (violet outline), `PillSwitch` (was `SquareSwitch`), rounded `themeCard()` (radius `ThemeCard.radius` = 20).
+- Prints: `PrintGeometry` is untouched (same rings, same take → shape mapping). `VoiceprintView(data:ink:progress:)` strokes each ring in `ink.color(at:)` with a glow. Every type's colour pair is in `Design/Inks.swift` only (`Ink(core:edge:)`): common types one hue each, rare types metallic, very rare two-tone.
+- The red stamp is gone: the result, the share card and `PrintCard` show the type in bold italic Playfair. The light tap now fires when the print finishes drawing (`ResultView.printFormed`).
+- Record control is round (`RecordPanel`); score tables are rounded cards (`ResultParts`, `MarkupParts`); the Library's "albums" are `CollectionCard` / `CollectionMark`.
+- Wording: tabs STAGE / LIBRARY / PRINTS / PRACTICE (`AppTab.stage`, `StageView`, was `StudioView`); "Step up"; "press/pressed/pressings" replaced by take, record, print, done (`HistoryStore.takenPieces`).
+- Icon: **temporary**. `python3 tools/make_icon.py icon VoiceCoach/Assets.xcassets/AppIcon.appiconset/icon-1024.png` draws one glowing violet-to-pink ring print on the indigo ground (1024×1024, RGB, no alpha, no text). **The owner will supply the final butterfly icon**; no butterfly was drawn here. Accent colour asset is now the violet.
+
+**Raise the stakes (`VoiceCoach/Pressure/`, `Screens/StakesViews.swift`, `Screens/ComposurePanel.swift`)**
+- `StakesSection` on the STAGE tab (scroll down): four switches saved in `UserDefaults` (`Stakes.Key`), off by default, combinable. `StageView.stepUp()` reads them into a `TakeLaunch` when "Step up" is tapped. They also apply to takes of Library pieces (`PieceView`), except Surprise Topic.
+- **One Take**: `RecordPanel(countdown: 3, locked: true)`: 3-2-1 after the tap, then `CheckFlowView.canClose` hides Close until the result. The stop control still ends the take early (that is its end, not a cancel). No "Record another take" on the result. Saved as `HistoryEntry.extras.oneTake`; shown as "One take" on the result and on `PrintCard`.
+- **Surprise Topic**: `SurpriseTopic.draw` picks a random `respond` piece (all of them with the purchase, else only `Library.isFree` ones: 9 in this build), `PrepCountdownPage` shows it with a 10 s countdown, then `RecordPanel(autoStart: true)`. With One Take also on, the 10 s serve as the countdown and Close is hidden from the start. The take is saved against the piece.
+- **Curveballs**: `Curveballs.cards` (24 lines). `Curveballs.schedule(seed:maxSeconds:)` (pure, seed = the take's number): 1–3 cards, none before 5 s, each shown 3 s and gone before the last 4 s, at least 8 s apart. `RecordPanel` shows `CurveballCard` with a light haptic and a VoiceOver announcement. The cards that had appeared are saved with their times (`TakeExtras.curveballs`).
+- **Composure**: `Composure.assess` (pure, documented at the top of `Pressure/Composure.swift`), run once after the analysis and saved (`TakeExtras.composure`). 4 s before against 4 s after; pace from timed words when there are at least 4 words before the card, else pauses and level from 20 ms frame levels; verdicts Held steady / Sped up / Slowed down / Got louder / Went quieter / Paused for N s / Froze for N s / Not enough to go on; recovery time when it can be worked out. `ComposurePanel` shows every card with the purchase, the first card only without it.
+- **Mirror**: `Pressure/Mirror.swift`. `AVCaptureSession` with the front wide camera as its only input and **no outputs**, `automaticallyConfiguresApplicationAudioSession = false`, shown through `AVCaptureVideoPreviewLayer` in a `UIViewRepresentable` behind the ribbons. Started when the recorder enters `.starting`, stopped when the take ends or the panel disappears. Permission is asked when the Mirror switch is turned on; if refused, the section and the record panel say so and the take carries on. `NSCameraUsageDescription` added.
+- `AudioCapture.start(…haptics:)` calls `setAllowHapticsAndSystemSoundsDuringRecording(true)` only when curveballs are on.
+- History: `HistoryEntry.extras` (optional, `try?` decoded, so old files load; not written for ordinary takes).
+
+**Done differently from the brief**
+- One Take "kept whatever happened": a take the analyser rejects (too short, no speech) has no scores or print, so there is nothing to keep; the flow says so and closes without a retry. The same if the take is interrupted (call, app sent to the background).
+- Curveballs: card times are the recorder's clock; the audio starts a few tens of milliseconds earlier. Not corrected.
+- The prints headline stays "+16 points." (plain number) rather than the mockup's "Sixteen points braver."
+- No butterfly logo on the Stage header (text only) until the owner's artwork exists.
+
+**Lines most likely to fail compiling (sixth pass)**
+- `Screens/CheckFlowView.swift:47-51` — custom `init` assigning `_stage = State(initialValue:)` beside `let` properties; `:132-136` `if canClose { ToolbarItem }` inside `.toolbar`; `:200-203` `await Task.detached { … return Composure.assess(…) }.value` (closure return type inference, capture of `recording`).
+- `Screens/RecordPanel.swift:124` — `.onChange(of: activeCard?.time)`; `:190-200` `countdownTask = Task { … }` stored in `@State` as `Task<Void, Never>?`; `:204-215` `switch recorder.phase` with `case .failed, .microphoneDenied`.
+- `Pressure/Mirror.swift:37-57` — `queue.async { [self] in … }` with implicit `self`, `session.automaticallyConfiguresApplicationAudioSession`; `:65` `override class var layerClass`; `:29` async `AVCaptureDevice.requestAccess(for:)`.
+- `Voice/AudioCapture.swift:39` — `try? session.setAllowHapticsAndSystemSoundsDuringRecording(_:)`.
+- `Design/Controls.swift:17,71,89` — `.background(Theme.gradient, in: Capsule())`, `.background(cond ? Color : Color.clear, in: Capsule())`, `Self.radius` in a `ViewModifier`.
+- `Pressure/Curveballs.swift:50-55` — nested `func next()` mutating a captured `var`; hex literals with `&*` on `UInt64`.
+- `Pressure/Stakes.swift:31-38` — memberwise `Stakes(oneTake:surprise:curveballs:mirror:)` on a struct whose properties all have defaults; `Voice/HistoryStore.swift:65,106` — the new `extras` in the hand-written decoder and the memberwise call.
+- `Screens/StageView.swift:78-80`, `Library/PieceView.swift:72-74` — `.fullScreenCover(item:)` with `TakeLaunch`.
+- Any `Text(...).foregroundStyle(Theme.gradient)` (`StageView.swift:91`, `PrintsView.swift`, `RecordPanel.swift:141`).
+
+**Not tested, and risks (sixth pass)**
+- Nothing was compiled or run. Checked here only: brace balance on every Swift file, each new type defined once, no reference left to a removed symbol or font, every Swift file under 250 lines, `project.yml` parses, the curveball schedule through a Python port (400 seeds: 1–3 cards, all within 5…23 s, ≥ 8 s apart), the icon render.
+- `Composure.assess` has had no run at all, in Swift or in a port. Every threshold is a guess.
+- Mirror with the audio engine: whether starting a video-only capture session during `.record`/`.measurement` disturbs the engine (an `AVAudioEngineConfigurationChange` would cancel the take) is untested on a device. Camera thermal/battery cost unmeasured.
+- Haptics during recording may be picked up faintly by the microphone on curveball takes.
+- Layout unchecked on a device: Playfair sizes everywhere (it is narrower than Unbounded, so `Theme.displaySize` went up), the Stage page with the stakes section below the fold, the mirror behind the ribbons on the piece page, curveball cards over an 84 pt desk, four tab titles.
+- One Take cannot stop the user force-quitting the app; and VoiceOver users get no audible 3-2-1 beyond the label changing.
+- `design/README.md`, `docs/HANDOFF.md` were not edited. Sections below are older passes: where they say Studio, paper, ink by day/night, stamp, Unbounded or "pressed", read the sixth pass instead.
 
 ## Fifth pass: one price, the Library, Lessons (2026-12-03) — not compiled yet
 

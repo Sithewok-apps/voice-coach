@@ -2,7 +2,8 @@ import Foundation
 
 /// Everything specific to this app that the generic chassis needs: product IDs, links and copy.
 enum AppConfig {
-    static let appName = "Voice Score"
+    static let appName = "Stage Fright"
+    static let tagline = "Turn nerves into confidence."
     /// The one purchase, set up in App Store Connect as a NON-CONSUMABLE (Family Sharing turned on).
     /// It is bought once and unlocks everything for good.
     static let unlockProductID = "com.sithewok.voicecoach.unlock"
@@ -21,7 +22,8 @@ enum AppConfig {
             libraryLine,
             practiceLine,
             "Before and after: your first take against your latest, to see and to hear",
-            "Your wall of prints: every take you have pressed"
+            "Your wall of prints: every take you have recorded",
+            "Composure: what happened around every curveball card, not only the first"
         ],
         links: links
     )
@@ -29,9 +31,9 @@ enum AppConfig {
     /// Counts the pieces that are really in this build, so the line can't overstate them.
     private static var libraryLine: String {
         let pieces = Library.pieceCount
-        let albums = Library.collections.count
-        guard pieces > 0, albums > 1 else { return "The whole Library of pieces to read aloud and to answer" }
-        return "The whole Library: all \(pieces) pieces in \(albums) collections"
+        let shelves = Library.collections.count
+        guard pieces > 0, shelves > 1 else { return "The whole Library of pieces to read aloud and to answer" }
+        return "The whole Library: all \(pieces) pieces in \(shelves) collections"
     }
 
     /// Lessons are only promised when this build carries more of them than the free ones.
@@ -41,8 +43,8 @@ enum AppConfig {
     }
 
     static let onboarding = OnboardingConfig(
-        welcomeTitle: "What does your voice look like?",
-        welcomeText: "Read aloud for 30 seconds. The app measures your pace, pitch, pauses and loudness and presses them into a print, a voice type and a score. Then practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
+        welcomeTitle: "Turn nerves into confidence.",
+        welcomeText: "Read aloud for 30 seconds. The app measures your pace, pitch, pauses and loudness and draws them as a print, with a voice type and a score. Then practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
         questions: [
             QuizQuestion(id: "focus", prompt: "What would you most like to work on?", options: [
                 "Speaking at a steady pace",

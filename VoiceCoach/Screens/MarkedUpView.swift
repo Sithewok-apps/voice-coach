@@ -53,7 +53,7 @@ struct MarkedUpView: View {
     /// Why there is nothing to mark up.
     private var explanation: String {
         guard let spoken else {
-            return "This take was pressed before the app kept your words, so there is nothing to mark up. Every new take has it."
+            return "This take was recorded before the app kept your words, so there is nothing to mark up. Every new take has it."
         }
         if let note = spoken.note {
             return "There are no words for this take. \(note) Your print and the scores that don't need words are not affected."

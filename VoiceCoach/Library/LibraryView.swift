@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Library tab: the collections as albums on a shelf. Each opens its list of pieces.
+/// The Library tab: the collections as cards. Each opens its list of pieces.
 @MainActor
 struct LibraryView: View {
     @EnvironmentObject private var history: HistoryStore
@@ -14,7 +14,7 @@ struct LibraryView: View {
     }
 
     var body: some View {
-        let pressed = history.pressedPieces
+        let taken = history.takenPieces
         return NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -26,7 +26,7 @@ struct LibraryView: View {
                             NavigationLink {
                                 CollectionView(collection: collection)
                             } label: {
-                                AlbumCard(number: index + 1, collection: collection, pressed: Library.count(of: pressed, in: collection), palette: palette)
+                                CollectionCard(number: index + 1, collection: collection, taken: Library.count(of: taken, in: collection), palette: palette)
                             }
                             .buttonStyle(.plain)
                         }
@@ -57,7 +57,7 @@ struct LibraryView: View {
                 .displayFont(.largeTitle)
                 .foregroundStyle(palette.text)
                 .accessibilityAddTraits(.isHeader)
-            Text("Speeches, poems, questions and tongue twisters to press a take of.")
+            Text("Speeches, poems, questions and tongue twisters to record a take of.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.soft)
         }
@@ -67,10 +67,10 @@ struct LibraryView: View {
     /// Shown when `collections.json` is missing from the app or can't be read.
     private var empty: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("The shelves are empty")
+            Text("The Library is empty")
                 .displayFont(.title3)
                 .foregroundStyle(palette.text)
-            Text("This version of the app came without its collections. The Studio and Practice work as usual.")
+            Text("This version of the app came without its collections. The Stage and Practice work as usual.")
                 .font(Theme.body(17))
                 .foregroundStyle(palette.soft)
         }
@@ -78,23 +78,23 @@ struct LibraryView: View {
     }
 }
 
-/// One collection as an album: a square sleeve, its number, title and blurb, how many pieces it
-/// holds and how many of them have been pressed.
-struct AlbumCard: View {
+/// One collection as a card: a ring mark, its number, title and blurb, how many pieces it
+/// holds and how many of them have a take.
+struct CollectionCard: View {
     let number: Int
     let collection: PieceCollection
     /// How many of its pieces have at least one take.
-    let pressed: Int
+    let taken: Int
     let palette: Palette
 
     private var countLine: String {
         let count = collection.pieces.count
-        return (count == 1 ? "1 piece" : "\(count) pieces") + " · \(pressed) pressed"
+        return (count == 1 ? "1 piece" : "\(count) pieces") + " · \(taken) done"
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
-            AlbumSleeve(rings: 3 + (number % 3), palette: palette)
+            CollectionMark(rings: 3 + (number % 3), palette: palette)
                 .frame(width: 76, height: 76)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Collection \(LabelText.number(number))").capsLabel(size: 10, tracking: 2, color: palette.muted)
@@ -120,30 +120,31 @@ struct AlbumCard: View {
             }
         }
         .themeCard()
-        .contentShape(Rectangle())
+        .contentShape(RoundedRectangle(cornerRadius: ThemeCard.radius, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityHint("Opens this collection")
     }
 }
 
-/// The square sleeve of an album: a solid block with the rings of a record and a red label.
-struct AlbumSleeve: View {
-    /// How many rings are drawn, so neighbouring sleeves differ a little.
+/// The mark of a collection: a rounded tile with a few glowing rings in the accent colours.
+struct CollectionMark: View {
+    /// How many rings are drawn, so neighbouring marks differ a little.
     let rings: Int
     let palette: Palette
 
     var body: some View {
-        ZStack {
-            Rectangle().fill(palette.accent)
+        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+        return ZStack {
+            shape.fill(palette.background)
             ForEach(0..<max(rings, 1), id: \.self) { ring in
                 Circle()
-                    .strokeBorder(palette.onAccent.opacity(0.85), lineWidth: 1.5)
-                    .padding(CGFloat(7 + ring * 6))
+                    .strokeBorder(Theme.gradient, lineWidth: 1.5)
+                    .padding(CGFloat(8 + ring * 6))
+                    .opacity(1 - Double(ring) * 0.12)
             }
-            Circle()
-                .fill(palette.pink)
-                .frame(width: 9, height: 9)
         }
+        .overlay(shape.strokeBorder(palette.hairline, lineWidth: 1))
+        .shadow(color: palette.accent.opacity(0.35), radius: 6)
         .accessibilityHidden(true)
     }
 }

@@ -1,13 +1,13 @@
 import SwiftUI
 
 /// One piece from the Library: the text to read with its author, source and year, or the prompt
-/// to answer with its guidance, and the way in to pressing a take of it.
+/// to answer with its guidance, and the way in to recording a take of it.
 @MainActor
 struct PieceView: View {
     let piece: Piece
 
     @EnvironmentObject private var history: HistoryStore
-    @State private var showTake = false
+    @State private var launch: TakeLaunch?
 
     private var palette: Palette { Theme.nerve }
 
@@ -18,12 +18,12 @@ struct PieceView: View {
         return collection.title + " · " + level
     }
 
-    /// "Pressed 2 times · latest score 74". Nil before the first take of this piece.
-    private var pressedLine: String? {
+    /// "Taken 2 times · latest score 74". Nil before the first take of this piece.
+    private var takenLine: String? {
         let takes = history.entries.filter { $0.piece == piece.id }
         guard let latest = takes.last else { return nil }
         let times = takes.count == 1 ? "once" : "\(takes.count) times"
-        return "Pressed \(times) · latest score \(latest.total)"
+        return "Taken \(times) · latest score \(latest.total)"
     }
 
     var body: some View {
@@ -41,17 +41,18 @@ struct PieceView: View {
                 if let focus = piece.focus {
                     Text("Good practice for · \(focus)").capsLabel(size: 11, tracking: 1.5, color: palette.muted)
                 }
-                if let pressedLine {
-                    Text(pressedLine).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
+                if let takenLine {
+                    Text(takenLine).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
                 }
                 Button {
-                    showTake = true
+                    // The stakes set on the Stage apply here too, except Surprise Topic: this piece was chosen.
+                    var stakes = Stakes.saved()
+                    stakes.surprise = false
+                    launch = TakeLaunch(piece: piece, stakes: stakes)
                 } label: {
                     HStack(spacing: 12) {
-                        Circle().fill(palette.pink).frame(width: 12, height: 12)
-                        Text("Press a take")
-                        Spacer(minLength: 8)
-                        Image(systemName: "arrow.right")
+                        Circle().fill(palette.onAccent).frame(width: 12, height: 12)
+                        Text("Record a take")
                     }
                 }
                 .buttonStyle(.voicePrimary)
@@ -68,10 +69,12 @@ struct PieceView: View {
         .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .fullScreenCover(isPresented: $showTake) { CheckFlowView(piece: piece) }
+        .fullScreenCover(item: $launch) { launch in
+            CheckFlowView(piece: launch.piece, stakes: launch.stakes)
+        }
     }
 
-    /// The text on a paper card (line breaks kept, for poems), then who wrote it, where and when.
+    /// The text on a card (line breaks kept, for poems), then who wrote it, where and when.
     private var reading: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(piece.text)
@@ -126,6 +129,9 @@ struct PieceRecordPage: View {
     let piece: Piece
     /// Label lettering for the desk, for example "Take Nº 0013".
     let label: String
+    /// The stakes in play for the desk. All off by default.
+    var desk = DeskSetup()
+    var onLockChange: (Bool) -> Void = { _ in }
     let onRecording: (Recording) -> Void
 
     private var palette: Palette { Theme.nerve }
@@ -137,8 +143,13 @@ struct PieceRecordPage: View {
             RecordPanel(
                 maxSeconds: Recorder.hardLimit,
                 label: label,
-                stopHint: "Tap to press",
                 ribbonHeight: 84,
+                countdown: desk.countdown,
+                autoStart: desk.autoStart,
+                locked: desk.locked,
+                curveballs: desk.curveballs,
+                mirror: desk.mirror,
+                onLockChange: onLockChange,
                 onRecording: onRecording
             )
             Rule(color: palette.hairline, thickness: 1)

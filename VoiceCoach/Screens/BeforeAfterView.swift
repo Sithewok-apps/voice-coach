@@ -103,7 +103,7 @@ struct BeforeAfterView: View {
     private func column(_ title: String, _ entry: HistoryEntry) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(title).capsLabel(bold: true, color: palette.text)
-            PrintCard(entry: entry, number: history.number(of: entry), onDarkWall: palette.isNight)
+            PrintCard(entry: entry, number: history.number(of: entry))
             if kept.contains(entry.id) {
                 let isPlaying = player.playing == entry.id
                 Button {
@@ -155,10 +155,10 @@ struct ChangeTable: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Rule(color: palette.rule)
+            Rule(color: palette.hairline)
             ForEach(lines) { line in
                 row(line)
-                Rule(color: line.id == "total" ? palette.rule : palette.hairline, thickness: line.id == "total" ? 2 : 1)
+                Rule(color: palette.hairline)
             }
         }
     }

@@ -14,7 +14,7 @@ enum BundledFile {
     }
 }
 
-/// The Library: collections of pieces to press a take of, read once from `collections.json`.
+/// The Library: collections of pieces to record a take of, read once from `collections.json`.
 /// Empty when the file is missing or invalid.
 enum Library {
     /// The first pieces of every collection are free; the rest open with the purchase.
@@ -59,7 +59,7 @@ enum Library {
         return place.index < freePerCollection
     }
 
-    /// How many of a collection's pieces are among the ids given (the pieces already pressed).
+    /// How many of a collection's pieces are among the ids given (the pieces that already have a take).
     static func count(of ids: Set<String>, in collection: PieceCollection) -> Int {
         collection.pieces.reduce(0) { $0 + (ids.contains($1.id) ? 1 : 0) }
     }

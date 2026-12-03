@@ -31,9 +31,12 @@ final class AudioCapture: @unchecked Sendable {
 
     /// Starts the audio session and the engine. Each buffer is copied for analysis and, when `request`
     /// is given, also handed to on-device speech recognition.
-    func start(maxSeconds: Double, request: SFSpeechAudioBufferRecognitionRequest?) throws {
+    /// `haptics` lets the phone tap while recording (for curveball cards); it is off otherwise,
+    /// as the system has it by default, so nothing can buzz into an ordinary take.
+    func start(maxSeconds: Double, request: SFSpeechAudioBufferRecognitionRequest?, haptics: Bool = false) throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try? session.setAllowHapticsAndSystemSoundsDuringRecording(haptics)
         try session.setActive(true, options: .notifyOthersOnDeactivation)
 
         // A fresh engine each time, created after the session is active, so its input format is current.

@@ -28,8 +28,8 @@ struct SubScoreRow: View {
             if let score {
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
-                        Rectangle().fill(Theme.line)
-                        Rectangle()
+                        Capsule().fill(Theme.line)
+                        Capsule()
                             .fill(ScoreStyle.color(for: score))
                             .frame(width: geometry.size.width * CGFloat(min(max(score, 0), 100)) / 100)
                     }

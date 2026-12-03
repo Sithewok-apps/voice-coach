@@ -23,7 +23,7 @@ enum MarkupText {
         var part = AttributedString(text)
         part.swiftUI.foregroundColor = palette.text
         if filler {
-            part.swiftUI.backgroundColor = palette.pink.opacity(palette.isNight ? 0.5 : 0.22)
+            part.swiftUI.backgroundColor = palette.pink.opacity(0.35)
             part.swiftUI.font = Theme.body(size, semibold: true)
         }
         if rushed { part.swiftUI.underlineStyle = Text.LineStyle.single }
@@ -58,18 +58,12 @@ struct MarkupCounts: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            VStack(spacing: 0) {
-                Rule(color: palette.rule)
-                HStack(spacing: 0) {
-                    cell("Fillers", shown(take.fillerCount, needsTiming: false), first: true)
-                    Rectangle().fill(palette.rule).frame(width: 2)
-                    cell("Rushed", shown(take.rushedCount, needsTiming: true), first: false)
-                    Rectangle().fill(palette.rule).frame(width: 2)
-                    cell("Pauses", shown(take.pauseCount, needsTiming: true), first: false)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                Rule(color: palette.rule)
+            HStack(spacing: 10) {
+                cell("Fillers", shown(take.fillerCount, needsTiming: false))
+                cell("Rushed", shown(take.rushedCount, needsTiming: true))
+                cell("Pauses", shown(take.pauseCount, needsTiming: true))
             }
+            .fixedSize(horizontal: false, vertical: true)
             if !locked, take.hasTiming, take.pauseCount > 0 {
                 Text("\(take.usefulPauses) useful · \(take.freezes) long \(take.freezes == 1 ? "freeze" : "freezes")")
                     .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
@@ -77,21 +71,23 @@ struct MarkupCounts: View {
         }
     }
 
-    private func cell(_ title: String, _ value: String, first: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+    private func cell(_ title: String, _ value: String) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        return VStack(spacing: 4) {
+            Text(value)
+                .font(Theme.display(28, relativeTo: .title2))
+                .foregroundStyle(value == "—" ? palette.muted : palette.text)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             Text(title)
                 .capsLabel(size: 10, tracking: 1.5, color: palette.muted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            Text(value)
-                .font(Theme.display(24, relativeTo: .title2))
-                .foregroundStyle(value == "—" ? palette.muted : palette.text)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
         }
-        .padding(.vertical, 12)
-        .padding(.leading, first ? 0 : 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity)
+        .background(palette.surface.opacity(0.85), in: shape)
+        .overlay(shape.strokeBorder(palette.hairline, lineWidth: 1))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(value == "—" ? "\(title): not shown" : "\(title): \(value)")
     }
