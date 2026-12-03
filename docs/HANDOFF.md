@@ -6,11 +6,13 @@ The owner is building a portfolio of apps with AI agents as staff; this session 
 
 ## State of the code
 - `main` (b1a69f8 or later): version-1 features, compiling: take recording with on-device transcript, pitch tracking, five sub-scores and a total, ring "prints" drawn from each take, 16 voice types in three rarity tiers, marked-up transcript, adaptive practice, before and after (audio saved on device), Library (190 pieces in `VoiceCoach/Content/collections.json`, sources in `SOURCES.md`), 24 lessons (`lessons.json`), one purchase `com.sithewok.voicecoach.unlock`. Old "pressed" paper-and-ink look.
-- `wip/stage-fright`: a builder was mid-way through (1) renaming and retheming to "The Nerve" (indigo/violet, Playfair Display, pill buttons, dark only) and (2) four opt-in pressure features: One Take, Surprise Topic, Curveballs with a Composure report, Mirror (front-camera preview, never recorded). The HQ session will push the builder's finished work to this branch; check `git log` and `NOTES.md` there. It has NOT been compiled or reviewed.
+- 2026-12-03: the builder's work (commit a25c5b0) passed the Compile check first time and was merged to `main`: renamed to Stage Fright, "The Nerve" theme (dark only, Playfair Display bundled, pill buttons), One Take, Surprise Topic, Curveballs with a Composure panel, Mirror (front-camera preview, never recorded). New code: `VoiceCoach/Pressure/`, `Screens/StakesViews.swift`, `ComposurePanel.swift`, `RecordPanelParts.swift`. Compiled only: `Composure.assess` and Mirror alongside the audio engine have never run.
+- Loose ends: Prints headline reads "+16 points." where the mockup says "Sixteen points braver." (needs wording for a falling score); the Stage header has no butterfly and the app icon is a temporary ring print until the owner supplies one.
+- The Room video tool research is in `docs/room-video-tools.md` (recommendation: the already-connected Runway developer account, $10 trial; awaiting the owner's yes or no; nothing spent).
 - Nothing has ever run on a real device. No independent review has covered anything after the very first version. Scoring thresholds, rare-type thresholds and markup thresholds are untuned guesses.
 
 ## Next steps, in order
-1. On `wip/stage-fright`: run the Compile check (dispatch `compile.yml` on the branch), fix errors, merge to `main`.
+1. DONE 2026-12-03: compile check passed on `wip/stage-fright`, merged to `main`.
 2. Independent review of the whole codebase by a fresh agent (compile-risk, audio/session bugs, scoring sanity, StoreKit, App Review risks); apply fixes.
 3. TestFlight build for the owner: needs the owner to register App ID `com.sithewok.voicecoach` and create the App Store Connect record named "Stage Fright" (also the real test of name availability; backup name "Speak Anyway"), then push `main` to the `testflight` branch (see `.github/workflows/testflight.yml`; org secrets are already set). Owner tests on an iPhone 18 Pro Max.
 4. Then, per the owner's decision that the first public release is fully featured (a few weeks): Tough Crowd, record-your-own crowd, The Room (wall of faces + simulated live chat), voice games. Specs below.
