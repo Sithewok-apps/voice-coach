@@ -1,6 +1,6 @@
 # Sources for quoted texts
 
-Every `read` piece in `collections.json` that quotes an existing work is listed here. Each text was fetched from the URL shown and copied by script, cut only at sentence or stanza boundaries. Spelling and wording are the source's own; the only changes are typographic (line breaks within a stanza or paragraph joined, italics markers and editorial line numbers removed, `--` set as an em dash, curly quotes made straight, and the all-capital opening words of the Aesop and Kipling pieces set in ordinary case).
+Every `read` piece in `collections.json` that quotes an existing work is listed here. Each text was fetched from the URL shown and copied by script, cut only at sentence or stanza boundaries. Spelling and wording are the source's own; the only changes are typographic (line breaks within a prose paragraph joined; the 19 poems keep the source's verse lines as `\n`, with `\n\n` between stanzas, and in the Tagore and Gibran pieces each source paragraph is one line; italics markers and editorial line numbers removed, `--` set as an em dash, curly quotes made straight, and the all-capital opening words of the Aesop and Kipling pieces set in ordinary case).
 
 Selection rule: first published before 1929, author (and translator, where there is one) died before 1955, works originally in English or in a qualifying old translation, no song lyrics.
 
