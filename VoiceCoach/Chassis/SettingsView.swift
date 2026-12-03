@@ -1,9 +1,12 @@
 import SwiftUI
 
-/// Generic settings screen: subscription status, restore, manage, and the legal and support links.
+/// Generic settings screen: the plan, restore, manage, an optional section from the app, and the
+/// legal and support links.
 @MainActor
 struct SettingsView: View {
     let paywall: PaywallConfig
+    /// A section the app adds between the plan and the links (for example, its stored data).
+    var extra: AnyView? = nil
 
     @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.openURL) private var openURL
@@ -15,12 +18,15 @@ struct SettingsView: View {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
+    private var catalog: ProductCatalog { entitlements.catalog }
+
     var body: some View {
         Form {
-            Section("Subscription") {
-                LabeledContent("Plan", value: entitlements.isPro ? "Pro" : "Free")
-                if !entitlements.isPro {
-                    Button("See Pro options") { showPaywall = true }
+            Section("Plan") {
+                LabeledContent("Plan", value: PlanText.name(entitlements.plan, catalog: catalog))
+                planDetail
+                if entitlements.plan != .lifetime {
+                    Button(entitlements.isPro ? "See the other plans" : "See Pro options") { showPaywall = true }
                 }
                 Button("Restore purchases") {
                     Task {
@@ -30,11 +36,14 @@ struct SettingsView: View {
                     }
                 }
                 .disabled(entitlements.buying)
-                Button("Manage or cancel subscription") {
-                    if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }
+                if entitlements.subscriptionActive {
+                    Button("Manage or cancel the \(catalog.subscriptionName) plan") {
+                        if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }
+                    }
                 }
             }
             .listRowBackground(Theme.card)
+            if let extra { extra }
             Section("About") {
                 Link("Privacy Policy", destination: paywall.links.privacy)
                 Link("Terms of Use", destination: paywall.links.terms)
@@ -51,6 +60,30 @@ struct SettingsView: View {
         .sheet(isPresented: $showPaywall) { PaywallView(config: paywall) }
         .alert(note ?? "", isPresented: .init(get: { note != nil }, set: { if !$0 { note = nil } })) {
             Button("OK", role: .cancel) {}
+        }
+    }
+
+    /// For a pass: when it ends. For lifetime with the subscription still running: a reminder to cancel it.
+    @ViewBuilder
+    private var planDetail: some View {
+        switch entitlements.plan {
+        case .pass(let until):
+            LabeledContent("Ends", value: PlanText.date(until))
+            Text("The pass ends by itself. It is not renewed and there is nothing to cancel.")
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(Theme.soft)
+        case .lifetime:
+            if entitlements.subscriptionActive {
+                Text("You own Pro for good, and your \(catalog.subscriptionName) plan is still renewing. Cancel it below so you are not charged again.")
+                    .font(Theme.body(14, relativeTo: .footnote))
+                    .foregroundStyle(Theme.warning)
+            }
+        case .subscription:
+            Text("Renews until you cancel.")
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(Theme.soft)
+        case .free:
+            EmptyView()
         }
     }
 }

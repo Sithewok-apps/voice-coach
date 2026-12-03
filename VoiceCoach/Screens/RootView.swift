@@ -17,7 +17,9 @@ struct RootView: View {
     @AppStorage("onboardingDone") private var onboardingDone = false
     @AppStorage("onboardingFocus") private var onboardingFocus = ""
     @EnvironmentObject private var router: Router
+    @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showPaywall = false
 
     init() {
@@ -52,12 +54,17 @@ struct RootView: View {
                 ) { answers in
                     onboardingFocus = answers["focus"] ?? ""
                     onboardingDone = true
-                    showPaywall = true
+                    // Someone who already has Pro (a reinstall, say) is not shown the plans again.
+                    showPaywall = !entitlements.isPro
                 }
             }
         }
         .preferredColorScheme(forcedScheme)
         // On the group, not on a branch, so the sheet survives the switch from onboarding to the tabs.
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
+        // A pass can end, or a purchase can be made on another device, while the app is away.
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { Task { await entitlements.refresh() } }
+        }
     }
 }

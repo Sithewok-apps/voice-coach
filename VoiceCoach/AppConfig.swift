@@ -3,7 +3,16 @@ import Foundation
 /// Everything specific to this app that the generic chassis needs: product IDs, links and copy.
 enum AppConfig {
     static let appName = "Voice Score"
-    static let productIDs = ["com.sithewok.voicecoach.weekly", "com.sithewok.voicecoach.yearly"]
+    /// The three products, set up in App Store Connect with exactly these types:
+    /// the week pass as a NON-RENEWING subscription, monthly as an auto-renewable subscription
+    /// (no introductory offer), lifetime as a non-consumable.
+    static let products = ProductCatalog(
+        pass: "com.sithewok.voicecoach.weekpass",
+        passDays: 7,
+        subscription: "com.sithewok.voicecoach.monthly",
+        subscriptionName: "monthly",
+        lifetime: "com.sithewok.voicecoach.lifetime"
+    )
 
     static let links = LegalLinks(
         privacy: url("https://github.com/Sithewok-apps/voice-coach/blob/main/PRIVACY.md"),
@@ -14,9 +23,10 @@ enum AppConfig {
     static let paywall = PaywallConfig(
         title: "Voice Score Pro",
         benefits: [
-            "All five sub-scores on every take",
-            "A plain tip for each weak spot, and one for your voice type",
-            "The full 21-day plan, about 5 minutes a day",
+            "All five sub-scores on every take, with a plain tip for each weak spot",
+            "Your words, marked up: fillers, rushed stretches and pauses",
+            "Practice that follows your last take, plus the 21-day Foundations plan",
+            "Before and after: your first take against your latest, to see and to hear",
             "Your wall of prints: every take you have pressed"
         ],
         links: links
@@ -56,8 +66,8 @@ enum AppConfig {
             if let focus = answers["focus"] { lines.append("Your goal: \(focus.lowercased())") }
             lines.append("Start with one 30-second take")
             lines.append("See your print, your voice type and a Voice Score from 0 to 100")
-            lines.append("Practise with the 21-day plan of short drills, about 5 minutes a day")
-            lines.append("Everything is measured on this iPhone")
+            lines.append("Practise with short drills, about 5 minutes a day")
+            lines.append("Everything is measured on this iPhone, and your recordings stay on it")
             return lines
         },
         finishLabel: "Continue"
