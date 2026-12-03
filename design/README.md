@@ -42,3 +42,5 @@ The app is to be called **Stage Fright** (availability still to be confirmed: Ap
 
 ## "The Nerve" theme mockups (`nerve-1..4.png`, `nerve.js`), 2026-12-04
 Deep indigo ground with a violet glow, violet-to-pink accents, Bodoni Moda (OFL) for headlines and type names, Space Grotesk body, JetBrains Mono labels, rounded pill buttons. Prints keep their varied ring shapes, drawn glowing; each voice type keeps its own colour on the Prints wall. The butterfly appears only as the logo (cropped from the owner's reference image for the mockup). Tabs: STAGE / LIBRARY / PRINTS / PRACTICE. Awaiting the owner's reaction; the app code still has the earlier "pressed" theme.
+- **Headline font: Playfair Display** (owner's pick, option C in `nerve-fonts.png`). Bodoni Moda rejected (thin strokes, hard to read). Colour theme approved.
+- **Hostilia** (owner): the worst member of the audience, truly hostile: glares, scoffs, sighs, shakes her head, checks her watch, heckles, may walk out. Starts unimpressed and takes the longest to win over. Limits kept: her hostility is about the performance (never slurs or attacks on who the user is), and she only appears in rooms the user chooses.
