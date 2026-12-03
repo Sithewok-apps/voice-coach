@@ -28,8 +28,8 @@ Sixteen types in three tiers. Names and triggers are drafts for the owner; thres
 | The Siren | very melodic, smooth and steady, no filler words | sea-green over gold, two inks |
 | The Oracle | slow, long pauses, no filler words, very clear | gold on black |
 | The Phoenix | starts soft and builds to a powerful finish | ember red into gold |
-| The Dragon | powerful, wide swings in volume, fully controlled | deep red and black |
+| (open slot) | powerful, wide swings in volume, fully controlled | to be chosen |
 
-Alternates for the rare tier: The Muse, The Sprite.
+Rejected by the owner: The Dragon (boring, generic). Candidates for the open slot: The Valkyrie, The Kraken, The Chimera, The Gorgon, The Muse, The Stentor.
 
 Rules: every description must be true to the measurements; each type comes with one growth tip; rare types must be reachable through skill, not only by having a naturally deep or high voice; no invented rarity statistics.
