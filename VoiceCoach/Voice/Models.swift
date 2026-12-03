@@ -67,8 +67,8 @@ struct Recording: Sendable {
     var duration: Double { sampleRate > 0 ? Double(samples.count) / sampleRate : 0 }
 }
 
-/// The raw measurements behind the scores.
-struct Measures: Sendable, Equatable {
+/// The raw measurements behind the scores. Saved with each take so its result can be opened again.
+struct Measures: Sendable, Equatable, Codable {
     var speakingSeconds: Double = 0
     var wordCount: Int?
     var wordsPerMinute: Double?
@@ -82,6 +82,22 @@ struct Measures: Sendable, Equatable {
     var pauseShare: Double = 0
     var loudnessSD: Double?
     var confidence: Double?
+
+    // How the take is shaped over time (from `TakeShape`). These pick the rarer voice types and
+    // shape the print; no score uses them. Optional, so anything added later still decodes.
+    /// Level of the loud frames in dBFS.
+    var loudLevelDB: Double?
+    /// Stretches of speech between pauses.
+    var phraseCount: Int?
+    /// Spread of phrase lengths divided by their mean. 0 means every phrase was the same length.
+    var phraseSpread: Double?
+    /// Speech level in the last third of the take minus the first third, in dB.
+    var loudnessRiseDB: Double?
+    /// Mean pitch in the last third minus the first third, in semitones.
+    var pitchRiseSemitones: Double?
+    /// Pitch spread (standard deviation in semitones) within the first and the last third.
+    var earlySemitoneSD: Double?
+    var lateSemitoneSD: Double?
 }
 
 /// The result of analysing one recording.

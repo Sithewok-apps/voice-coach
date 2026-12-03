@@ -71,13 +71,24 @@ enum Analyzer {
         }
 
         let levels = Envelope.frameLevels(samples: recording.samples, sampleRate: recording.sampleRate)
+        // The shape of the take over time. It draws the print and picks the rarer types; it scores nothing.
+        let shape = TakeShape.measure(levels: levels, track: track, medianHz: measures.medianPitchHz)
+        if let shape {
+            measures.loudLevelDB = shape.loudDB
+            measures.phraseCount = shape.phraseCount
+            measures.phraseSpread = shape.phraseSpread
+            measures.loudnessRiseDB = shape.loudnessRiseDB
+            measures.pitchRiseSemitones = shape.pitchRiseSemitones
+            measures.earlySemitoneSD = shape.earlySemitoneSD
+            measures.lateSemitoneSD = shape.lateSemitoneSD
+        }
         return .success(Analysis(
             total: Scoring.total(scores),
             scores: scores,
             skipNote: notes.isEmpty ? nil : notes.joined(separator: " "),
             measures: measures,
             duration: recording.duration,
-            voiceprint: VoiceprintData.make(track: track, levels: levels, measures: measures, scores: scores)
+            voiceprint: VoiceprintData.make(track: track, levels: levels, measures: measures, scores: scores, shape: shape)
         ))
     }
 

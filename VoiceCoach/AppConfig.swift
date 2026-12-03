@@ -14,17 +14,17 @@ enum AppConfig {
     static let paywall = PaywallConfig(
         title: "Voice Score Pro",
         benefits: [
-            "All five sub-scores, every time you record",
-            "A plain tip for each weak spot",
+            "All five sub-scores on every take",
+            "A plain tip for each weak spot, and one for your voice type",
             "The full 21-day plan, about 5 minutes a day",
-            "Your score history and progress chart"
+            "Your wall of prints: every take you have pressed"
         ],
         links: links
     )
 
     static let onboarding = OnboardingConfig(
-        welcomeTitle: "A clear, confident voice in 5 minutes a day",
-        welcomeText: "Record 30 seconds, see your voiceprint and your Voice Score, and practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
+        welcomeTitle: "What does your voice look like?",
+        welcomeText: "Read aloud for 30 seconds. The app measures your pace, pitch, pauses and loudness and presses them into a print, a voice type and a score. Then practise with short daily drills. Your voice is measured on this iPhone and never leaves it.",
         questions: [
             QuizQuestion(id: "focus", prompt: "What would you most like to work on?", options: [
                 "Speaking at a steady pace",
@@ -54,8 +54,8 @@ enum AppConfig {
         summary: { answers in
             var lines: [String] = []
             if let focus = answers["focus"] { lines.append("Your goal: \(focus.lowercased())") }
-            lines.append("Start with one 30-second recording")
-            lines.append("See your voiceprint, your voice type and a Voice Score from 0 to 100")
+            lines.append("Start with one 30-second take")
+            lines.append("See your print, your voice type and a Voice Score from 0 to 100")
             lines.append("Practise with the 21-day plan of short drills, about 5 minutes a day")
             lines.append("Everything is measured on this iPhone")
             return lines

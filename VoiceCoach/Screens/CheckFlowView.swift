@@ -1,12 +1,12 @@
 import SwiftUI
 
-/// The Voice Score check: choose what to say, record, wait for the analysis, see the result.
+/// Recording a take: choose what to say, record, wait for the pressing, see the print.
+/// The recording pages are always the dark studio; the result follows the phone's appearance.
 @MainActor
 struct CheckFlowView: View {
     enum Mode: String, CaseIterable, Identifiable {
         case read = "Read aloud"
         case talk = "Free talk"
-
         var id: String { rawValue }
     }
 
@@ -18,17 +18,30 @@ struct CheckFlowView: View {
 
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var streak: Streak
+    @EnvironmentObject private var router: Router
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var mode: Mode = .read
     @State private var stage: Stage = .record
     @State private var problem: String?
+    /// When the take on screen was pressed, for its label.
+    @State private var pressedAt = Date()
+    /// The phone's own appearance, read when a result is about to show (this cover is dark until then).
+    @State private var systemScheme: ColorScheme = .light
 
-    /// Changes with each saved score, so people don't read the same passage every time. Never random.
+    private var palette: Palette { Theme.studio }
+
+    /// Changes with each saved take, so people don't read the same passage every time. Never random.
     private var script: String {
         switch mode {
         case .read: return Passages.pick(Passages.reading, history.entries.count)
         case .talk: return Passages.pick(Passages.talkPrompts, history.entries.count)
         }
+    }
+
+    private var showingResult: Bool {
+        if case .result = stage { return true }
+        return false
     }
 
     var body: some View {
@@ -37,17 +50,29 @@ struct CheckFlowView: View {
                 switch stage {
                 case .record:
                     recordPage
+                        .studioBackground(centerY: 0.3)
+                        .environment(\.colorScheme, .dark)
                 case .analyzing:
-                    ProgressView("Measuring your voice…")
-                        .tint(Theme.pink)
-                        .foregroundStyle(Theme.soft)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    ProgressView {
+                        Text("Pressing your print…").capsLabel(color: palette.soft)
+                    }
+                    .tint(palette.accent)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .studioBackground(centerY: 0.3)
                 case .result(let analysis):
-                    ResultView(analysis: analysis, number: history.entries.count) { stage = .record }
+                    ResultView(
+                        analysis: analysis,
+                        voiceType: analysis.voiceType,
+                        number: history.entries.count,
+                        date: pressedAt,
+                        onAgain: { stage = .record },
+                        onPractise: {
+                            dismiss()
+                            router.tab = .practice
+                        }
+                    )
                 }
             }
-            .glowBackground()
-            .navigationTitle("Voice Score")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
@@ -58,54 +83,31 @@ struct CheckFlowView: View {
                 Text(problem ?? "")
             }
         }
+        .preferredColorScheme(showingResult ? systemScheme : .dark)
+        .onAppear { systemScheme = Theme.systemScheme() }
+        .onChange(of: scenePhase) { systemScheme = Theme.systemScheme() }
     }
 
     private var recordPage: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                modeSwitch
-
-                Text(mode == .read ? "Read this aloud in your normal voice:" : "Talk about this for 20 to 30 seconds:")
-                    .capsLabel(tracking: 1.5)
-                Text(script)
-                    .font(.title3)
-                    .lineSpacing(5)
-                    .foregroundStyle(Theme.ink)
-                    .themeCard()
-
-                RecordPanel(maxSeconds: Recorder.hardLimit) { recording in handle(recording) }
-
-                Label("Your recording is measured on this iPhone. It isn't saved and never leaves the phone.", systemImage: "lock.shield")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.muted)
+            VStack(alignment: .leading, spacing: 20) {
+                SquareSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("What to say")
+                Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")
+                    .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
+                RecordPanel(
+                    maxSeconds: Recorder.hardLimit,
+                    label: "Take \(LabelText.number(history.entries.count + 1))",
+                    script: script,
+                    stopHint: "Tap to press"
+                ) { recording in handle(recording) }
+                Text("Your take is measured on this iPhone. The recording isn't saved and never leaves the phone.")
+                    .font(Theme.body(13, relativeTo: .footnote))
+                    .foregroundStyle(palette.muted)
             }
             .padding(20)
         }
-    }
-
-    /// Two pills in place of the system segmented control: read a passage, or talk freely.
-    private var modeSwitch: some View {
-        HStack(spacing: 8) {
-            ForEach(Mode.allCases) { option in
-                let chosen = option == mode
-                Button {
-                    mode = option
-                } label: {
-                    Text(option.rawValue)
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(chosen ? Theme.background : Theme.soft)
-                        .padding(.vertical, 10)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(chosen ? Theme.lilac : Theme.card.opacity(0.6), in: Capsule())
-                        .overlay(Capsule().stroke(Theme.line, lineWidth: chosen ? 0 : 1))
-                        .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(chosen ? .isSelected : [])
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("What to say")
     }
 
     private func handle(_ recording: Recording) {
@@ -115,6 +117,8 @@ struct CheckFlowView: View {
             case .success(let analysis):
                 history.add(analysis)
                 streak.markToday()
+                pressedAt = Date()
+                systemScheme = Theme.systemScheme()
                 stage = .result(analysis)
             case .failure(let failure):
                 problem = failure.message

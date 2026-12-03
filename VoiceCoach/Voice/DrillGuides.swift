@@ -9,8 +9,8 @@ struct MetronomeDot: View {
         let half = 30.0 / Double(max(beatsPerMinute, 1))
         TimelineView(.periodic(from: Date(timeIntervalSinceReferenceDate: 0), by: half)) { context in
             let tick = Int(context.date.timeIntervalSinceReferenceDate / half)
-            Circle()
-                .fill(Color.accentColor)
+            Rectangle()
+                .fill(Theme.accent)
                 .frame(width: 32, height: 32)
                 .scaleEffect(tick % 2 == 0 ? 1.0 : 0.55)
                 .animation(.easeOut(duration: half * 0.8), value: tick)
@@ -35,15 +35,15 @@ struct BreathingGuide: View {
     var body: some View {
         VStack(spacing: 16) {
             Circle()
-                .fill(Color.accentColor.opacity(0.35))
+                .fill(Theme.accent.opacity(0.35))
                 .frame(width: 170, height: 170)
                 .scaleEffect(inhaling ? 1.0 : 0.6)
                 .animation(.easeInOut(duration: inhaling ? 4 : 6), value: inhaling)
             if finished {
-                Text("Nicely done.").font(.headline)
+                Text("Done.").font(Theme.body(17, semibold: true))
             } else if running {
-                Text(inhaling ? "Breathe in" : "Breathe out").font(.title3.weight(.semibold))
-                Text("\(seconds - elapsed) seconds left").foregroundStyle(Theme.muted).monospacedDigit()
+                Text(inhaling ? "Breathe in" : "Breathe out").font(Theme.body(20, relativeTo: .title3, semibold: true))
+                Text("\(seconds - elapsed) seconds left").capsLabel(size: 11, tracking: 1.5)
             } else {
                 Button("Start") { running = true }
                     .buttonStyle(.voicePrimary)

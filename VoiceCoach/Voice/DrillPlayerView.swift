@@ -32,13 +32,12 @@ struct DrillPlayerView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text(drill.instruction)
                     if let metric = drill.metric {
-                        Label("Target: \(metric.title) score of \(drill.target) or more", systemImage: "target")
-                            .font(.subheadline)
-                            .foregroundStyle(Theme.muted)
+                        Text("Target: \(metric.title) score of \(drill.target) or more")
+                            .capsLabel(size: 11, tracking: 1.5)
                     }
                     if let script = drill.script {
                         Text(script)
-                            .font(.title3)
+                            .font(Theme.body(20, relativeTo: .title3))
                             .lineSpacing(5)
                             .themeCard()
                     }
@@ -47,9 +46,9 @@ struct DrillPlayerView: View {
                     if drill.metric == nil {
                         BreathingGuide(seconds: drill.seconds) { breathingDone = true }
                     } else if analyzing {
-                        ProgressView("Measuring…").tint(Theme.pink).frame(maxWidth: .infinity)
+                        ProgressView("Measuring…").tint(Theme.accent).frame(maxWidth: .infinity)
                     } else {
-                        RecordPanel(maxSeconds: Double(drill.seconds)) { recording in handle(recording) }
+                        RecordPanel(maxSeconds: Double(drill.seconds), label: "Drill take", boxed: true) { recording in handle(recording) }
                     }
 
                     if let outcome { outcomeView(outcome) }
@@ -64,9 +63,10 @@ struct DrillPlayerView: View {
                     .disabled(!canFinish)
                 }
                 .padding(20)
+                .font(Theme.body(17))
                 .foregroundStyle(Theme.ink)
             }
-            .background(Theme.background)
+            .pageBackground()
             .navigationTitle(drill.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -79,19 +79,19 @@ struct DrillPlayerView: View {
     private func outcomeView(_ outcome: Outcome) -> some View {
         switch outcome {
         case .scored(let score, let tip):
-            let verdict: String = score >= drill.target ? "You hit the target. Nice work." : "Under the target of \(drill.target) this time. You can try again or move on."
+            let verdict: String = score >= drill.target ? "You hit the target." : "Under the target of \(drill.target) this time. You can try again or move on."
             VStack(alignment: .leading, spacing: 8) {
                 if let metric = drill.metric { SubScoreRow(metric: metric, score: score) }
                 Text(verdict)
-                    .font(.subheadline.weight(.semibold))
-                if let tip { Text(tip).font(.subheadline) }
+                    .font(Theme.body(15, relativeTo: .subheadline, semibold: true))
+                if let tip { Text(tip).font(Theme.body(15, relativeTo: .subheadline)) }
             }
         case .unscored(let reason):
-            Label("This drill couldn't be scored, but the practice still counts. \(reason)", systemImage: "info.circle")
-                .font(.subheadline)
+            Text("This drill couldn't be scored, but the practice still counts. \(reason)")
+                .font(Theme.body(15, relativeTo: .subheadline))
                 .foregroundStyle(Theme.muted)
         case .problem(let message):
-            Text(message).font(.subheadline).foregroundStyle(Theme.coral)
+            Text(message).font(Theme.body(15, relativeTo: .subheadline)).foregroundStyle(Theme.warning)
         }
     }
 

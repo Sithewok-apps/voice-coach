@@ -1,6 +1,17 @@
 import Foundation
 
-/// One saved Voice Score. Only numbers are kept: no audio and no transcript.
+/// What is kept of a take besides its scores, so its print and result can be shown again.
+/// Numbers only: no audio and no transcript.
+struct SavedTake: Codable, Equatable {
+    /// `VoiceType` raw value at the time of the take. Kept as text so a type that is renamed or
+    /// removed later still decodes (see `VoiceType.init(saved:)`).
+    let type: String
+    let voiceprint: VoiceprintData
+    let measures: Measures
+    let skipNote: String?
+}
+
+/// One saved take. Only numbers are kept: no audio and no transcript.
 struct HistoryEntry: Codable, Identifiable, Equatable {
     let id: UUID
     let date: Date
@@ -8,8 +19,41 @@ struct HistoryEntry: Codable, Identifiable, Equatable {
     /// Sub-scores by metric name. Skipped metrics are absent.
     let scores: [String: Int]
     let duration: Double
+    /// Nil for takes saved before prints were kept.
+    let take: SavedTake?
+
+    enum CodingKeys: String, CodingKey {
+        case id, date, total, scores, duration, take
+    }
 
     func score(_ metric: Metric) -> Int? { scores[metric.rawValue] }
+
+    /// The voice type saved with the take. Nil for takes saved before prints were kept.
+    var voiceType: VoiceType? { take.map { VoiceType(saved: $0.type) } }
+
+    /// The take's result, rebuilt from what was saved. Nil for takes saved before prints were kept.
+    var analysis: Analysis? {
+        guard let take else { return nil }
+        var measured: [Metric: Int] = [:]
+        for metric in Metric.allCases {
+            if let score = scores[metric.rawValue] { measured[metric] = score }
+        }
+        return Analysis(total: total, scores: measured, skipNote: take.skipNote, measures: take.measures, duration: duration, voiceprint: take.voiceprint)
+    }
+}
+
+extension HistoryEntry {
+    /// Decodes by hand so that an entry from an older version (no `take`), or one whose saved print
+    /// can't be read, still loads with its scores.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        date = try container.decode(Date.self, forKey: .date)
+        total = try container.decode(Int.self, forKey: .total)
+        scores = try container.decode([String: Int].self, forKey: .scores)
+        duration = try container.decode(Double.self, forKey: .duration)
+        take = try? container.decodeIfPresent(SavedTake.self, forKey: .take)
+    }
 }
 
 /// Score history as a JSON file in Application Support. Stays on the device.
@@ -29,12 +73,18 @@ final class HistoryStore: ObservableObject {
 
     var latest: HistoryEntry? { entries.last }
 
+    /// The take's place in the history, counting from 1 (the Nº on its print). 0 if it isn't saved.
+    func number(of entry: HistoryEntry) -> Int {
+        (entries.firstIndex { $0.id == entry.id } ?? -1) + 1
+    }
+
     func add(_ analysis: Analysis, date: Date = Date()) {
         var scores: [String: Int] = [:]
         for metric in analysis.available {
             if let score = analysis.scores[metric] { scores[metric.rawValue] = score }
         }
-        entries.append(HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration))
+        let take = SavedTake(type: analysis.voiceType.rawValue, voiceprint: analysis.voiceprint, measures: analysis.measures, skipNote: analysis.skipNote)
+        entries.append(HistoryEntry(id: UUID(), date: date, total: analysis.total, scores: scores, duration: analysis.duration, take: take))
         save()
     }
 

@@ -1,13 +1,11 @@
 import SwiftUI
 
-/// The home tab: streak, the Voice Score check and today's session from the 21-day plan.
+/// The practice tab: the streak, today's session from the 21-day plan, and the way to Settings.
 @MainActor
-struct TodayView: View {
+struct PracticeView: View {
     @EnvironmentObject private var entitlements: Entitlements
-    @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var streak: Streak
     @EnvironmentObject private var progress: PlanProgress
-    @State private var showCheck = false
     @State private var showPaywall = false
     @State private var activeDrill: Drill?
 
@@ -19,16 +17,14 @@ struct TodayView: View {
                 VStack(spacing: 16) {
                     header
                     streakCard
-                    checkCard
                     if let day { sessionCard(day) }
                 }
                 .padding(20)
             }
-            .glowBackground()
+            .pageBackground()
             // The header below stands in for the system title bar.
             .toolbar(.hidden, for: .navigationBar)
         }
-        .fullScreenCover(isPresented: $showCheck) { CheckFlowView() }
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(item: $activeDrill) { drill in
             DrillPlayerView(drill: drill) { finish(drill) }
@@ -41,22 +37,36 @@ struct TodayView: View {
         streak.markToday()
     }
 
-    /// The date in small caps over a wide, heavy "Today".
+    /// The date and a link to Settings in label lettering, over a wide, heavy "Practice".
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(Date().formatted(.dateTime.weekday(.wide).day().month(.abbreviated))).capsLabel()
-            Text("Today")
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(LabelText.longDate(Date())).capsLabel()
+                Spacer()
+                NavigationLink {
+                    SettingsView(paywall: AppConfig.paywall)
+                        .navigationTitle("Settings")
+                        .toolbar(.visible, for: .navigationBar)
+                } label: {
+                    Text("Settings")
+                        .capsLabel(bold: true, color: Theme.ink)
+                        .underline()
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+            }
+            Text("Practice")
                 .displayFont(.largeTitle)
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 8)
         .padding(.bottom, 4)
     }
 
     private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12, content: content)
+            .font(Theme.body(17))
             .foregroundStyle(Theme.ink)
             .themeCard()
     }
@@ -64,35 +74,15 @@ struct TodayView: View {
     private var streakCard: some View {
         let days = streak.current()
         let title: String = days == 1 ? "1 day streak" : "\(days) day streak"
-        let note: String = streak.doneToday() ? "You've practised today. See you tomorrow." : "Record a score or finish a drill to keep your streak going."
+        let note: String = streak.doneToday() ? "You've practised today. See you tomorrow." : "Record a take or finish a drill to keep your streak going."
         return card {
-            Label {
-                Text(title).displayFont(.title3)
-            } icon: {
-                Image(systemName: "flame.fill").font(.title3).foregroundStyle(Theme.orange)
-            }
+            Text("Streak").capsLabel()
+            Text(title).displayFont(.title3)
             Text(note)
                 .foregroundStyle(Theme.soft)
             if streak.best > 1 {
-                Text("Best: \(streak.best) days").font(.footnote).foregroundStyle(Theme.muted)
+                Text("Best: \(streak.best) days").capsLabel(size: 11, tracking: 2)
             }
-        }
-    }
-
-    private var checkCard: some View {
-        card {
-            Text("Voice Score").displayFont(.title3)
-            if let latest = history.latest {
-                Text("Last score: \(latest.total) out of 100").foregroundStyle(Theme.soft)
-            } else {
-                Text("Record 20 to 30 seconds and see your voiceprint.").foregroundStyle(Theme.soft)
-            }
-            Button {
-                showCheck = true
-            } label: {
-                Label("Check my Voice Score", systemImage: "mic.fill")
-            }
-            .buttonStyle(.voicePrimary)
         }
     }
 
@@ -107,15 +97,15 @@ struct TodayView: View {
                 Button {
                     showPaywall = true
                 } label: {
-                    Label("See Pro options", systemImage: "lock.open")
+                    Text("See Pro options")
                 }
                 .buttonStyle(.voiceQuiet)
             } else {
                 ForEach(day.drills) { drill in drillRow(drill) }
                 if progress.finishedPlan {
-                    Text("You've finished all 21 days. Well done. You can repeat any drill here.").font(.footnote)
+                    Text("You've finished all 21 days. You can repeat any drill here.").font(Theme.body(13, relativeTo: .footnote))
                 } else if progress.isComplete(day) {
-                    Text("Done for today. The next day opens tomorrow.").font(.footnote)
+                    Text("Done for today. The next day opens tomorrow.").font(Theme.body(13, relativeTo: .footnote))
                 }
             }
         }
@@ -124,20 +114,19 @@ struct TodayView: View {
     private func drillRow(_ drill: Drill) -> some View {
         let length = "\(drill.seconds) seconds"
         let detail = drill.metric.map { length + " · " + $0.title } ?? length
+        let done = progress.isDone(drill)
         return Button {
             activeDrill = drill
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: progress.isDone(drill) ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(progress.isDone(drill) ? Theme.cyan : Theme.muted)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(drill.title).font(.body.weight(.medium))
-                    Text(detail)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
+                Image(systemName: done ? "checkmark.square.fill" : "square")
+                    .foregroundStyle(done ? Theme.good : Theme.muted)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(drill.title).font(Theme.body(17, semibold: true))
+                    Text(detail).capsLabel(size: 11, tracking: 1.5)
                 }
                 Spacer()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Theme.muted)
+                Image(systemName: "arrow.right").font(.footnote).foregroundStyle(Theme.muted)
             }
             .frame(minHeight: 44)
             .contentShape(Rectangle())

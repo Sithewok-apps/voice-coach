@@ -12,6 +12,9 @@ targets:
   VoiceCoach:
     type: application
     platform: iOS
+    # VoiceCoach/Fonts holds the bundled .ttf files and their OFL licences. XcodeGen puts every
+    # non-source file under a source folder into Copy Bundle Resources, so they land in the app
+    # bundle's root, which is where UIAppFonts below looks for them.
     sources: [VoiceCoach]
     settings:
       base:
@@ -30,7 +33,13 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UILaunchScreen: {}
-        UIUserInterfaceStyle: Dark
+        UIAppFonts:
+          - Unbounded-Medium.ttf
+          - Unbounded-ExtraBold.ttf
+          - JetBrainsMono-Medium.ttf
+          - JetBrainsMono-Bold.ttf
+          - SpaceGrotesk-Regular.ttf
+          - SpaceGrotesk-SemiBold.ttf
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSMicrophoneUsageDescription: Voice Score records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed on this iPhone and is not saved or sent anywhere.
         NSSpeechRecognitionUsageDescription: Voice Score turns your recording into text on this iPhone to count your words per minute and filler words. Your audio is never sent to a server.

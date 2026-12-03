@@ -1,43 +1,126 @@
 import SwiftUI
+import UIKit
 
-/// The "Voiceprint" look: near-black indigo, glowing colour, wide heavy lettering, letter-spaced caps.
-/// Every colour, gradient and control style the screens share lives here.
+/// One set of colours for a surface: the dark studio or the paper a print is pressed on.
+struct Palette {
+    let isNight: Bool
+    let background: Color
+    /// Cards and panels that sit on the background.
+    let surface: Color
+    /// Text colours, strongest first. All three pass 4.5:1 on `background`.
+    let text: Color
+    let soft: Color
+    let muted: Color
+    /// The 2 pt rules round tables, cards and outlined buttons.
+    let rule: Color
+    /// Faint dividers.
+    let hairline: Color
+    /// The solid button, and the lettering on it.
+    let accent: Color
+    let onAccent: Color
+    /// Record red for shapes (the stop square, the stamp on paper).
+    let red: Color
+    /// Record red adjusted so small lettering passes 4.5:1 on `background`.
+    let redText: Color
+}
+
+/// The "your voice, pressed" look: a dark recording studio and warm paper, ink and record red,
+/// wide heavy lettering, monospaced labels, square controls and thin rules.
+/// Every colour and every font the screens use comes from here.
 enum Theme {
-    static let background = rgb(0x0B0A14)
-    /// The centre of the soft purple glow behind the first-impression screens.
-    static let glow = rgb(0x2A1B5C)
-    static let card = rgb(0x14122A)
-    /// Thin borders around cards and chips.
-    static let line = rgb(0x2C2750)
-
-    /// Text colours, brightest first. All three pass 7:1 contrast on `background`.
-    static let ink = rgb(0xF4F1FF)
-    static let soft = rgb(0xCFC9EE)
-    static let muted = rgb(0x9D95C9)
-
-    static let coral = rgb(0xFF7A59)
-    static let pink = rgb(0xFF2E93)
-    static let cyan = rgb(0x5BE7FF)
-    static let blue = rgb(0x5B5BFF)
-    static let yellow = rgb(0xFFF38A)
-    static let orange = rgb(0xFF9D2E)
-    static let lilac = rgb(0xB9A8FF)
-
-    /// The three glowing gradients of the voiceprint layers (centre colour first).
-    static let warm: [Color] = [coral, pink]
-    static let cool: [Color] = [cyan, blue]
-    static let sun: [Color] = [yellow, orange]
-
-    /// The main button: coral to pink to blue, left to right.
-    static let pill = LinearGradient(
-        stops: [
-            Gradient.Stop(color: coral, location: 0),
-            Gradient.Stop(color: pink, location: 0.55),
-            Gradient.Stop(color: blue, location: 1)
-        ],
-        startPoint: .leading,
-        endPoint: .trailing
+    /// The dark studio: warm black, cream lettering, amber light.
+    static let studio = Palette(
+        isNight: true,
+        background: rgb(0x0E0D0B),
+        surface: rgb(0x17150F),
+        text: rgb(0xF1E9D8),
+        soft: rgb(0xB9B1A2),
+        muted: rgb(0x8D8679),
+        rule: rgb(0xF1E9D8),
+        hairline: rgb(0x2A2722),
+        accent: rgb(0xFFB347),
+        onAccent: rgb(0x0E0D0B),
+        red: rgb(0xC8402F),
+        redText: rgb(0xE8604C)
     )
+
+    /// Paper: cream stock, navy ink.
+    static let paper = Palette(
+        isNight: false,
+        background: rgb(0xEFE7D6),
+        surface: rgb(0xF6F0E2),
+        text: rgb(0x1C2A4A),
+        soft: rgb(0x3C4458),
+        muted: rgb(0x6D6654),
+        rule: rgb(0x1C2A4A),
+        hairline: rgb(0xCFC5AE),
+        accent: rgb(0x1C2A4A),
+        onAccent: rgb(0xEFE7D6),
+        red: rgb(0xC8402F),
+        redText: rgb(0xB03524)
+    )
+
+    static func palette(for scheme: ColorScheme) -> Palette {
+        scheme == .dark ? studio : paper
+    }
+
+    // Colours that follow the phone's appearance by themselves, for plain screens (settings, drills).
+    static let background = dynamic(light: 0xEFE7D6, dark: 0x0E0D0B)
+    static let card = dynamic(light: 0xF6F0E2, dark: 0x17150F)
+    static let line = dynamic(light: 0xCFC5AE, dark: 0x2A2722)
+    static let ink = dynamic(light: 0x1C2A4A, dark: 0xF1E9D8)
+    static let soft = dynamic(light: 0x3C4458, dark: 0xB9B1A2)
+    static let muted = dynamic(light: 0x6D6654, dark: 0x8D8679)
+    static let accent = dynamic(light: 0x1C2A4A, dark: 0xFFB347)
+    /// Red lettering for problems.
+    static let warning = dynamic(light: 0xB03524, dark: 0xE8604C)
+    /// Score bars: strong, middling.
+    static let good = dynamic(light: 0x1F5A45, dark: 0x4FE0A8)
+    static let fair = dynamic(light: 0x9A6A14, dark: 0xFFB347)
+
+    /// Record red, the same on every surface.
+    static let recordRed = rgb(0xC8402F)
+    /// The warm centre of the studio's glow.
+    static let amberGlow = rgb(0x3A1D0A)
+
+    // MARK: Fonts
+
+    /// PostScript names of the bundled fonts (read with `fc-scan`; registered through `UIAppFonts`).
+    /// If a font is missing at run time, `Font.custom` falls back to the system font by itself.
+    enum FontName {
+        static let display = "Unbounded-ExtraBold"
+        static let displayMedium = "Unbounded-Medium"
+        static let label = "JetBrainsMono-Medium"
+        static let labelBold = "JetBrainsMono-Bold"
+        static let body = "SpaceGrotesk-Regular"
+        static let bodySemibold = "SpaceGrotesk-SemiBold"
+    }
+
+    /// Wide display lettering (Unbounded). Scales with Dynamic Type unless `fixed`.
+    static func display(_ size: CGFloat, relativeTo style: Font.TextStyle = .title, heavy: Bool = true, fixed: Bool = false) -> Font {
+        font(heavy ? FontName.display : FontName.displayMedium, size, style, fixed)
+    }
+
+    /// Monospaced label lettering (JetBrains Mono), for metadata such as TAKE Nº 0013.
+    static func label(_ size: CGFloat = 12, relativeTo style: Font.TextStyle = .caption, bold: Bool = false, fixed: Bool = false) -> Font {
+        font(bold ? FontName.labelBold : FontName.label, size, style, fixed)
+    }
+
+    /// Reading text (Space Grotesk).
+    static func body(_ size: CGFloat = 17, relativeTo style: Font.TextStyle = .body, semibold: Bool = false, fixed: Bool = false) -> Font {
+        font(semibold ? FontName.bodySemibold : FontName.body, size, style, fixed)
+    }
+
+    private static func font(_ name: String, _ size: CGFloat, _ style: Font.TextStyle, _ fixed: Bool) -> Font {
+        fixed ? Font.custom(name, fixedSize: size) : Font.custom(name, size: size, relativeTo: style)
+    }
+
+    /// The matching UIKit font, for the tab bar and navigation bar.
+    static func uiFont(_ name: String, size: CGFloat) -> UIFont {
+        UIFont(name: name, size: size) ?? UIFont.systemFont(ofSize: size, weight: .semibold)
+    }
+
+    // MARK: Colour helpers
 
     static func rgb(_ hex: UInt32) -> Color {
         Color(
@@ -47,123 +130,37 @@ enum Theme {
         )
     }
 
-    /// One fixed colour per sub-score, so a metric always looks the same.
-    static func color(for metric: Metric) -> Color {
-        switch metric {
-        case .pace: return cyan
-        case .fillers: return pink
-        case .expression: return orange
-        case .steadiness: return lilac
-        case .clarity: return yellow
+    static func uiColor(_ hex: UInt32) -> UIColor {
+        UIColor(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+
+    static func dynamicUIColor(light: UInt32, dark: UInt32) -> UIColor {
+        UIColor { traits in
+            traits.userInterfaceStyle == .dark ? uiColor(dark) : uiColor(light)
         }
     }
-}
 
-/// The dark indigo page with a soft radial purple glow in the upper half.
-struct GlowBackground: View {
-    var body: some View {
-        GeometryReader { geometry in
-            RadialGradient(
-                colors: [Theme.glow, Theme.background],
-                center: UnitPoint(x: 0.5, y: 0.36),
-                startRadius: 0,
-                endRadius: max(geometry.size.width, geometry.size.height) * 0.62
-            )
-        }
-        .background(Theme.background)
-        .ignoresSafeArea()
-    }
-}
-
-/// The main action: a gradient pill with wide heavy lettering.
-struct PrimaryPillStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(.headline, design: .default, weight: .heavy))
-            .fontWidth(.expanded)
-            .multilineTextAlignment(.center)
-            .foregroundStyle(Color.white)
-            .shadow(color: Color.black.opacity(0.35), radius: 2, x: 0, y: 1)
-            .padding(.horizontal, 22)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .background(Theme.pill, in: Capsule())
-            .contentShape(Capsule())
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-    }
-}
-
-/// A quiet second action: lilac text in a thin outlined pill.
-struct QuietPillStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.subheadline.weight(.semibold))
-            .multilineTextAlignment(.center)
-            .foregroundStyle(Theme.lilac)
-            .padding(.horizontal, 18)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 44)
-            .overlay(Capsule().stroke(Theme.line, lineWidth: 1))
-            .contentShape(Capsule())
-            .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.4)
-    }
-}
-
-extension ButtonStyle where Self == PrimaryPillStyle {
-    static var voicePrimary: PrimaryPillStyle { PrimaryPillStyle() }
-}
-
-extension ButtonStyle where Self == QuietPillStyle {
-    static var voiceQuiet: QuietPillStyle { QuietPillStyle() }
-}
-
-/// A dark card with a thin border. `selected` swaps the border for a bright one.
-struct ThemeCard: ViewModifier {
-    let selected: Bool
-
-    func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
-        return content
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card.opacity(0.78), in: shape)
-            .overlay(shape.stroke(selected ? Theme.pink : Theme.line, lineWidth: selected ? 2 : 1))
-    }
-}
-
-extension View {
-    /// Wide, heavy display lettering (the system font, expanded). Follows Dynamic Type.
-    func displayFont(_ style: Font.TextStyle = .largeTitle) -> some View {
-        self.font(.system(style, design: .default, weight: .black))
-            .fontWidth(.expanded)
+    static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: dynamicUIColor(light: light, dark: dark))
     }
 
-    /// The same lettering at a fixed size, for art that must not scale (the share card, the score disc).
-    func displayFont(size: CGFloat) -> some View {
-        self.font(.system(size: size, weight: .black))
-            .fontWidth(.expanded)
+    /// A colour from hue (degrees), saturation and lightness (0...1), as the mockups specify them.
+    static func hsl(_ hue: Double, _ saturation: Double, _ lightness: Double) -> Color {
+        let brightness = lightness + saturation * min(lightness, 1 - lightness)
+        let hsbSaturation = brightness > 0 ? 2 * (1 - lightness / brightness) : 0
+        let turns = (hue.truncatingRemainder(dividingBy: 360) + 360).truncatingRemainder(dividingBy: 360) / 360
+        return Color(hue: turns, saturation: min(max(hsbSaturation, 0), 1), brightness: min(max(brightness, 0), 1))
     }
 
-    /// Small letter-spaced capitals for labels.
-    func capsLabel(tracking: CGFloat = 2.5) -> some View {
-        self.font(.caption.weight(.medium))
-            .monospaced()
-            .textCase(.uppercase)
-            .tracking(tracking)
-            .foregroundStyle(Theme.muted)
-    }
-
-    func themeCard(selected: Bool = false) -> some View {
-        modifier(ThemeCard(selected: selected))
-    }
-
-    /// Puts the glowing page behind a screen, under the safe areas too.
-    func glowBackground() -> some View {
-        background { GlowBackground() }
+    /// The phone's own appearance setting, even where a screen is being shown dark on purpose.
+    /// (`UIScreen.main` is deprecated but is the one place that isn't affected by a window's override.)
+    @MainActor
+    static func systemScheme() -> ColorScheme {
+        UIScreen.main.traitCollection.userInterfaceStyle == .dark ? .dark : .light
     }
 }

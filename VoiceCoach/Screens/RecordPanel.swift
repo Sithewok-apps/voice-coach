@@ -1,20 +1,31 @@
 import SwiftUI
 import UIKit
 
-/// The record button inside a live voiceprint that forms from the microphone level, with a countdown.
-/// Used by the Voice Score check and by drills.
+/// The recording desk: label lettering, the live ribbons, an optional text to read, a progress rule
+/// and the square record/stop control. Always the dark studio, whatever screen it sits on.
+/// Used by the take flow and by drills.
 @MainActor
 struct RecordPanel: View {
     let maxSeconds: Double
+    /// Label lettering at the top left, for example "Take Nº 0013".
+    var label: String = "Take"
+    /// What to read or talk about. Shown in one tone: the app has no live word timing to highlight with.
+    var script: String? = nil
+    /// The hint under the control while recording.
+    var stopHint: String = "Tap to finish"
+    /// True gives the panel its own dark block, for screens that are not the studio.
+    var boxed = false
     let onRecording: (Recording) -> Void
 
     @StateObject private var recorder = Recorder()
-    /// The live levels of this take so far (0...1), which the forming voiceprint is drawn from.
+    /// The live levels of this take so far (0...1), which the ribbons follow.
     @State private var levels: [Double] = []
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
+    private var palette: Palette { Theme.studio }
     private var isRecording: Bool { recorder.phase == .recording }
+    private var isWorking: Bool { recorder.phase == .starting || recorder.phase == .finishing }
 
     private var remaining: Int {
         max(0, Int((recorder.maxSeconds - recorder.elapsed).rounded(.up)))
@@ -26,18 +37,35 @@ struct RecordPanel: View {
     }
 
     var body: some View {
-        VStack(spacing: 14) {
-            ZStack {
-                VoiceprintView(data: VoiceprintData.live(levels: levels, progress: fraction), progress: fraction)
+        VStack(spacing: 18) {
+            HStack {
+                Text(label).capsLabel(color: palette.muted)
+                Spacer()
+                Text(isRecording ? "● Rec \(LabelText.clock(recorder.elapsed))" : "Ready")
+                    .capsLabel(bold: isRecording, color: isRecording ? palette.redText : palette.muted)
                     .accessibilityHidden(true)
-                button
             }
-            .frame(maxWidth: 340)
+            RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
+                .frame(height: boxed ? 150 : 200)
+                .opacity(isRecording ? 1 : 0.35)
+            if let script {
+                Text(script)
+                    .font(Theme.body(21, relativeTo: .title3))
+                    .lineSpacing(6)
+                    .foregroundStyle(isRecording ? palette.text : palette.soft)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            progressRule
+            button
             status
-                .font(.callout)
                 .frame(maxWidth: .infinity)
         }
+        .padding(boxed ? 18 : 0)
         .frame(maxWidth: .infinity)
+        .background {
+            if boxed { StudioBackground(centerY: 0.3) }
+        }
+        .environment(\.colorScheme, .dark)
         .onAppear { recorder.onFinish = onRecording }
         .onDisappear { recorder.cancel() }
         .onChange(of: scenePhase) {
@@ -52,6 +80,19 @@ struct RecordPanel: View {
         }
     }
 
+    /// A thin rule that fills with amber as the take runs.
+    private var progressRule: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Rectangle().fill(palette.hairline)
+                Rectangle().fill(palette.accent).frame(width: geometry.size.width * CGFloat(fraction))
+            }
+        }
+        .frame(height: 4)
+        .accessibilityHidden(true)
+    }
+
+    /// The square control: a red dot to record, a red square to stop.
     private var button: some View {
         Button {
             Task {
@@ -63,31 +104,20 @@ struct RecordPanel: View {
             }
         } label: {
             ZStack {
-                Circle()
-                    .fill(LinearGradient(colors: Theme.warm, startPoint: .topLeading, endPoint: .bottomTrailing))
-                    .opacity(isRecording ? 0 : 1)
-                Circle()
-                    .fill(Theme.card)
-                    .opacity(isRecording ? 1 : 0)
-                Circle().stroke(Theme.line, lineWidth: 4)
-                Circle()
-                    .trim(from: 0, to: CGFloat(fraction))
-                    .stroke(Theme.pink, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                if recorder.phase == .starting || recorder.phase == .finishing {
-                    ProgressView().tint(Color.white)
+                Rectangle().strokeBorder(palette.text, lineWidth: 3)
+                if isWorking {
+                    ProgressView().tint(palette.text)
+                } else if isRecording {
+                    Rectangle().fill(palette.red).frame(width: 34, height: 34)
                 } else {
-                    Image(systemName: isRecording ? "stop.fill" : "mic.fill")
-                        .font(.system(size: 32, weight: .bold))
-                        .foregroundStyle(isRecording ? Theme.pink : Color.white)
+                    Circle().fill(palette.red).frame(width: 38, height: 38)
                 }
             }
-            .frame(width: 88, height: 88)
-            .shadow(color: Theme.pink.opacity(isRecording ? 0 : 0.45), radius: 18)
-            .contentShape(Circle())
+            .frame(width: 92, height: 92)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(recorder.phase == .starting || recorder.phase == .finishing)
+        .disabled(isWorking)
         .accessibilityLabel(recorder.phase == .recording ? "Stop recording" : "Start recording")
     }
 
@@ -95,25 +125,29 @@ struct RecordPanel: View {
     private var status: some View {
         switch recorder.phase {
         case .idle:
-            Text("Tap to record, up to \(Int(maxSeconds)) seconds").foregroundStyle(Theme.soft)
+            Text("Tap to record · up to \(Int(maxSeconds)) seconds").capsLabel(color: palette.muted)
         case .starting:
-            Text("Getting ready…").foregroundStyle(Theme.soft)
+            Text("Getting ready…").capsLabel(color: palette.muted)
         case .recording:
-            Text("\(remaining) seconds left. Tap to finish.").monospacedDigit().foregroundStyle(Theme.ink)
+            Text("\(stopHint) · \(remaining) seconds left").capsLabel(color: palette.text)
         case .finishing:
-            Text("Finishing…").foregroundStyle(Theme.soft)
+            Text("Finishing…").capsLabel(color: palette.muted)
         case .microphoneDenied:
             VStack(spacing: 10) {
                 Text("Voice Score needs the microphone to hear you. Turn it on in Settings, then come back.")
+                    .font(Theme.body(16, relativeTo: .callout))
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(palette.text)
                 Button("Open Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.voiceQuiet)
             }
         case .failed(let message):
-            Text(message).multilineTextAlignment(.center).foregroundStyle(Theme.coral)
+            Text(message)
+                .font(Theme.body(16, relativeTo: .callout))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(palette.redText)
         }
     }
 }

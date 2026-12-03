@@ -43,6 +43,9 @@ struct SettingsView: View {
             }
             .listRowBackground(Theme.card)
         }
+        .font(Theme.body(17))
+        .foregroundStyle(Theme.ink)
+        .tint(Theme.accent)
         .scrollContentBackground(.hidden)
         .background(Theme.background)
         .sheet(isPresented: $showPaywall) { PaywallView(config: paywall) }

@@ -22,7 +22,10 @@ struct PaywallView: View {
 
     @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
     @State private var selectedID: String?
+
+    private var palette: Palette { Theme.palette(for: colorScheme) }
 
     private var selected: Product? {
         entitlements.products.first { $0.id == selectedID } ?? entitlements.products.first
@@ -32,17 +35,26 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    Text("Subscription").capsLabel(tracking: 4)
                     Text(config.title)
-                        .displayFont(.title)
-                        .foregroundStyle(Theme.ink)
-                    VStack(alignment: .leading, spacing: 12) {
+                        .displayFont(.largeTitle)
+                        .foregroundStyle(palette.text)
+                        .accessibilityAddTraits(.isHeader)
+                    VStack(alignment: .leading, spacing: 0) {
                         ForEach(config.benefits, id: \.self) { line in
-                            Label {
-                                Text(line).foregroundStyle(Theme.ink)
-                            } icon: {
-                                Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.cyan)
+                            Rule(color: palette.hairline, thickness: 1)
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                Rectangle()
+                                    .fill(palette.accent)
+                                    .frame(width: 8, height: 8)
+                                    .accessibilityHidden(true)
+                                Text(line)
+                                    .font(Theme.body(17))
+                                    .foregroundStyle(palette.text)
                             }
+                            .padding(.vertical, 11)
                         }
+                        Rule(color: palette.hairline, thickness: 1)
                     }
                     if entitlements.products.isEmpty {
                         unavailable
@@ -59,7 +71,7 @@ struct PaywallView: View {
                 }
                 .padding(20)
             }
-            .glowBackground()
+            .pageBackground()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Not now") { dismiss() } }
             }
@@ -89,16 +101,24 @@ struct PaywallView: View {
         } label: {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(product.displayName).font(.headline).foregroundStyle(Theme.ink)
-                    Text(SubscriptionText.priceLine(product)).foregroundStyle(Theme.ink)
+                    Text(product.displayName)
+                        .font(Theme.display(15, relativeTo: .headline))
+                        .foregroundStyle(palette.text)
+                    Text(SubscriptionText.priceLine(product))
+                        .font(Theme.body(17))
+                        .foregroundStyle(palette.text)
                     if let offer = offerLine(product) {
-                        Text(offer).font(.subheadline).foregroundStyle(Theme.soft)
+                        Text(offer)
+                            .font(Theme.body(15, relativeTo: .subheadline))
+                            .foregroundStyle(palette.soft)
                     }
                 }
                 Spacer()
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(isSelected ? Theme.pink : Theme.muted)
+                Rectangle()
+                    .fill(isSelected ? palette.accent : Color.clear)
+                    .frame(width: 18, height: 18)
+                    .overlay(Rectangle().strokeBorder(isSelected ? palette.accent : palette.muted, lineWidth: 2))
+                    .accessibilityHidden(true)
             }
             .themeCard(selected: isSelected)
         }
@@ -113,7 +133,7 @@ struct PaywallView: View {
                 Task { await entitlements.buy(product) }
             } label: {
                 if entitlements.buying {
-                    ProgressView().tint(Color.white)
+                    ProgressView().tint(palette.onAccent)
                 } else {
                     Text(trial ? "Start free trial" : "Subscribe")
                 }
@@ -121,8 +141,8 @@ struct PaywallView: View {
             .buttonStyle(.voicePrimary)
             .disabled(entitlements.buying)
             Text("\(offerLine(product) ?? SubscriptionText.priceLine(product)). Renews automatically. Cancel anytime.")
-                .font(.footnote)
-                .foregroundStyle(Theme.soft)
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(palette.text)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
         }
@@ -132,7 +152,7 @@ struct PaywallView: View {
         VStack(alignment: .leading, spacing: 10) {
             if entitlements.loading {
                 HStack(spacing: 10) {
-                    ProgressView().tint(Theme.lilac)
+                    ProgressView().tint(palette.accent)
                     Text("Loading subscription options…")
                 }
             } else {
@@ -141,22 +161,24 @@ struct PaywallView: View {
                     .buttonStyle(.voiceQuiet)
             }
         }
-        .foregroundStyle(Theme.soft)
+        .font(Theme.body(17))
+        .foregroundStyle(palette.soft)
     }
 
     /// The subscription small print and the two legal links. Kept at full contrast so it is easy to read.
     private var legal: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Payment is charged to your Apple Account when you confirm. If you start with a free trial, you are charged when the trial ends unless you cancel at least 24 hours before. The subscription then renews automatically at the price shown, for the same length each time, until you cancel. Cancel anytime in the Settings app: tap your name, then Subscriptions.")
-                .font(.footnote)
-                .foregroundStyle(Theme.soft)
+                .font(Theme.body(14, relativeTo: .footnote))
+                .lineSpacing(2)
+                .foregroundStyle(palette.text)
             HStack(spacing: 24) {
                 Link("Terms of Use", destination: config.links.terms)
                 Link("Privacy Policy", destination: config.links.privacy)
             }
-            .font(.footnote.weight(.semibold))
+            .font(Theme.body(14, relativeTo: .footnote, semibold: true))
             .underline()
-            .tint(Theme.lilac)
+            .tint(palette.text)
         }
     }
 }

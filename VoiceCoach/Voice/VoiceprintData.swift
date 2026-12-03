@@ -1,60 +1,80 @@
 import Foundation
 
-/// The numbers behind one voiceprint drawing. Built once by the analysis, so the same take always
-/// draws the same print. It holds no audio and no words.
-struct VoiceprintData: Sendable, Equatable {
+/// The numbers one print is drawn from. Built once by the analysis and saved with the take, so the
+/// same take always draws the same print. It holds no audio and no words.
+/// How each value shows up in the drawing is in `Design/PrintGeometry.swift` and NOTES.md.
+struct VoiceprintData: Sendable, Equatable, Codable {
     static let contourPoints = 180
     static let loudnessPoints = 120
+    /// At most this many pauses are kept (the longest ones).
+    static let maxGaps = 10
 
-    /// Pitch contour: values from -1 (low for this speaker) to 1 (high); 0 is the median pitch.
+    /// A pause, placed where it happened: `start` and `end` are shares of the take (0...1).
+    /// `depth` is how far in the break cuts: rings further out than this share of the print are broken.
+    struct Gap: Sendable, Equatable, Codable {
+        var start: Double
+        var end: Double
+        var depth: Double
+    }
+
+    /// Pitch contour from the first to the last speech sound: -1 (low for this speaker) to 1 (high),
+    /// 0 at the speaker's median pitch.
     var contour: [Double]
-    /// Loudness envelope: values from 0 (silence) to 1 (the loud parts of this take).
+    /// Loudness over the same stretch: 0 (silence) to 1 (the loud parts of this take).
     var loudness: [Double]
-    /// How many lobes the print has. It comes from the speaking pace.
+    /// Where the pauses fell.
+    var gaps: [Gap] = []
+    /// How many lobes the outline resolves into. From the speaking pace (or the phrase count).
     var lobes = 6
-    /// Sub-scores as 0...1. 0.5 stands in for a score that couldn't be measured.
-    var expression = 0.5
+    /// Pitch movement, 0 (flat) to 1 (very wide): how far the outline pushes in and out.
+    var movement = 0.5
+    /// Loudness, 0 (soft) to 1 (strong): line weight and the number of rings.
+    var weight = 0.5
+    /// Loudness swings, 0 (level) to 1 (large): how unevenly the rings are spaced.
+    var swing = 0.0
+    /// Steadiness, 0 to 1: how smooth the lines are.
     var steadiness = 0.5
-    var fillers = 0.5
-    var clarity = 0.5
 }
 
 extension VoiceprintData {
     /// Builds the print data for a finished take. Pure: no randomness and no clock.
-    static func make(track: PitchTrack, levels: [Double], measures: Measures, scores: [Metric: Int]) -> VoiceprintData {
-        let loudness = envelope(levels)
-        var contour = pitchContour(track.f0, medianHz: measures.medianPitchHz)
+    static func make(track: PitchTrack, levels: [Double], measures: Measures, scores: [Metric: Int], shape: TakeShape?) -> VoiceprintData {
+        let span = shape?.frames ?? (0...max(0, levels.count - 1))
+        let inSpan = levels.isEmpty ? [] : Array(levels[max(0, span.lowerBound)...min(levels.count - 1, span.upperBound)])
+        let loudness = envelope(inSpan)
+        var contour = pitchContour(track, medianHz: measures.medianPitchHz, span: span)
         // No usable pitch: let the loudness shape the outline instead, so there is still a print.
         if contour.isEmpty { contour = resample(loudness, to: contourPoints).map { $0 * 2 - 1 } }
-        return VoiceprintData(
-            contour: contour,
-            loudness: loudness,
-            lobes: lobes(wordsPerMinute: measures.wordsPerMinute),
-            expression: unit(scores[.expression]),
-            steadiness: unit(scores[.steadiness]),
-            fillers: unit(scores[.fillers]),
-            clarity: unit(scores[.clarity])
-        )
-    }
 
-    /// A print in progress, from the live microphone levels so far (0...1, oldest first).
-    /// `progress` is how far through the take we are; the part of the circle after it stays empty.
-    static func live(levels: [Double], progress: Double) -> VoiceprintData {
-        func spread(_ count: Int) -> [Double] {
-            var out = [Double](repeating: 0, count: count)
-            guard !levels.isEmpty, progress > 0 else { return out }
-            for index in 0..<count {
-                let fraction = Double(index) / Double(count)
-                guard fraction < progress else { break }
-                let source = Int(fraction / progress * Double(levels.count - 1))
-                out[index] = levels[min(max(source, 0), levels.count - 1)]
-            }
-            return out
+        let total = Double(max(span.count, 1))
+        var gaps: [Gap] = []
+        for pause in shape?.pauses ?? [] {
+            let seconds = Double(pause.count) * Envelope.frameSeconds
+            // A 0.3 s pause nicks the outer quarter of the print; 1.5 s or more cuts through three quarters.
+            let depth = 0.75 - 0.5 * min(1, max(0, (seconds - Envelope.minPauseSeconds) / 1.2))
+            gaps.append(Gap(
+                start: rounded(Double(pause.lowerBound - span.lowerBound) / total),
+                end: rounded(Double(pause.upperBound + 1 - span.lowerBound) / total),
+                depth: rounded(depth)
+            ))
         }
+        // Keep the longest pauses (earliest first when two are the same length), then put them in order.
+        gaps.sort { first, second in
+            let a = first.end - first.start
+            let b = second.end - second.start
+            return a == b ? first.start < second.start : a > b
+        }
+        gaps = Array(gaps.prefix(maxGaps)).sorted { $0.start < $1.start }
+
         return VoiceprintData(
-            contour: spread(contourPoints).map { $0 * 2 - 1 },
-            loudness: spread(loudnessPoints),
-            expression: 0.7
+            contour: contour.map { rounded($0) },
+            loudness: loudness.map { rounded($0) },
+            gaps: gaps,
+            lobes: lobes(wordsPerMinute: measures.wordsPerMinute, phraseCount: shape?.phraseCount ?? 0),
+            movement: rounded(unit(measures.pitchSemitoneSD, from: 0.5, to: 4.5) ?? 0.3),
+            weight: rounded(unit(shape?.loudDB, from: -50, to: -15) ?? 0.5),
+            swing: rounded(unit(measures.loudnessSD, from: 2, to: 8) ?? 0),
+            steadiness: rounded(Double(scores[.steadiness] ?? 50) / 100)
         )
     }
 
@@ -63,45 +83,55 @@ extension VoiceprintData {
         var contour: [Double] = []
         for index in 0..<contourPoints {
             let t = Double(index) / Double(contourPoints) * 2 * Double.pi
-            contour.append(0.55 * sin(3 * t + 0.4) + 0.3 * sin(11 * t + 1.3) + 0.15 * sin(23 * t))
+            contour.append(0.52 * sin(3 * t + 0.9) + 0.32 * sin(7 * t + 1.9) + 0.18 * sin(13 * t + 0.6))
         }
         var loudness: [Double] = []
         for index in 0..<loudnessPoints {
             let t = Double(index) / Double(loudnessPoints) * 2 * Double.pi
             loudness.append(0.55 + 0.3 * sin(5 * t + 0.8) + 0.15 * sin(17 * t))
         }
-        return VoiceprintData(contour: contour, loudness: loudness, lobes: 7, expression: 0.85, steadiness: 0.7, fillers: 0.8, clarity: 0.8)
+        return VoiceprintData(contour: contour, loudness: loudness, lobes: 7, movement: 0.6, weight: 0.75, swing: 0, steadiness: 0.55)
     }()
 
-    /// 4 lobes under 100 words a minute, one more for every 20 after that, 9 from 180. 6 when pace is unknown.
-    static func lobes(wordsPerMinute: Double?) -> Int {
-        guard let wordsPerMinute else { return 6 }
-        return min(9, max(4, 4 + Int((wordsPerMinute - 80) / 20)))
+    /// 2 lobes at 90 words a minute or slower, one more for every 15 after that, 10 from 210.
+    /// With no word count, one lobe per phrase (3 to 8).
+    static func lobes(wordsPerMinute: Double?, phraseCount: Int) -> Int {
+        guard let wordsPerMinute else { return min(8, max(3, phraseCount)) }
+        return min(10, max(2, 2 + Int((wordsPerMinute - 90) / 15)))
     }
 
-    /// The pitch series as semitones from the speaker's median, with unvoiced gaps filled in a straight
-    /// line, scaled by the speaker's own spread to -1...1 and averaged down to `contourPoints` values.
+    /// The pitch series across `span` (20 ms envelope frames) as semitones from the speaker's median:
+    /// unvoiced gaps are filled in a straight line, the ends hold the nearest value, and the result is
+    /// scaled by the take's own spread to -1...1 and averaged down to `contourPoints` values.
     /// Empty when there is too little pitch to draw.
-    static func pitchContour(_ f0: [Double], medianHz: Double?) -> [Double] {
+    static func pitchContour(_ track: PitchTrack, medianHz: Double?, span: ClosedRange<Int>) -> [Double] {
         guard let medianHz, medianHz > 0 else { return [] }
-        var known: [(index: Int, value: Double)] = []
-        for (index, hz) in f0.enumerated() where hz > 0 {
+        var known: [(frame: Int, value: Double)] = []
+        for (index, hz) in track.f0.enumerated() where hz > 0 {
+            let frame = TakeShape.frame(ofPitchIndex: index, hop: track.hopSeconds)
+            guard span.contains(frame) else { continue }
             let distance = 12 * log2(hz / medianHz)
             // Further than this is an octave slip of the tracker, not the voice: treat it as a gap.
-            if abs(distance) <= Analyzer.maxSemitonesFromMedian { known.append((index: index, value: distance)) }
+            if abs(distance) <= Analyzer.maxSemitonesFromMedian { known.append((frame: frame, value: distance)) }
         }
-        guard known.count >= Analyzer.minimumVoicedFrames, let first = known.first, let last = known.last else { return [] }
+        guard known.count >= Analyzer.minimumVoicedFrames else { return [] }
 
         var filled: [Double] = []
-        filled.reserveCapacity(last.index - first.index + 1)
-        var next = 1
-        for index in first.index...last.index {
-            while next < known.count - 1, known[next].index < index { next += 1 }
-            let before = known[next - 1]
-            let after = known[next]
-            let span = Double(after.index - before.index)
-            let t = span > 0 ? min(max(Double(index - before.index) / span, 0), 1) : 0
-            filled.append(before.value + (after.value - before.value) * t)
+        filled.reserveCapacity(span.count)
+        var next = 0
+        for frame in span {
+            while next < known.count, known[next].frame < frame { next += 1 }
+            if next == 0 {
+                filled.append(known[0].value)
+            } else if next >= known.count {
+                filled.append(known[known.count - 1].value)
+            } else {
+                let before = known[next - 1]
+                let after = known[next]
+                let width = Double(after.frame - before.frame)
+                let t = width > 0 ? Double(frame - before.frame) / width : 0
+                filled.append(before.value + (after.value - before.value) * t)
+            }
         }
 
         let variance = filled.reduce(0) { $0 + $1 * $1 } / Double(filled.count)
@@ -132,8 +162,14 @@ extension VoiceprintData {
         return out
     }
 
-    private static func unit(_ score: Int?) -> Double {
-        guard let score else { return 0.5 }
-        return min(max(Double(score) / 100, 0), 1)
+    /// Where `value` sits between `low` (0) and `high` (1), clamped. Nil stays nil.
+    private static func unit(_ value: Double?, from low: Double, to high: Double) -> Double? {
+        guard let value, value.isFinite, high != low else { return nil }
+        return min(1, max(0, (value - low) / (high - low)))
+    }
+
+    /// Three decimal places: plenty for drawing, and it keeps the saved history small.
+    private static func rounded(_ value: Double) -> Double {
+        (value * 1000).rounded() / 1000
     }
 }

@@ -1,21 +1,32 @@
 import SwiftUI
+import UIKit
 
-/// The result of one Voice Score check: the voiceprint drawing in, the voice type, the score,
-/// sub-score chips, tips and the share card.
-/// Free users see the voiceprint, the type, the total and one sub-score. The rest is part of Pro.
+/// One take, pressed: the print, the stamp, the voice type, the label-style scores, tips and sharing.
+/// By day it is ink on paper; by night the same lines glow on black.
+/// Free users see the print, the type, the total and one sub-score. The rest is part of Pro.
 @MainActor
 struct ResultView: View {
     let analysis: Analysis
-    /// Which saved take this is (1 for the first), for the header line.
+    let voiceType: VoiceType
+    /// Which saved take this is (1 for the first), for the Nº on its label.
     let number: Int
-    let onAgain: () -> Void
+    let date: Date
+    /// True for a take that was just recorded: the print is pressed on screen and the stamp lands
+    /// with a light tap. False for a take opened from the wall of prints.
+    var animated = true
+    /// "Record another take". Nil hides the button.
+    var onAgain: (() -> Void)? = nil
+    let onPractise: () -> Void
 
     @EnvironmentObject private var entitlements: Entitlements
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showPaywall = false
-    @State private var shared: SharedImage?
-    @State private var shareFailed = false
+    @State private var showShare = false
+    @State private var stamped = false
 
-    private var voiceType: VoiceType { analysis.voiceType }
+    private var palette: Palette { Theme.palette(for: colorScheme) }
+    private var finish: PrintFinish { PrintFinish(colorScheme) }
 
     /// The sub-scores this user can see: all of them with Pro, otherwise the first one measured.
     private var visible: [Metric] {
@@ -30,145 +41,108 @@ struct ResultView: View {
         Tips.tips(for: analysis).filter { visible.contains($0.metric) }
     }
 
-    private var numberLine: String {
-        let digits = String(max(number, 1))
-        return "Voiceprint Nº " + String(repeating: "0", count: max(0, 4 - digits.count)) + digits
-    }
-
     var body: some View {
         ScrollView {
-            VStack(spacing: 22) {
+            VStack(alignment: .leading, spacing: 22) {
                 HStack {
-                    Text(numberLine).capsLabel()
+                    Text(LabelText.number(number)).capsLabel(bold: true, color: palette.text)
                     Spacer()
-                    Text(Date().formatted(.dateTime.day(.twoDigits).month(.abbreviated))).capsLabel()
+                    Text("\(LabelText.longDate(date)) · \(LabelText.clock(analysis.duration))")
+                        .capsLabel(bold: true, color: palette.text)
                 }
-                FormingVoiceprint(data: analysis.voiceprint, score: analysis.total)
-                    .frame(maxWidth: 380)
+                pressedPrint
                 identity
-                chips
-                if !locked.isEmpty {
-                    Button {
-                        showPaywall = true
-                    } label: {
-                        Label("See all your scores and tips with Pro", systemImage: "lock.open")
+                ScoreTable(total: analysis.total, scores: analysis.scores, visible: visible, locked: locked, palette: palette) {
+                    showPaywall = true
+                }
+                HStack(spacing: 12) {
+                    Button("Share my print") { showShare = true }
+                        .buttonStyle(.voicePrimary)
+                    Button(action: onPractise) {
+                        HStack(spacing: 6) {
+                            Text("Practise")
+                            Image(systemName: "arrow.right")
+                        }
                     }
                     .buttonStyle(.voiceQuiet)
+                    .frame(maxWidth: 150)
                 }
-                if let note = analysis.skipNote {
-                    Label(note, systemImage: "info.circle")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                ResultNotes(analysis: analysis, voiceType: voiceType, visible: visible, locked: locked, tips: tips, showsGrowthTip: entitlements.isPro, palette: palette) {
+                    showPaywall = true
                 }
-                if !tips.isEmpty || entitlements.isPro { tipsSection }
-
-                Button {
-                    share()
-                } label: {
-                    Label("Share my voiceprint", systemImage: "square.and.arrow.up")
+                if let onAgain {
+                    Button("Record another take", action: onAgain)
+                        .buttonStyle(.voiceQuiet)
                 }
-                .buttonStyle(.voicePrimary)
-                Button("Record again", action: onAgain)
-                    .buttonStyle(.voiceQuiet)
             }
             .padding(20)
         }
+        .pageBackground(glow: voiceType.ink.nightGlow)
         .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
-        .sheet(item: $shared) { item in ShareSheet(items: [item.image]) }
-        .alert("Couldn't make the share image", isPresented: $shareFailed) {
-            Button("OK", role: .cancel) {}
+        .sheet(isPresented: $showShare) {
+            SharePrintView(total: analysis.total, voiceType: voiceType, voiceprint: analysis.voiceprint, initial: finish)
         }
     }
 
-    /// "YOUR VOICE IS", the type name and what it means.
+    /// The print with the red stamp over its lower right corner.
+    private var pressedPrint: some View {
+        ZStack(alignment: .bottomTrailing) {
+            FormingVoiceprint(data: analysis.voiceprint, ink: voiceType.ink, finish: finish, animated: animated) { press() }
+                .frame(maxWidth: 440)
+                .frame(maxWidth: .infinity)
+            StampView(typeName: voiceType.name, score: analysis.total, palette: palette)
+                .opacity(stamped || !animated ? 1 : 0)
+                .scaleEffect(stamped || !animated ? 1 : 1.4)
+                .padding(.trailing, 2)
+                .padding(.bottom, 6)
+        }
+    }
+
+    /// The stamp lands once the print is complete, with a light tap for a fresh take.
+    private func press() {
+        guard !stamped else { return }
+        if animated && !reduceMotion {
+            withAnimation(.spring(response: 0.26, dampingFraction: 0.6)) { stamped = true }
+        } else {
+            stamped = true
+        }
+        if animated { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    }
+
+    /// "YOUR VOICE IS", the tier if it is a rare one, the type name and what it means.
     private var identity: some View {
-        VStack(spacing: 10) {
-            Text("Your voice is").capsLabel(tracking: 4)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Text("Your voice is").capsLabel(tracking: 4, color: palette.muted)
+                if let tier = voiceType.tier.label {
+                    Text(tier)
+                        .capsLabel(size: 10, tracking: 2, bold: true, color: palette.redText)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .overlay(Rectangle().strokeBorder(palette.redText, lineWidth: 1.5))
+                        .accessibilityLabel("\(tier) type")
+                }
+            }
             Text(voiceType.name)
-                .displayFont(.title)
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
+                .font(Theme.display(32, relativeTo: .largeTitle))
+                .foregroundStyle(palette.isNight ? palette.text : voiceType.ink.dayColor)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
                 .accessibilityAddTraits(.isHeader)
             Text(voiceType.summary)
-                .font(.body)
+                .font(Theme.body(18))
                 .lineSpacing(4)
-                .foregroundStyle(Theme.soft)
-                .multilineTextAlignment(.center)
+                .foregroundStyle(palette.soft)
             if let register = VoiceType.registerLine(medianHz: analysis.measures.medianPitchHz) {
                 Text(register)
-                    .font(.footnote)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
+                    .font(Theme.body(14, relativeTo: .footnote))
+                    .foregroundStyle(palette.muted)
             }
             Text(Tips.headline(for: analysis))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .padding(.top, 4)
+                .font(Theme.body(16, relativeTo: .subheadline, semibold: true))
+                .foregroundStyle(palette.text)
+                .padding(.top, 2)
         }
-        .frame(maxWidth: .infinity)
-    }
-
-    /// One chip per measured sub-score. Locked ones open the paywall.
-    private var chips: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 10)], spacing: 10) {
-                ForEach(visible) { metric in
-                    ScoreChip(metric: metric, score: analysis.scores[metric])
-                }
-                ForEach(locked) { metric in
-                    Button {
-                        showPaywall = true
-                    } label: {
-                        ScoreChip(metric: metric, score: nil)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("\(metric.title), locked")
-                    .accessibilityHint("Opens Pro options")
-                }
-            }
-            ForEach(visible) { metric in
-                Text("\(metric.title): \(metric.blurb)")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.muted)
-            }
-        }
-    }
-
-    private var tipsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Tips").displayFont(.title3).foregroundStyle(Theme.ink)
-            if entitlements.isPro {
-                tipCard(title: "For \(voiceType.name)", text: voiceType.growthTip)
-            }
-            ForEach(tips) { tip in
-                tipCard(title: tip.metric.title, text: tip.text)
-            }
-        }
-    }
-
-    private func tipCard(title: String, text: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).capsLabel(tracking: 1.5)
-            Text(text).foregroundStyle(Theme.ink)
-        }
-        .themeCard()
-    }
-
-    private func share() {
-        let card = ScoreCardView(
-            appName: AppConfig.appName,
-            total: analysis.total,
-            typeName: voiceType.name,
-            summary: voiceType.summary,
-            voiceprint: analysis.voiceprint
-        )
-        if let image = ShareCard.render(card, size: ScoreCardView.size) {
-            shared = SharedImage(image: image)
-        } else {
-            shareFailed = true
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

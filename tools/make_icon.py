@@ -1,118 +1,153 @@
-"""Voiceprint app icon / preview. A Python port of VoiceprintShape.swift (profile, blob, ticks)."""
+"""App icon and print preview. A Python port of VoiceCoach/Design/PrintGeometry.swift (keep the two in step).
+
+  python3 tools/make_icon.py icon VoiceCoach/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+  python3 tools/make_icon.py preview out.png     # a sheet of made-up voices, day and night
+
+The icon is navy ink rings on the paper colour: 1024 x 1024, RGB (no alpha), no text.
+"""
 import math, sys
-import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
-BG=(0x0b,0x0a,0x14); GLOW=(0x2a,0x1b,0x5c)
-COOL=((0x5b,0xe7,0xff),(0x5b,0x5b,0xff)); WARM=((0xff,0x7a,0x59),(0xff,0x2e,0x93)); SUN=((0xff,0xf3,0x8a),(0xff,0x9d,0x2e))
-LILAC=(0xb9,0xa8,0xff)
-TOP=-math.pi/2; THIRD=2*math.pi/3
-LAYERS=[(0,0.36,0.47,TOP,True,0.85,COOL),(1,0.33,0.42,TOP+THIRD,False,0.80,WARM),(2,0.28,0.30,TOP+2*THIRD,True,0.75,SUN)]
+PAPER = (0xEF, 0xE7, 0xD6); INK = (0x1C, 0x2A, 0x4A); DARK = (0x0E, 0x0D, 0x0B)
+POINTS = 360; RIPPLE_WAVES = 20.0; MIN_GAP = 0.012
 
-def sample(v,f):
-    if not v: return 0
-    return v[min(max(int(f*len(v)),0),len(v)-1)]
 
-def profile(d,layer,progress,n=180):
-    lobes=max(3,d['lobes']); off=0.5 if layer==1 else 0.0
-    out=[0.0]*n; unit=[0.0]*n; sums=[0.0]*lobes; sizes=[0]*lobes
+def smooth(values, window):
+    n = len(values); half = max(1, window // 2); out = []
     for i in range(n):
-        f=i/n
-        if not f<progress: break
-        unit[i]=min(max((sample(d['contour'],f)+1)/2,0),1)
-        s=int(f*lobes+off)%lobes; sums[s]+=unit[i]; sizes[s]+=1
-    means=[0.0]*lobes; lo=1.0; hi=0.0
-    for s in range(lobes):
-        if sizes[s]>0:
-            means[s]=sums[s]/sizes[s]; lo=min(lo,means[s]); hi=max(hi,means[s])
-    for i in range(n):
-        f=i/n
-        if not f<progress: break
-        if layer==2: out[i]=0.5*unit[i]+0.5*sample(d['loudness'],f)
-        else:
-            ph=f*lobes+off; lobe=math.sqrt(0.5-0.5*math.cos(2*math.pi*ph))
-            h=0.45+0.55*(means[int(ph)%lobes]-lo)/(hi-lo) if hi>lo else 0.75
-            out[i]=lobe*(0.55*h+0.45*unit[i])
-    if layer==2:
-        formed=[out[i] for i in range(n) if i/n<progress]
-        if formed:
-            lo2=min(formed); hi2=max(formed)
-            for i in range(n):
-                if i/n<progress: out[i]=(out[i]-lo2)/(hi2-lo2) if hi2>lo2 else 0.5
+        s = w = 0.0
+        for o in range(-half, half + 1):
+            k = half + 1 - abs(o); s += values[(i + o) % n] * k; w += k
+        out.append(s / w)
     return out
 
-def blob(c,base,amp,prof,start,cw,sub=6):
-    n=len(prof); pts=[]
+
+def scaled(values):
+    scale = 1.6 * math.sqrt(sum(v * v for v in values) / len(values))
+    if scale <= 1e-9: return [0.0] * len(values)
+    return [min(1, max(-1, v / scale)) for v in values]
+
+
+def outline(contour, lobes):
+    n = POINTS
+    if len(contour) < 2: return [0.0] * n
+    src = list(contour); blend = max(2, len(src) // 12)
+    for step in range(blend):
+        i = len(src) - blend + step; t = (step + 1) / (blend + 1); e = t * t * (3 - 2 * t)
+        src[i] = src[i] * (1 - e) + src[0] * e
+    wrapped = []
     for i in range(n):
-        t=i/n*2*math.pi; a=start+(t if cw else -t); r=base+amp*prof[i]
-        pts.append((c+math.cos(a)*r,c+math.sin(a)*r))
-    mid=lambda p,q:((p[0]+q[0])/2,(p[1]+q[1])/2)
-    poly=[]
-    for i in range(n):
-        p0=mid(pts[i-1],pts[i]); p1=pts[i]; p2=mid(pts[i],pts[(i+1)%n])
-        for k in range(sub):
-            t=k/sub; poly.append(((1-t)**2*p0[0]+2*t*(1-t)*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*t*(1-t)*p1[1]+t*t*p2[1]))
-    return poly
+        pos = i / n * len(src); lo = min(int(pos), len(src) - 1); hi = (lo + 1) % len(src); t = pos - lo
+        wrapped.append(src[lo] * (1 - t) + src[hi] * t)
+    lobes = max(lobes, 2)
+    wide = smooth(wrapped, n // lobes); fine = smooth(wrapped, max(3, n // (lobes * 5)))
+    mean = sum(wide) / n
+    broad = scaled([v - mean for v in wide]); detail = scaled([f - w for f, w in zip(fine, wide)])
+    return [min(0.5, max(-0.5, 0.36 * b + 0.17 * d)) for b, d in zip(broad, detail)]
 
-def radial(size,c,r0,r1,c0,c1):
-    y,x=np.mgrid[0:size,0:size]; d=np.hypot(x-c,y-c)
-    t=np.clip((d-r0)/max(r1-r0,1e-6),0,1)[...,None]
-    return Image.fromarray((np.array(c0)*(1-t)+np.array(c1)*t).astype(np.uint8),'RGB')
 
-def render(d,size=1024,radius_frac=0.5,progress=1.0,score_disc=True,center_y=0.5,ss=2):
-    S=size*ss; c=S/2; R=S*radius_frac
-    # background: glow
-    y,x=np.mgrid[0:S,0:S]; dist=np.hypot(x-c,y-S*center_y)
-    t=np.clip(dist/(S*0.62),0,1)[...,None]
-    img=Image.fromarray((np.array(GLOW)*(1-t)+np.array(BG)*t).astype(np.uint8),'RGB')
-    art=Image.new('RGBA',(S,S),(0,0,0,0))
-    amp=0.4+0.6*d['expression']; blur=R*(0.010+0.02*(1-d['clarity']))
-    for (idx,base,reach,start,cw,op,cols) in LAYERS:
-        prof=profile(d,idx,progress)
-        b=R*(base+(0.05*d['steadiness'] if idx==2 else 0)); a=R*reach*amp
-        mask=Image.new('L',(S,S),0); ImageDraw.Draw(mask).polygon(blob(c,b,a,prof,start,cw),fill=int(255*op))
-        mask=mask.filter(ImageFilter.GaussianBlur(blur))
-        grad=radial(S,c,R*0.2,b+a,cols[0],cols[1])
-        layer=grad.convert('RGBA'); layer.putalpha(mask)
-        art=Image.alpha_composite(art,layer)
-    # ticks first (under the blobs), then the canvas is screened onto the background
-    canvas=Image.new('RGBA',(S,S),(0,0,0,0)); dr=ImageDraw.Draw(canvas,'RGBA')
-    inner=R*0.76; lw=max(1,int(R*0.008*1.6))
-    for i in range(120):
-        f=i/120; a=TOP+f*2*math.pi
-        formed=f<progress
-        ln=R*(0.03+0.19*min(max(sample(d['loudness'],f),0),1)) if formed else R*0.03
-        o=int(255*((0.5+0.4*d['fillers']) if formed else 0.22))
-        dr.line([(c+math.cos(a)*inner,c+math.sin(a)*inner),(c+math.cos(a)*(inner+ln),c+math.sin(a)*(inner+ln))],fill=LILAC+(o,),width=lw)
-    canvas=Image.alpha_composite(canvas,art)
-    src=np.array(canvas).astype(float)/255; al=src[...,3:4]; bg=np.array(img).astype(float)/255
-    scr=1-(1-bg)*(1-src[...,:3])
-    img=Image.fromarray(np.clip((bg*(1-al)+scr*al)*255,0,255).astype(np.uint8),'RGB')
-    dr=ImageDraw.Draw(img,'RGBA')
-    if score_disc:
-        r=R*0.245; dr.ellipse([c-r,c-r,c+r,c+r],fill=BG+(255,))
-    return img.resize((size,size),Image.LANCZOS)
+def plan(d):
+    clamp = lambda v: min(max(v, 0), 1)
+    weight = clamp(d.get('weight', 0.5)); shape = outline(d['contour'], d.get('lobes', 6))
+    amplitude = 0.15 + 0.85 * clamp(d.get('movement', 0.5))
+    ripple = 0.004 + 0.03 * (1 - clamp(d.get('steadiness', 0.5)))
+    hole = 0.12 + 0.08 * (1 - weight); gaps = []
+    for s, e, depth in d.get('gaps', []):
+        if e - s < MIN_GAP: m = (s + e) / 2; s, e = m - MIN_GAP / 2, m + MIN_GAP / 2
+        gaps.append((s, e, depth))
+    return dict(outline=shape, rings=12 + int(round(16 * weight)), hole=hole, amplitude=amplitude, ripple=ripple,
+                band=clamp(d.get('swing', 0)), line=0.0075 + 0.0085 * weight, gaps=gaps,
+                reach=hole + 0.62 + max(0.05, max(shape)) * amplitude + ripple)
 
-def synth(seed,lobes,expr,steady=0.7,clar=0.8,fill=0.8):
-    rng=np.random.default_rng(seed)
-    n=180; t=np.linspace(0,2*np.pi,n,endpoint=False)
-    c=sum(rng.uniform(0.2,0.6)/(k**0.6)*np.sin(k*t+rng.uniform(0,6.28)) for k in (1,2,3,5,8,13,21,34))
-    c=np.clip(c/(2*np.std(c)),-1,1)
-    m=120; u=np.linspace(0,2*np.pi,m,endpoint=False)
-    l=0.6+sum(rng.uniform(0.05,0.2)*np.sin(k*u+rng.uniform(0,6.28)) for k in (2,5,9,17))
-    return dict(contour=list(c),loudness=list(np.clip(l,0,1)),lobes=lobes,expression=expr,steadiness=steady,clarity=clar,fillers=fill)
 
-if __name__=='__main__':
-    mode=sys.argv[1]
-    if mode=='icon':
-        d=synth(7,6,0.95,0.8,0.85,0.9)
-        # the print fills the icon: radius a little over half so the ring nearly touches the edges
-        img=render(d,1024,radius_frac=0.47,center_y=0.5)
-        img.convert('RGB').save(sys.argv[2],'PNG')
-    else:
-        tiles=[render(synth(s,lo,ex,st,cl),420,0.48) for s,lo,ex,st,cl in [(1,4,0.2,0.9,0.9),(2,6,0.6,0.6,0.7),(3,9,1.0,0.4,0.4),(7,6,0.95,0.8,0.85)]]
-        tiles.append(render(synth(2,6,0.7),420,0.48,progress=0.45))
-        tiles.append(render(synth(2,6,0.7),420,0.48,progress=0.0))
-        sheet=Image.new('RGB',(420*3,420*2))
-        for i,tl in enumerate(tiles): sheet.paste(tl,((i%3)*420,(i//3)*420))
-        sheet.save(sys.argv[2])
+def level(ring, p):
+    even = ring / (p['rings'] - 1) if p['rings'] > 1 else 1
+    if p['band'] <= 0: return even
+    return min(1, max(0, even + p['band'] * math.sin(even * math.pi * 5) / 5))
+
+
+def radius(ring, i, p):
+    f = level(ring, p)
+    wave = math.sin(i / POINTS * 2 * math.pi * RIPPLE_WAVES + ring * 0.9)
+    return p['hole'] + f * 0.62 + p['outline'][i] * p['amplitude'] * f * (0.35 + 0.65 * f) + p['ripple'] * wave * f
+
+
+def segments(ring, p, cx, cy, base):
+    """The ring as a list of polylines (more than one when pauses break it)."""
+    even = ring / (p['rings'] - 1) if p['rings'] > 1 else 1
+    out = []; cur = []
+    for step in range(POINTS + 1):
+        i = step % POINTS; turn = i / POINTS
+        if any(even > depth and s <= turn <= e for s, e, depth in p['gaps']):
+            if len(cur) > 1: out.append(cur)
+            cur = []; continue
+        r = radius(ring, i, p) * base; a = turn * 2 * math.pi - math.pi / 2
+        cur.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    if len(cur) > 1: out.append(cur)
+    return out
+
+
+def draw_print(img, d, box, colour, ss, fixed=None):
+    """Draws the print into `box` (x, y, side) of a supersampled RGB(A) image. `fixed` = (rings, line width in px)."""
+    p = plan(d)
+    if fixed: p['rings'] = fixed[0]
+    x, y, side = box; half = side / 2; base = half * 0.97 / max(1, p['reach'])
+    width = max(1, int(round((fixed[1] if fixed else max(0.6, p['line'] * base)) * ss)))
+    dr = ImageDraw.Draw(img)
+    for ring in range(p['rings']):
+        col = colour(ring / (p['rings'] - 1) if p['rings'] > 1 else 0) if callable(colour) else colour
+        for seg in segments(ring, p, (x + half) * ss, (y + half) * ss, base * ss):
+            dr.line(seg, fill=col, width=width)
+            if width >= 3:  # round joins and ends: a dot at every vertex
+                for px, py in seg:
+                    dr.ellipse([px - width / 2, py - width / 2, px + width / 2, py + width / 2], fill=col)
+
+
+def wave(parts, n=180):
+    return [sum(a * math.sin(k * (i / n * 2 * math.pi) + ph) for a, k, ph in parts) for i in range(n)]
+
+
+SAMPLE = dict(contour=wave([(0.52, 3, 0.9), (0.32, 7, 1.9), (0.18, 13, 0.6)]), lobes=7, movement=0.6, weight=0.75, swing=0, steadiness=0.55)
+
+
+def icon(path):
+    size, ss = 1024, 3
+    img = Image.new('RGB', (size * ss, size * ss), PAPER)
+    # Fewer, heavier, smoother rings than a real print, so the mark still reads at small sizes.
+    mark = dict(SAMPLE, movement=0.4, steadiness=1.0)
+    draw_print(img, mark, (70, 86, size - 140), INK, ss, fixed=(9, size / 46))
+    img = img.resize((size, size), Image.LANCZOS).convert('RGB')
+    img.save(path); print(path, img.size, img.mode)
+
+
+def preview(path):
+    voices = [
+        ('calm', dict(contour=wave([(0.5, 2, 1.1), (0.3, 3, 2.3), (0.2, 5, 0.8)]), lobes=3, movement=0.08, weight=0.5, steadiness=0.98)),
+        ('lively', dict(contour=wave([(0.4, 5, 0.9), (0.4, 9, 1.9), (0.3, 17, 0.6)]), lobes=9, movement=1.0, weight=0.75, steadiness=0.3)),
+        ('pauses', dict(contour=wave([(0.5, 3, 2.6), (0.3, 4, 5.4), (0.2, 9, 1.8)]), lobes=4, movement=0.45, weight=0.6, steadiness=0.7,
+                        gaps=[(0.14, 0.18, 0.25), (0.43, 0.48, 0.25), (0.73, 0.76, 0.4)])),
+        ('soft', dict(contour=wave([(0.4, 3, 4.0), (0.3, 7, 8.4), (0.2, 11, 2.8)]), lobes=5, movement=0.3, weight=0.0, steadiness=0.8)),
+        ('dynamic', dict(contour=wave([(0.5, 4, 3.2), (0.3, 6, 6.7), (0.2, 13, 2.2)]), lobes=6, movement=0.6, weight=1.0, swing=1.0, steadiness=0.55)),
+        ('clipped', dict(contour=wave([(0.4, 9, 5.3), (0.3, 14, 11.1), (0.3, 23, 3.7)]), lobes=10, movement=0.5, weight=0.4, steadiness=0.1,
+                         gaps=[(0.30, 0.31, 0.7), (0.62, 0.63, 0.7), (0.89, 0.90, 0.7)])),
+    ]
+    cell, ss = 300, 3
+    day = Image.new('RGB', (cell * len(voices) * ss, cell * ss), PAPER)
+    night = Image.new('RGB', (cell * len(voices) * ss, cell * ss), DARK)
+    lines = Image.new('RGB', night.size, (0, 0, 0))
+    for n, (_, d) in enumerate(voices):
+        draw_print(day, d, (n * cell + 10, 10, cell - 20), INK, ss)
+        glow = lambda f: tuple(int(a + (b - a) * f) for a, b in zip((0x5B, 0x9B, 0xF0), (0x94, 0xBE, 0xF5)))
+        draw_print(lines, d, (n * cell + 10, 10, cell - 20), glow, ss)
+    halo = lines.filter(ImageFilter.GaussianBlur(6 * ss)).point(lambda v: int(v * 0.6))
+    night = ImageChops.add(ImageChops.add(night, halo), lines)
+    sheet = Image.new('RGB', (day.width, day.height * 2), DARK)
+    sheet.paste(day, (0, 0)); sheet.paste(night, (0, day.height))
+    sheet = sheet.resize((sheet.width // ss, sheet.height // ss), Image.LANCZOS)
+    sheet.save(path); print(path, sheet.size)
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'icon'
+    out = sys.argv[2] if len(sys.argv) > 2 else 'out.png'
+    (preview if mode == 'preview' else icon)(out)

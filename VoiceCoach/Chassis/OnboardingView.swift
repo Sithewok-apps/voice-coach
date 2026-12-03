@@ -31,6 +31,8 @@ struct OnboardingView: View {
 
     private var lastStep: Int { config.questions.count + 1 }
 
+    private var palette: Palette { Theme.studio }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
             stepBar
@@ -59,17 +61,19 @@ struct OnboardingView: View {
             }
         }
         .padding(24)
-        .glowBackground()
+        .studioBackground()
+        // First run happens in the studio, so these pages are dark whatever the phone is set to.
+        .environment(\.colorScheme, .dark)
         .animation(.default, value: step)
     }
 
-    /// One thin segment per page; the ones reached so far are lit.
+    /// One thin square segment per page; the ones reached so far are lit.
     private var stepBar: some View {
         HStack(spacing: 6) {
             ForEach(0...lastStep, id: \.self) { index in
-                Capsule()
-                    .fill(index <= step ? Theme.pink : Theme.line)
-                    .frame(height: 4)
+                Rectangle()
+                    .fill(index <= step ? palette.accent : palette.hairline)
+                    .frame(height: 3)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -84,21 +88,21 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
             }
             Text(config.welcomeTitle)
-                .displayFont(.title)
-                .foregroundStyle(Theme.ink)
+                .displayFont(.largeTitle)
+                .foregroundStyle(palette.text)
             Text(config.welcomeText)
-                .font(.title3)
-                .lineSpacing(3)
-                .foregroundStyle(Theme.soft)
+                .font(Theme.body(19, relativeTo: .title3))
+                .lineSpacing(4)
+                .foregroundStyle(palette.soft)
         }
     }
 
     private func questionPage(_ question: QuizQuestion) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Question \(step) of \(config.questions.count)").capsLabel()
+            Text("Question \(step) of \(config.questions.count)").capsLabel(color: palette.muted)
             Text(question.prompt)
                 .displayFont(.title2)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(palette.text)
                 .padding(.bottom, 4)
             ForEach(question.options, id: \.self) { option in
                 let chosen = answers[question.id] == option
@@ -107,31 +111,43 @@ struct OnboardingView: View {
                     step += 1
                 } label: {
                     HStack {
-                        Text(option).font(.body.weight(.medium))
+                        Text(option).font(Theme.body(17, semibold: true))
                         Spacer()
-                        if chosen { Image(systemName: "checkmark").foregroundStyle(Theme.pink) }
+                        Rectangle()
+                            .fill(chosen ? palette.accent : Color.clear)
+                            .frame(width: 14, height: 14)
+                            .overlay(Rectangle().strokeBorder(chosen ? palette.accent : palette.muted, lineWidth: 2))
                     }
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(palette.text)
                     .themeCard(selected: chosen)
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
     }
 
+    /// The summary as a numbered list in label lettering.
     private var summaryPage: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        let lines = config.summary(answers)
+        return VStack(alignment: .leading, spacing: 0) {
             Text(config.summaryTitle)
-                .displayFont(.title)
-                .foregroundStyle(Theme.ink)
-                .padding(.bottom, 4)
-            ForEach(config.summary(answers), id: \.self) { line in
-                Label {
-                    Text(line).foregroundStyle(Theme.ink)
-                } icon: {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.cyan)
+                .displayFont(.largeTitle)
+                .foregroundStyle(palette.text)
+                .padding(.bottom, 18)
+            ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                Rule(color: palette.hairline, thickness: 1)
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    Text(index < 9 ? "0\(index + 1)" : "\(index + 1)")
+                        .capsLabel(bold: true, color: palette.accent)
+                        .accessibilityHidden(true)
+                    Text(line)
+                        .font(Theme.body(17))
+                        .foregroundStyle(palette.text)
                 }
+                .padding(.vertical, 12)
             }
+            Rule(color: palette.hairline, thickness: 1)
         }
     }
 }

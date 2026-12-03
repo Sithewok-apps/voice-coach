@@ -6,6 +6,7 @@ struct VoiceCoachApp: App {
     @StateObject private var history = HistoryStore()
     @StateObject private var streak = Streak(key: "streak")
     @StateObject private var progress = PlanProgress()
+    @StateObject private var router = Router()
 
     var body: some Scene {
         WindowGroup {
@@ -14,9 +15,9 @@ struct VoiceCoachApp: App {
                 .environmentObject(history)
                 .environmentObject(streak)
                 .environmentObject(progress)
-                // The Voiceprint look is dark only.
-                .preferredColorScheme(.dark)
-                .tint(Theme.pink)
+                .environmentObject(router)
+                // No forced appearance here: the studio is dark, print screens follow the phone (see RootView).
+                .tint(Theme.accent)
         }
     }
 }
