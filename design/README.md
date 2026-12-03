@@ -18,3 +18,7 @@ Each measured trait drives one visible property, so different voices give clearl
 - loudness swings → bands of tight and loose rings;
 - steadiness → smooth or jittery lines.
 The same person reading the same passage should get a recognisably similar print. Not yet tested on real recordings.
+
+## Colour and day/night (`inks-day-night.png`), names (`names.png`); `make6.js`
+- Proposal: one ink per voice type (Storyteller navy, Spark vermilion, Anchor green, ...). Day print = ink on paper; night print = the same lines glowing on black. The recording studio is always dark; print screens follow the phone's appearance setting; the share card offers both.
+- Name candidates shown as icon + wordmark: Voiceprint, Monoprint, Viva Voce. Not decided; quick US App Store check only, no trademark search.
