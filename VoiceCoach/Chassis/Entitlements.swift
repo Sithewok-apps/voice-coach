@@ -68,6 +68,12 @@ final class Entitlements: ObservableObject {
                   transaction.revocationDate == nil else { continue }
             owned = true
         }
+        #if UNLOCK_ALL
+        // Owner's sideloaded test builds only (the "Unsigned IPA" workflow sets this flag):
+        // there is no App Store purchase to make there, so everything is unlocked.
+        // TestFlight and App Store builds never set it.
+        owned = true
+        #endif
         if isPro != owned { isPro = owned }
     }
 

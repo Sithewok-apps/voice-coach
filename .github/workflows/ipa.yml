@@ -1,0 +1,37 @@
+name: Unsigned IPA
+
+# Builds an unsigned .ipa for the owner to sign and install with their own tool.
+# Manual only. Everything is unlocked in this build (UNLOCK_ALL); it is never sent to Apple.
+on:
+  workflow_dispatch:
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Build for iPhone without signing
+        run: |
+          set -o pipefail
+          xcodebuild -project VoiceCoach.xcodeproj -scheme VoiceCoach -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='UNLOCK_ALL' build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Show errors
+        if: failure()
+        run: grep -E "error:" build.log | sort -u | head -60
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          ls Payload
+          zip -qry StageFright-unsigned.ipa Payload
+          ls -la StageFright-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StageFright-unsigned-ipa
+          path: StageFright-unsigned.ipa
+          retention-days: 7
