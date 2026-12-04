@@ -43,12 +43,43 @@ struct RoomWall: View {
     private func tile(_ index: Int, side: CGFloat) -> some View {
         let shape = RoundedRectangle(cornerRadius: RoomWall.corner, style: .continuous)
         if index < tiles.count {
-            RoomTileView(player: tiles[index].player)
-                .frame(width: side, height: side)
-                .clipShape(shape)
+            RoomSway(seed: index) {
+                RoomTileView(player: tiles[index].player)
+            }
+            .frame(width: side, height: side)
+            .clipShape(shape)
                 .overlay(shape.strokeBorder(Theme.nerve.hairline, lineWidth: 1))
         } else {
             shape.fill(Theme.nerve.surface).frame(width: side, height: side)
+        }
+    }
+}
+
+/// A slow, slightly irregular drift for one tile, so a listening face never sits perfectly still:
+/// the picture is shown a little enlarged and slides, tilts and breathes by a few points. Every
+/// tile has its own rhythm. Off when Reduce Motion is on.
+struct RoomSway<Content: View>: View {
+    let seed: Int
+    @ViewBuilder var content: () -> Content
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        if reduceMotion {
+            content()
+        } else {
+            TimelineView(.animation(minimumInterval: 1.0 / 15.0)) { timeline in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let k = Double(seed)
+                // Two slow waves of different lengths per axis, so the path does not visibly repeat.
+                let x = 3.2 * sin(t * (0.21 + 0.013 * k) + k * 1.7) + 1.6 * sin(t * (0.53 + 0.02 * k) + k * 0.9)
+                let y = 2.4 * sin(t * (0.17 + 0.011 * k) + k * 2.3) + 1.2 * sin(t * (0.47 + 0.017 * k) + k * 1.1)
+                let tilt = 0.7 * sin(t * (0.13 + 0.009 * k) + k * 0.6)
+                let zoom = 1.07 + 0.012 * sin(t * (0.11 + 0.007 * k) + k * 1.3)
+                content()
+                    .scaleEffect(zoom)
+                    .rotationEffect(.degrees(tilt))
+                    .offset(x: x, y: y)
+            }
         }
     }
 }
