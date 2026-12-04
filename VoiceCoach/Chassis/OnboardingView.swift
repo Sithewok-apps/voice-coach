@@ -5,6 +5,19 @@ struct QuizQuestion: Identifiable {
     let id: String
     let prompt: String
     let options: [String]
+    /// True lets the user choose several options. The choices are then saved as one string,
+    /// joined with `QuizQuestion.separator`, in the order the options are listed.
+    var allowsMultiple = false
+
+    /// Sits between the choices of a question that allows several. Never part of an option's text.
+    static let separator = "\n"
+
+    /// The options chosen in a saved answer: one for an ordinary question, any number for a
+    /// question that allows several. Empty for no answer.
+    static func choices(in answer: String?) -> [String] {
+        guard let answer, !answer.isEmpty else { return [] }
+        return answer.components(separatedBy: separator).filter { !$0.isEmpty }
+    }
 }
 
 /// Everything the generic onboarding needs from an app.
@@ -55,6 +68,13 @@ struct OnboardingView: View {
                 if step > config.questions.count {
                     Button(config.finishLabel) { onFinish(answers) }
                         .buttonStyle(.voicePrimary)
+                } else if config.questions[step - 1].allowsMultiple {
+                    // A question with several answers can't move on at the first tap.
+                    let answered = !QuizQuestion.choices(in: answers[config.questions[step - 1].id]).isEmpty
+                    Button("Next") { step += 1 }
+                        .buttonStyle(.voicePrimary)
+                        .disabled(!answered)
+                        .opacity(answered ? 1 : 0.4)
                 }
                 Button("Back") { step -= 1 }
                     .buttonStyle(.voiceQuiet)
@@ -102,19 +122,25 @@ struct OnboardingView: View {
                 .displayFont(.title2)
                 .foregroundStyle(palette.text)
                 .padding(.bottom, 4)
+            if question.allowsMultiple {
+                Text("Choose as many as you like").capsLabel(size: 11, tracking: 1.5, color: palette.pink)
+            }
             ForEach(question.options, id: \.self) { option in
-                let chosen = answers[question.id] == option
+                let chosen = QuizQuestion.choices(in: answers[question.id]).contains(option)
                 Button {
-                    answers[question.id] = option
-                    step += 1
+                    choose(option, for: question)
                 } label: {
                     HStack {
                         Text(option).font(Theme.body(17, semibold: true))
                         Spacer()
-                        Circle()
+                        // A round mark for "pick one", a square one for "pick any".
+                        RoundedRectangle(cornerRadius: question.allowsMultiple ? 4 : 8, style: .continuous)
                             .fill(chosen ? palette.accent : Color.clear)
                             .frame(width: 16, height: 16)
-                            .overlay(Circle().strokeBorder(chosen ? palette.accent : palette.muted, lineWidth: 2))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: question.allowsMultiple ? 4 : 8, style: .continuous)
+                                    .strokeBorder(chosen ? palette.accent : palette.muted, lineWidth: 2)
+                            )
                     }
                     .foregroundStyle(palette.text)
                     .themeCard(selected: chosen)
@@ -123,6 +149,25 @@ struct OnboardingView: View {
                 .accessibilityAddTraits(chosen ? .isSelected : [])
             }
         }
+    }
+
+    /// One tap on an option. An ordinary question takes the answer and moves on. A question that
+    /// allows several switches the option on or off and waits for "Next".
+    private func choose(_ option: String, for question: QuizQuestion) {
+        guard question.allowsMultiple else {
+            answers[question.id] = option
+            step += 1
+            return
+        }
+        var chosen = QuizQuestion.choices(in: answers[question.id])
+        if let index = chosen.firstIndex(of: option) {
+            chosen.remove(at: index)
+        } else {
+            chosen.append(option)
+        }
+        // Kept in the order the options are listed, whatever order they were tapped in.
+        let ordered = question.options.filter { chosen.contains($0) }
+        answers[question.id] = ordered.isEmpty ? nil : ordered.joined(separator: QuizQuestion.separator)
     }
 
     /// The summary as a numbered list in label lettering.

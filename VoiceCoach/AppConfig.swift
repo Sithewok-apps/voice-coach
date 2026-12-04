@@ -48,10 +48,10 @@ enum AppConfig {
         questions: [
             QuizQuestion(id: "focus", prompt: "What would you most like to work on?", options: [
                 "Speaking at a steady pace",
-                "Fewer \"um\"s and \"like\"s",
+                "Fewer “um”s and “like”s",
                 "Sounding more lively",
                 "Speaking more clearly"
-            ]),
+            ], allowsMultiple: true),
             QuizQuestion(id: "where", prompt: "Where does your voice matter most?", options: [
                 "Meetings at work",
                 "Presentations and talks",
@@ -73,9 +73,15 @@ enum AppConfig {
         // The quiz answers are saved but don't change the plan yet, so this page promises nothing personal.
         summary: { answers in
             var lines: [String] = []
-            if let focus = answers["focus"] { lines.append("Your goal: \(focus.lowercased())") }
+            let goals = QuizQuestion.choices(in: answers["focus"]).map { $0.lowercased() }
+            if goals.count == 1 {
+                lines.append("Your goal: \(goals[0])")
+            } else if goals.count > 1 {
+                let last = goals[goals.count - 1]
+                lines.append("Your goals: \(goals.dropLast().joined(separator: ", ")) and \(last)")
+            }
             lines.append("Start with one 30-second take")
-            lines.append("See your print, your voice type and a Voice Score from 0 to 100")
+            lines.append("See your print, your voice type and a score from 0 to 100")
             lines.append("Practise with short drills, about 5 minutes a day")
             lines.append("Everything is measured on this iPhone, and your recordings stay on it")
             return lines

@@ -1,0 +1,1166 @@
+{
+ "lines": {
+  "quiet": [
+   {
+    "text": "Speak up!",
+    "mild": false
+   },
+   {
+    "text": "We can't hear you at the back!",
+    "mild": false
+   },
+   {
+    "text": "Louder!",
+    "mild": false
+   },
+   {
+    "text": "Is the microphone on?",
+    "mild": true
+   },
+   {
+    "text": "What did you say?",
+    "mild": true
+   },
+   {
+    "text": "Can't hear a thing!",
+    "mild": false
+   },
+   {
+    "text": "Turn it up!",
+    "mild": false
+   },
+   {
+    "text": "Nothing's reaching row ten!",
+    "mild": true
+   },
+   {
+    "text": "Use your big voice!",
+    "mild": false
+   },
+   {
+    "text": "Did it start? I can't tell.",
+    "mild": true
+   },
+   {
+    "text": "A bit more volume, please!",
+    "mild": true
+   },
+   {
+    "text": "Project! Project!",
+    "mild": false
+   },
+   {
+    "text": "Can you hear anything? I can't.",
+    "mild": false
+   },
+   {
+    "text": "I'm lip-reading back here!",
+    "mild": false
+   },
+   {
+    "text": "Pretend we're across the street!",
+    "mild": true
+   },
+   {
+    "text": "More voice, less whisper!",
+    "mild": false
+   },
+   {
+    "text": "Lovely secret. Care to share it?",
+    "mild": false
+   },
+   {
+    "text": "The back half got none of that!",
+    "mild": true
+   },
+   {
+    "text": "From the chest! Let it out!",
+    "mild": false
+   },
+   {
+    "text": "Is this a speech or a library?",
+    "mild": false
+   },
+   {
+    "text": "Sorry, once more, but louder?",
+    "mild": true
+   },
+   {
+    "text": "Shh, everyone, there's a speech somewhere.",
+    "mild": false
+   },
+   {
+    "text": "Volume! We need volume!",
+    "mild": false
+   },
+   {
+    "text": "Something's being said. I just can't hear it.",
+    "mild": true
+   },
+   {
+    "text": "Fill the room, friend!",
+    "mild": true
+   },
+   {
+    "text": "I paid attention and got silence.",
+    "mild": false
+   },
+   {
+    "text": "Can't hear you over the air conditioning!",
+    "mild": false
+   },
+   {
+    "text": "Is this the quiet part or the whole thing?",
+    "mild": false
+   },
+   {
+    "text": "Aim for the back wall!",
+    "mild": true
+   },
+   {
+    "text": "My thoughts are louder than this.",
+    "mild": false
+   },
+   {
+    "text": "Give it some welly!",
+    "mild": false
+   },
+   {
+    "text": "Speak to us, not to the lectern!",
+    "mild": false
+   },
+   {
+    "text": "We're leaning in as far as we can!",
+    "mild": true
+   },
+   {
+    "text": "Was that a speech or a rumour?",
+    "mild": false
+   },
+   {
+    "text": "Bigger! Much bigger!",
+    "mild": false
+   },
+   {
+    "text": "Just a little louder? Please?",
+    "mild": true
+   },
+   {
+    "text": "You're fading out up there!",
+    "mild": true
+   },
+   {
+    "text": "I caught one word in ten.",
+    "mild": false
+   },
+   {
+    "text": "Raise it! Raise the roof!",
+    "mild": false
+   },
+   {
+    "text": "Great speech, probably.",
+    "mild": false
+   },
+   {
+    "text": "Still can't hear! Try again!",
+    "mild": true
+   }
+  ],
+  "slow": [
+   {
+    "text": "Get on with it!",
+    "mild": false
+   },
+   {
+    "text": "Any day now.",
+    "mild": false
+   },
+   {
+    "text": "Hello? Still there?",
+    "mild": true
+   },
+   {
+    "text": "We're waiting.",
+    "mild": false
+   },
+   {
+    "text": "Did you forget the next bit?",
+    "mild": false
+   },
+   {
+    "text": "Tick tock.",
+    "mild": false
+   },
+   {
+    "text": "And then? And then?",
+    "mild": false
+   },
+   {
+    "text": "I'll just wait here, shall I?",
+    "mild": false
+   },
+   {
+    "text": "Next sentence, please!",
+    "mild": true
+   },
+   {
+    "text": "Take your time. Oh, you are.",
+    "mild": false
+   },
+   {
+    "text": "This pause has chapters.",
+    "mild": false
+   },
+   {
+    "text": "Keep it moving!",
+    "mild": false
+   },
+   {
+    "text": "I've grown a beard during that pause.",
+    "mild": false
+   },
+   {
+    "text": "Has it frozen? Somebody check!",
+    "mild": true
+   },
+   {
+    "text": "Faster, please, we have trains to catch!",
+    "mild": false
+   },
+   {
+    "text": "Is that the end, or just a gap?",
+    "mild": false
+   },
+   {
+    "text": "Text me when the next word arrives.",
+    "mild": false
+   },
+   {
+    "text": "You stopped again!",
+    "mild": true
+   },
+   {
+    "text": "Buffering. Buffering. Still buffering.",
+    "mild": false
+   },
+   {
+    "text": "One word a minute. Lovely.",
+    "mild": false
+   },
+   {
+    "text": "Pick it up a bit!",
+    "mild": false
+   },
+   {
+    "text": "The suspense stopped being fun a while ago.",
+    "mild": false
+   },
+   {
+    "text": "Sometime this evening would be nice!",
+    "mild": false
+   },
+   {
+    "text": "Did the speech wander off?",
+    "mild": true
+   },
+   {
+    "text": "Any minute now, any minute now.",
+    "mild": false
+   },
+   {
+    "text": "My coffee went cold in that silence.",
+    "mild": false
+   },
+   {
+    "text": "Dramatic pause, or lost property?",
+    "mild": false
+   },
+   {
+    "text": "Shorter gaps, please!",
+    "mild": true
+   },
+   {
+    "text": "I could have read it myself by now.",
+    "mild": false
+   },
+   {
+    "text": "Come on, out with the next bit!",
+    "mild": false
+   },
+   {
+    "text": "Glaciers are overtaking you.",
+    "mild": false
+   },
+   {
+    "text": "Speed up! We're drifting off!",
+    "mild": false
+   },
+   {
+    "text": "Should somebody prompt the next line?",
+    "mild": false
+   },
+   {
+    "text": "So. Very. Slow.",
+    "mild": false
+   },
+   {
+    "text": "Less pausing, more talking!",
+    "mild": true
+   },
+   {
+    "text": "Is the next word being delivered by post?",
+    "mild": false
+   },
+   {
+    "text": "I've counted every ceiling tile. Twice.",
+    "mild": false
+   },
+   {
+    "text": "Today, please!",
+    "mild": false
+   },
+   {
+    "text": "Lovely silence. Is there more speech?",
+    "mild": false
+   },
+   {
+    "text": "Don't stop now, keep going!",
+    "mild": true
+   },
+   {
+    "text": "Is it still the same sentence?",
+    "mild": false
+   }
+  ],
+  "fast": [
+   {
+    "text": "Slow down!",
+    "mild": true
+   },
+   {
+    "text": "Whoa, breathe!",
+    "mild": false
+   },
+   {
+    "text": "What's the rush?",
+    "mild": true
+   },
+   {
+    "text": "Too fast! Start again!",
+    "mild": true
+   },
+   {
+    "text": "Take a breath!",
+    "mild": true
+   },
+   {
+    "text": "Easy, easy!",
+    "mild": true
+   },
+   {
+    "text": "Whoa, whoa, hold your horses!",
+    "mild": true
+   },
+   {
+    "text": "Wait, what? Go back!",
+    "mild": true
+   },
+   {
+    "text": "Too quick! I missed all that!",
+    "mild": false
+   },
+   {
+    "text": "Is there a prize for finishing first?",
+    "mild": false
+   },
+   {
+    "text": "One word at a time, please!",
+    "mild": true
+   },
+   {
+    "text": "That was a whole speech in one breath.",
+    "mild": false
+   },
+   {
+    "text": "Slow down before you run out of air!",
+    "mild": false
+   },
+   {
+    "text": "Half speed, please!",
+    "mild": true
+   },
+   {
+    "text": "Blink and you miss the point.",
+    "mild": false
+   },
+   {
+    "text": "Pause! Just once! Anywhere!",
+    "mild": false
+   },
+   {
+    "text": "Was that five sentences or one?",
+    "mild": true
+   },
+   {
+    "text": "We can't keep up back here!",
+    "mild": true
+   },
+   {
+    "text": "Somebody's got a bus to catch!",
+    "mild": false
+   },
+   {
+    "text": "Gently, gently. No hurry.",
+    "mild": true
+   },
+   {
+    "text": "My ears need a moment to catch up.",
+    "mild": false
+   },
+   {
+    "text": "Give the words some room!",
+    "mild": true
+   },
+   {
+    "text": "It's a speech, not a race!",
+    "mild": false
+   },
+   {
+    "text": "I'm out of breath just listening!",
+    "mild": false
+   },
+   {
+    "text": "Rewind! Then slower!",
+    "mild": true
+   },
+   {
+    "text": "And the fastest talker award goes to...",
+    "mild": false
+   },
+   {
+    "text": "That all blurred together.",
+    "mild": false
+   },
+   {
+    "text": "Let it land before the next one!",
+    "mild": true
+   },
+   {
+    "text": "Full stops are allowed, you know.",
+    "mild": false
+   },
+   {
+    "text": "Steady! Steady on!",
+    "mild": false
+   },
+   {
+    "text": "Sorry, which part was the important part?",
+    "mild": true
+   },
+   {
+    "text": "Pump the brakes, friend!",
+    "mild": true
+   },
+   {
+    "text": "Did you swallow a fast-forward button?",
+    "mild": false
+   },
+   {
+    "text": "Slower, please, I'm taking notes!",
+    "mild": true
+   },
+   {
+    "text": "Nobody's chasing you!",
+    "mild": true
+   },
+   {
+    "text": "I caught the first word and the last.",
+    "mild": false
+   },
+   {
+    "text": "Less speed, more speech!",
+    "mild": false
+   },
+   {
+    "text": "There's plenty of time. Use it.",
+    "mild": true
+   },
+   {
+    "text": "That flew straight past me.",
+    "mild": false
+   },
+   {
+    "text": "Commas! Try some commas!",
+    "mild": true
+   },
+   {
+    "text": "Speed reading night is next week.",
+    "mild": false
+   }
+  ],
+  "fillers": [
+   {
+    "text": "Um, um, um!",
+    "mild": false
+   },
+   {
+    "text": "That's a lot of ums.",
+    "mild": false
+   },
+   {
+    "text": "Do you know what comes next?",
+    "mild": false
+   },
+   {
+    "text": "Like, like, like.",
+    "mild": false
+   },
+   {
+    "text": "Spit it out!",
+    "mild": false
+   },
+   {
+    "text": "Just say it!",
+    "mild": false
+   },
+   {
+    "text": "Er, well, so, anyway...",
+    "mild": false
+   },
+   {
+    "text": "I'm keeping a tally. It's getting long.",
+    "mild": false
+   },
+   {
+    "text": "Drop the 'likes'!",
+    "mild": true
+   },
+   {
+    "text": "Skip the ums and tell us!",
+    "mild": false
+   },
+   {
+    "text": "'You know, you know.' Tell us, then!",
+    "mild": false
+   },
+   {
+    "text": "Another 'um'. That's a full set.",
+    "mild": false
+   },
+   {
+    "text": "Pause instead! It's free!",
+    "mild": true
+   },
+   {
+    "text": "That's 'basically' number six.",
+    "mild": false
+   },
+   {
+    "text": "Someone count the 'likes' for me!",
+    "mild": false
+   },
+   {
+    "text": "Less filler, more speech!",
+    "mild": false
+   },
+   {
+    "text": "So, um, like, yeah. Great sentence.",
+    "mild": false
+   },
+   {
+    "text": "Take the 'ers' out!",
+    "mild": true
+   },
+   {
+    "text": "That's twelve ums. I'm counting.",
+    "mild": false
+   },
+   {
+    "text": "Find the word, then say it!",
+    "mild": false
+   },
+   {
+    "text": "The ums are winning.",
+    "mild": false
+   },
+   {
+    "text": "Sort of, kind of, maybe, sort of.",
+    "mild": false
+   },
+   {
+    "text": "Straight to the word, please!",
+    "mild": true
+   },
+   {
+    "text": "Not 'like' again!",
+    "mild": false
+   },
+   {
+    "text": "Um bingo! I've got a full row!",
+    "mild": false
+   },
+   {
+    "text": "Every second word is 'you know'!",
+    "mild": false
+   },
+   {
+    "text": "Was there a sentence between those ums?",
+    "mild": false
+   },
+   {
+    "text": "Cut the padding!",
+    "mild": true
+   },
+   {
+    "text": "'Actually, literally, honestly.' Pick one!",
+    "mild": false
+   },
+   {
+    "text": "We'll wait. Just no more 'ers'.",
+    "mild": false
+   },
+   {
+    "text": "Does 'um' count as a word?",
+    "mild": false
+   },
+   {
+    "text": "Silence beats 'um' every time!",
+    "mild": true
+   },
+   {
+    "text": "Lovely ums. Any nouns coming?",
+    "mild": false
+   },
+   {
+    "text": "'Like' is not a comma.",
+    "mild": false
+   },
+   {
+    "text": "No more 'you knows'!",
+    "mild": false
+   },
+   {
+    "text": "Right, so, yeah, right, so.",
+    "mild": false
+   },
+   {
+    "text": "The fillers are louder than the point.",
+    "mild": false
+   },
+   {
+    "text": "Breathe instead of saying 'um'!",
+    "mild": true
+   },
+   {
+    "text": "That 'um' went on for a week!",
+    "mild": false
+   },
+   {
+    "text": "Fewer ums would halve the running time.",
+    "mild": false
+   },
+   {
+    "text": "Here comes another one. Yep. 'Um'.",
+    "mild": false
+   }
+  ],
+  "flat": [
+   {
+    "text": "Boring!",
+    "mild": false
+   },
+   {
+    "text": "Wake me when it's over.",
+    "mild": false
+   },
+   {
+    "text": "Sorry. Carry on.",
+    "mild": false
+   },
+   {
+    "text": "Put some life in it!",
+    "mild": true
+   },
+   {
+    "text": "Are you reading the phone book?",
+    "mild": false
+   },
+   {
+    "text": "Ugh. So dull.",
+    "mild": false
+   },
+   {
+    "text": "Same tone, different sentence.",
+    "mild": false
+   },
+   {
+    "text": "Give it some colour!",
+    "mild": true
+   },
+   {
+    "text": "Sorry, did I miss anything? No?",
+    "mild": false
+   },
+   {
+    "text": "Thrilling stuff. Edge of my seat.",
+    "mild": false
+   },
+   {
+    "text": "Liven it up!",
+    "mild": false
+   },
+   {
+    "text": "I've heard dial tones with more range.",
+    "mild": false
+   },
+   {
+    "text": "It's all one note!",
+    "mild": false
+   },
+   {
+    "text": "Show us you care about it!",
+    "mild": true
+   },
+   {
+    "text": "This is a very long bedtime story.",
+    "mild": false
+   },
+   {
+    "text": "Is the speech on a loop?",
+    "mild": false
+   },
+   {
+    "text": "Next up, the weather. Grey, all day.",
+    "mild": false
+   },
+   {
+    "text": "Some feeling, please!",
+    "mild": true
+   },
+   {
+    "text": "Riveting. I checked my watch twice.",
+    "mild": false
+   },
+   {
+    "text": "Wake us up!",
+    "mild": false
+   },
+   {
+    "text": "My foot has fallen asleep. Lucky foot.",
+    "mild": false
+   },
+   {
+    "text": "Is there a livelier version?",
+    "mild": false
+   },
+   {
+    "text": "Lift your voice a little!",
+    "mild": true
+   },
+   {
+    "text": "And the instructions continue on page nine.",
+    "mild": false
+   },
+   {
+    "text": "Up or down, just go somewhere!",
+    "mild": false
+   },
+   {
+    "text": "I'm awake. Just about.",
+    "mild": false
+   },
+   {
+    "text": "Sound interested in your own speech!",
+    "mild": true
+   },
+   {
+    "text": "Has the tone changed once? Anything?",
+    "mild": false
+   },
+   {
+    "text": "Drone, drone, drone.",
+    "mild": false
+   },
+   {
+    "text": "More spark!",
+    "mild": false
+   },
+   {
+    "text": "Careful, that nearly had expression in it.",
+    "mild": false
+   },
+   {
+    "text": "A shopping list has more drama.",
+    "mild": false
+   },
+   {
+    "text": "Vary it! Loud bits, soft bits!",
+    "mild": true
+   },
+   {
+    "text": "Lovely and soothing. Too soothing.",
+    "mild": false
+   },
+   {
+    "text": "I'm reading the fire exit sign for fun.",
+    "mild": false
+   },
+   {
+    "text": "Still the same hum.",
+    "mild": false
+   },
+   {
+    "text": "Where's the excitement?",
+    "mild": true
+   },
+   {
+    "text": "Announcement voice. All the way through.",
+    "mild": false
+   },
+   {
+    "text": "Even the microphone is nodding off.",
+    "mild": false
+   },
+   {
+    "text": "Come on, some oomph!",
+    "mild": false
+   },
+   {
+    "text": "Flat road, no scenery, no end.",
+    "mild": false
+   }
+  ],
+  "mumble": [
+   {
+    "text": "Enunciate!",
+    "mild": true
+   },
+   {
+    "text": "What was that?",
+    "mild": true
+   },
+   {
+    "text": "Stop mumbling!",
+    "mild": false
+   },
+   {
+    "text": "Words, please!",
+    "mild": true
+   },
+   {
+    "text": "Say again?",
+    "mild": true
+   },
+   {
+    "text": "Clearly this time!",
+    "mild": true
+   },
+   {
+    "text": "Sorry, in words this time?",
+    "mild": true
+   },
+   {
+    "text": "Was that one word or six?",
+    "mild": true
+   },
+   {
+    "text": "Clearer, please!",
+    "mild": false
+   },
+   {
+    "text": "It's all running together!",
+    "mild": false
+   },
+   {
+    "text": "Open it up! We can't follow!",
+    "mild": true
+   },
+   {
+    "text": "I understood the pauses. Only the pauses.",
+    "mild": false
+   },
+   {
+    "text": "Did you get that? Me neither.",
+    "mild": false
+   },
+   {
+    "text": "One clear sentence, that's all we ask!",
+    "mild": true
+   },
+   {
+    "text": "Rhubarb, rhubarb, rhubarb. That's all I got.",
+    "mild": false
+   },
+   {
+    "text": "Sharper words, please!",
+    "mild": false
+   },
+   {
+    "text": "Sorry, that sentence came out scrambled.",
+    "mild": true
+   },
+   {
+    "text": "Half the words went missing!",
+    "mild": false
+   },
+   {
+    "text": "Finish your words!",
+    "mild": true
+   },
+   {
+    "text": "Lovely murmur. What did it say?",
+    "mild": false
+   },
+   {
+    "text": "I think that was a sentence.",
+    "mild": false
+   },
+   {
+    "text": "Lift your head and say it!",
+    "mild": true
+   },
+   {
+    "text": "Could you blur that a bit more?",
+    "mild": false
+   },
+   {
+    "text": "Land the hard sounds!",
+    "mild": false
+   },
+   {
+    "text": "Hang on, which word was that?",
+    "mild": true
+   },
+   {
+    "text": "That was a noise, not a word!",
+    "mild": false
+   },
+   {
+    "text": "The ends of your words keep vanishing!",
+    "mild": true
+   },
+   {
+    "text": "Clear as fog, that.",
+    "mild": false
+   },
+   {
+    "text": "Was that the main point? I missed it.",
+    "mild": false
+   },
+   {
+    "text": "Loud and clear, please! Both!",
+    "mild": true
+   },
+   {
+    "text": "Try it with your lips moving!",
+    "mild": false
+   },
+   {
+    "text": "Spell it out for us!",
+    "mild": false
+   },
+   {
+    "text": "Did anyone catch that last bit?",
+    "mild": true
+   },
+   {
+    "text": "Stop talking into your notes!",
+    "mild": false
+   },
+   {
+    "text": "Nice and distinct, please!",
+    "mild": true
+   },
+   {
+    "text": "That one stayed behind your teeth.",
+    "mild": false
+   },
+   {
+    "text": "Not a clue what that was.",
+    "mild": false
+   },
+   {
+    "text": "Give each word a turn!",
+    "mild": true
+   },
+   {
+    "text": "One long word. Very efficient.",
+    "mild": false
+   },
+   {
+    "text": "Unmuddle it!",
+    "mild": false
+   },
+   {
+    "text": "Once more, clearly, for the back row?",
+    "mild": true
+   }
+  ],
+  "approve": [
+   {
+    "text": "Oh, nice.",
+    "mild": false
+   },
+   {
+    "text": "Good point.",
+    "mild": false
+   },
+   {
+    "text": "Yes! That's it!",
+    "mild": false
+   },
+   {
+    "text": "Now that's better.",
+    "mild": false
+   },
+   {
+    "text": "Go on, go on.",
+    "mild": false
+   },
+   {
+    "text": "Hear, hear.",
+    "mild": false
+   },
+   {
+    "text": "Yes! More of that!",
+    "mild": false
+   },
+   {
+    "text": "Lovely. Really lovely.",
+    "mild": false
+   },
+   {
+    "text": "Ooh, good line.",
+    "mild": false
+   },
+   {
+    "text": "Well said!",
+    "mild": false
+   },
+   {
+    "text": "Exactly right.",
+    "mild": false
+   },
+   {
+    "text": "This one's good, isn't it?",
+    "mild": false
+   },
+   {
+    "text": "Keep going, you've got us.",
+    "mild": false
+   },
+   {
+    "text": "Now we're talking.",
+    "mild": false
+   },
+   {
+    "text": "Bravo! Bravo!",
+    "mild": false
+   },
+   {
+    "text": "Mm. Makes sense.",
+    "mild": false
+   },
+   {
+    "text": "Clear as day. Thank you.",
+    "mild": false
+   },
+   {
+    "text": "Oh, that's rather good.",
+    "mild": false
+   },
+   {
+    "text": "That's the way. Nice and steady.",
+    "mild": false
+   },
+   {
+    "text": "Ha! Good one!",
+    "mild": false
+   },
+   {
+    "text": "Couldn't agree more.",
+    "mild": false
+   },
+   {
+    "text": "Great pace. Easy to follow.",
+    "mild": false
+   },
+   {
+    "text": "Woo! Keep it coming!",
+    "mild": false
+   },
+   {
+    "text": "You've got a lovely rhythm going.",
+    "mild": false
+   },
+   {
+    "text": "I'm writing that one down.",
+    "mild": false
+   },
+   {
+    "text": "Spot on.",
+    "mild": false
+   },
+   {
+    "text": "You're flying now!",
+    "mild": false
+   },
+   {
+    "text": "Yes, yes, yes!",
+    "mild": false
+   },
+   {
+    "text": "True. Very true.",
+    "mild": false
+   },
+   {
+    "text": "I heard every word. Perfect.",
+    "mild": false
+   },
+   {
+    "text": "That's how it's done!",
+    "mild": false
+   },
+   {
+    "text": "Confident. I like it.",
+    "mild": false
+   },
+   {
+    "text": "Right. Absolutely right.",
+    "mild": false
+   },
+   {
+    "text": "Wow, strong finish to that bit.",
+    "mild": false
+   },
+   {
+    "text": "Don't stop, this is great!",
+    "mild": false
+   },
+   {
+    "text": "Nicely put, that.",
+    "mild": false
+   },
+   {
+    "text": "Told you this would be good.",
+    "mild": false
+   },
+   {
+    "text": "We've got a real speaker here!",
+    "mild": false
+   },
+   {
+    "text": "Great energy. Keep it there.",
+    "mild": false
+   },
+   {
+    "text": "Great point, well made.",
+    "mild": false
+   },
+   {
+    "text": "More! More!",
+    "mild": false
+   }
+  ]
+ }
+}

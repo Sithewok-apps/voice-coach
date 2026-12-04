@@ -1,0 +1,1092 @@
+{
+ "people": [
+  {
+   "id": "eye-roller-1",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-2",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-3",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-4",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-5",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-6",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "eye-roller-15",
+   "role": "eye-roller",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "hostilia",
+   "role": "villain",
+   "reactions": [
+    "delight",
+    "idle",
+    "smirk",
+    "sour",
+    "watch"
+   ],
+   "name": "Hostilia",
+   "trigger": [
+    "slow",
+    "fillers"
+   ],
+   "reverse": true,
+   "hostile": [
+    "smirk",
+    "delight"
+   ],
+   "reason": "Enjoys every stumble and every freeze.",
+   "beaten": "sour"
+  },
+  {
+   "id": "interrupter-1",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-2",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-3",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-4",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-5",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-6",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-13",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "interrupter-15",
+   "role": "interrupter",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-1",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-2",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-3",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-4",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-5",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-6",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-7",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "latecomer-15",
+   "role": "latecomer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-1",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-2",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-3",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-4",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-5",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-6",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "nodder-16",
+   "role": "nodder",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-1",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-2",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-3",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-4",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-5",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "note-taker-6",
+   "role": "note-taker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-1",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-2",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-3",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-4",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-5",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-6",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "phone-checker-12",
+   "role": "phone-checker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-1",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-2",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-3",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-4",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-5",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "poker-face-6",
+   "role": "poker-face",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-1",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "displeased",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-2",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-3",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-4",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-5",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "snacker-6",
+   "role": "snacker",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "villain-2",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "idle",
+    "peer",
+    "sigh",
+    "wince"
+   ],
+   "name": "The Academic",
+   "trigger": [
+    "fillers"
+   ],
+   "reverse": false,
+   "hostile": [
+    "peer",
+    "sigh",
+    "wince"
+   ],
+   "reason": "Winces at filler words.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-3",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "film",
+    "idle",
+    "smirk",
+    "whisper"
+   ],
+   "name": "The Creative",
+   "trigger": [
+    "flat"
+   ],
+   "reverse": false,
+   "hostile": [
+    "film",
+    "smirk",
+    "whisper"
+   ],
+   "reason": "Bored by a flat, even voice.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-4",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "comeon",
+    "drum",
+    "idle",
+    "watch"
+   ],
+   "name": "The Coach",
+   "trigger": [
+    "slow"
+   ],
+   "reverse": false,
+   "hostile": [
+    "comeon",
+    "drum",
+    "watch"
+   ],
+   "reason": "No patience for long pauses or a slow pace.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-5",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "idle",
+    "ohdear",
+    "pity",
+    "wince"
+   ],
+   "name": "The Grandmother",
+   "trigger": [
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "ohdear",
+    "pity",
+    "wince"
+   ],
+   "reason": "Pities a quiet voice.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-6",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "distracted",
+    "fake",
+    "idle",
+    "sigh"
+   ],
+   "name": "The Founder",
+   "trigger": [
+    "fast"
+   ],
+   "reverse": false,
+   "hostile": [
+    "distracted",
+    "fake",
+    "sigh"
+   ],
+   "reason": "Switches off when you rush.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-7",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "brow",
+    "eyeroll",
+    "idle",
+    "sarcnod"
+   ],
+   "name": "The Student",
+   "trigger": [
+    "fillers",
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "brow",
+    "eyeroll",
+    "sarcnod"
+   ],
+   "reason": "Doubts anyone who sounds unsure.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-8",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "cutin",
+    "idle",
+    "lean",
+    "sigh"
+   ],
+   "name": "The Neighbour",
+   "trigger": [
+    "slow"
+   ],
+   "reverse": false,
+   "hostile": [
+    "cutin",
+    "lean",
+    "sigh"
+   ],
+   "reason": "Wants to cut in at any pause.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-9",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "idle",
+    "rehearse",
+    "shake",
+    "smug"
+   ],
+   "name": "The Rival",
+   "trigger": [
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "rehearse",
+    "shake",
+    "smug"
+   ],
+   "reason": "Pounces on low energy.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-10",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "frown",
+    "idle",
+    "stare",
+    "write"
+   ],
+   "name": "The Judge",
+   "trigger": [
+    "quiet",
+    "slow",
+    "fast",
+    "fillers",
+    "flat"
+   ],
+   "reverse": false,
+   "hostile": [
+    "frown",
+    "stare",
+    "write"
+   ],
+   "reason": "Marks down any dip at all.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-11",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "ear",
+    "idle",
+    "shake",
+    "tap"
+   ],
+   "name": "The Old Teacher",
+   "trigger": [
+    "quiet",
+    "fillers"
+   ],
+   "reverse": false,
+   "hostile": [
+    "ear",
+    "shake",
+    "tap"
+   ],
+   "reason": "Can't abide mumbling.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-12",
+   "role": "villain",
+   "reactions": [
+    "away",
+    "beaten",
+    "blink",
+    "clap",
+    "idle"
+   ],
+   "name": "The Cynic",
+   "trigger": [
+    "fast",
+    "swings"
+   ],
+   "reverse": false,
+   "hostile": [
+    "away",
+    "blink",
+    "clap"
+   ],
+   "reason": "Distrusts over-acting.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-13",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "clap",
+    "idle",
+    "jeer",
+    "laugh"
+   ],
+   "name": "The Heckler",
+   "trigger": [
+    "quiet",
+    "slow",
+    "fast",
+    "fillers",
+    "flat"
+   ],
+   "reverse": false,
+   "hostile": [
+    "clap",
+    "jeer",
+    "laugh"
+   ],
+   "reason": "Jeers at any slip.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-14",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "idle",
+    "lean",
+    "peer",
+    "shake"
+   ],
+   "name": "The Outlaw",
+   "trigger": [
+    "quiet",
+    "slow",
+    "fast",
+    "fillers",
+    "flat"
+   ],
+   "reverse": false,
+   "hostile": [
+    "lean",
+    "peer",
+    "shake"
+   ],
+   "reason": "Unimpressed by any slip.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-15",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "disgust",
+    "gasp",
+    "idle",
+    "shake"
+   ],
+   "name": "The Easily Shocked",
+   "trigger": [
+    "fillers"
+   ],
+   "reverse": false,
+   "hostile": [
+    "disgust",
+    "gasp",
+    "shake"
+   ],
+   "reason": "Waits to be let down by a filler.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-16",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "brow",
+    "eyeroll",
+    "idle",
+    "sarcnod"
+   ],
+   "name": "The Sceptic",
+   "trigger": [
+    "fillers",
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "brow",
+    "eyeroll",
+    "sarcnod"
+   ],
+   "reason": "Doubts anyone who sounds unsure.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-19",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "idle",
+    "rehearse",
+    "shake",
+    "smug"
+   ],
+   "name": "The Old Rival",
+   "trigger": [
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "rehearse",
+    "shake",
+    "smug"
+   ],
+   "reason": "Pounces on low energy.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "whisperer-1",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-2",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-3",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-4",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-5",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-6",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "whisperer-7",
+   "role": "whisperer",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-1",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-2",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-3",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-4",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-5",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  },
+  {
+   "id": "yawner-6",
+   "role": "yawner",
+   "reactions": [
+    "bored",
+    "idle",
+    "pleased",
+    "signature"
+   ]
+  }
+ ]
+}
