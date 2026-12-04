@@ -314,3 +314,43 @@ Sixteen types. Very rare rules are checked first, then rare, then common; first 
 3. `Voice/PitchTracker.swift`, `Envelope.swift` — index bounds in the unsafe-buffer loops.
 4. Memberwise initialisers of views used across files (private wrapped properties with defaults are fine; a plain `private var x = …` would make the initialiser private — none found).
 5. Copy: `AppConfig.swift`, `Tips.swift`, `Plan.swift`, `APP_STORE.md` for claims (no "deeper voice", no medical claims, no fake urgency).
+
+## The Room, pinned recording layout, several goals (2026-12-04; NOT compiled, NOT run)
+
+Written in the cloud container with no Swift compiler. Nothing below has been compiled or run.
+
+### What was built
+- **The Room** (new stake: Off / Friendly / Hostile). A 3 by 4 wall of muted looping video tiles in place of the ribbons while a take is recorded, a one-or-two-line simulated chat under it, and a "The Room" card on the result. Hostile rooms add 1 to 6 villains (weights 45/35/10/5/3/2). The Room replaces the Mirror when both are on.
+- **Pinned recording layout** (the Mirror bug): `RecordPanel(pinned: true)` keeps the top panel (ribbons, mirror or wall) at the top and the control with its caption at the bottom; only the text scrolls. The Mirror is now up to square, capped at 40% of the panel height, and holds that height before the take so the text does not jump. Used by the Stage take flow and the Library piece page. Drills keep the old stacked panel.
+- **Several goals** in onboarding: `QuizQuestion.allowsMultiple` (first question only), a "Next" button on that page, answers joined with a newline in the same `[String: String]` dictionary (`QuizQuestion.choices(in:)` splits them), summary reads "Your goals: a, b and c". Curly quotes on “um”s and “like”s; "a score from 0 to 100".
+
+### Files
+- New: `VoiceCoach/Room/RoomModels.swift` (mode, problems, cast, clip lookup, report), `RoomSignals.swift` (thresholds + live signals, pure), `RoomDirector.swift` (casting + reactions, pure), `RoomChat.swift` (chat lines + handles, pure), `RoomPlayback.swift` (AVQueuePlayer per tile, `RoomModel`), `RoomViews.swift` (wall, chat strip, stake row, result card); `scripts/make_room_manifest.py`; `VoiceCoach/Content/room.json`, `room-chat.json` (both generated); `VoiceCoach/RoomClips/README.txt`.
+- Changed: `Screens/RecordPanel.swift`, `Screens/CheckFlowView.swift`, `Library/PieceView.swift` (PieceRecordPage), `Screens/ResultView.swift`, `Screens/StakesViews.swift`, `Pressure/Stakes.swift`, `Voice/Recorder.swift` (`liveWords`), `Voice/SpeechSession.swift` (`latestWords`), `AppConfig.swift`, `Chassis/OnboardingView.swift`, `project.yml`.
+
+### Live signals: what exists while recording
+- Level (0...1, about 20 readings a second) and elapsed time: already published by `Recorder`.
+- Words: `SpeechSession` already kept the latest partial transcript under its lock; `latestWords` now exposes it and `Recorder.liveWords` hands it on (nil with no recogniser). Partial results' word TIMINGS are not trusted: pace and fillers come from how the word COUNT and filler COUNT grow between once-a-second readings. Filler words printed in the text being read are not counted.
+- Not available live: pitch (so "flat" is loudness spread only) and mumbling (the "mumble" chat lines are bundled but never shown).
+- Without speech recognition: only quiet, long pause, flat and swings can fire; the result card says so.
+
+### Thresholds (all in `RoomTuning`, `RoomDirector` and `RoomChat`; ALL UNTUNED GUESSES)
+speaking level 0.30; quiet = mean speaking level under 0.48 over 4 s; flat = spread under 0.06 over 6 s; swings = spread over 0.20; long pause 2 s; pace over 6 s, slow under 95 wpm, fast over 190 wpm; fillers = 2 in 8 s; 3 s grace at the start; "going well" after 5 clean seconds; villains give in after 8; next clip chosen 1 s before the current one ends; each person needs a problem to last 0 to 3 s (0 to 1.5 for quick roles and villains) before noticing; chat every 3 to 5 s (hostile) or 6 to 10 s (friendly, mild lines and approval only).
+
+### Assumptions
+- Clips arrive as a folder reference `VoiceCoach/RoomClips` (`type: folder` in `project.yml`, excluded from the main source group). XcodeGen's handling of the two exclude patterns and the folder entry is unverified. Until the clips are added, `RoomLibrary.isAvailable` is false: the stake is not offered and a saved room is read as Off. The placeholder README.txt is copied into the bundle's RoomClips folder (a few hundred bytes).
+- At least 12 ordinary people with an idle clip must be present, or The Room is treated as missing.
+- Villain names other than Hostilia ("The Academic", "The Judge" ...) and the one-line reasons are MY PLACEHOLDERS in `scripts/make_room_manifest.py`; the owner has not named villains 2 to 19. `villain-16` and `villain-19` are assumed to be alternates of 7 and 9 (same clip names), so only one of each pair is cast. Ordinary ids 12 to 16 may be older versions of other people; the mapping is not known, so a room could show both.
+- "Mild" chat lines for friendly rooms are chosen by delivery tag (calling out, pleading, calming, confused). Nobody has read the 293 lines for tone in a chat setting.
+- Villain 12 ("over-acting") uses fast pace or very large loudness swings; "swings" is a sixth internal problem that only he minds.
+- "Ended pleased/bored" on the card = an ordinary person's last non-idle reaction. "Won over" = the beaten clip played and nothing set the villain off after it.
+- The Room's report is for the take on screen only. Nothing new is saved in history (`TakeExtras` untouched).
+- The Room only works in a pinned panel (take flow and Library pieces), not in drills.
+
+### Never run / risks
+- Twelve AVQueuePlayers decoding HEVC at once while AVAudioEngine records: untested for dropped frames, heat, or any effect on the recording. Players are muted, never set or activate an audio session, and `allowsExternalPlayback` is off; whether AVPlayer leaves the `.record` session alone in practice needs a device.
+- Seamless joins between queued clips, the 1 s lead for queuing, and resuming after the app returns from the background are unverified.
+- Space: with the wall on, the text to read gets what is left (a few lines on a 6.1-inch phone; very little on an iPhone SE, where the wall shrinks). The control sits beside its caption in room mode to save height. Needs the owner's eye.
+- The pinned layout changes every take screen, room or not: check ordinary takes, One Take countdown, Surprise Topic auto-start, curveball cards and large Dynamic Type sizes.
+- Reduce Motion is not consulted for the wall (it is opt-in). VoiceOver: the wall is one labelled element; the chat is hidden from VoiceOver so it is not read over the take.
+- Pure types (`RoomSignals`, `RoomDirector`, `RoomChat`) take an injected random generator and are testable, but the project has no test target, so there are no tests.

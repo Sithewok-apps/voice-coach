@@ -85,6 +85,9 @@ struct RoomSignals: Equatable, Sendable {
     private var lastSpeech: Double = 0
     private var lastProblem: Double = 0
 
+    /// A take that has just begun: nothing heard, nothing wrong.
+    init() {}
+
     /// 0...1: how settled the take is. 1 after a few seconds with no problem.
     var goingWell: Double {
         min(1, max(0, cleanSeconds / RoomTuning.wellSeconds))

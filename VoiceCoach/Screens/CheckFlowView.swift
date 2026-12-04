@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Recording a take: choose what to say (or take a piece from the Library), record, wait for the
 /// analysis, see the print. The stakes, when any are on, add the Surprise Topic preparation
-/// countdown, the One Take lock, curveball cards and the Mirror.
+/// countdown, the One Take lock, curveball cards, the Mirror and The Room.
 @MainActor
 struct CheckFlowView: View {
     enum Mode: String, CaseIterable, Identifiable {
@@ -41,6 +41,8 @@ struct CheckFlowView: View {
     @State private var takeLocked = false
     /// Surprise Topic: recording starts by itself when the record page appears.
     @State private var autoStarts = false
+    /// How The Room stood at the end of the take on screen. Not saved with the take.
+    @State private var roomReport: RoomReport?
 
     private var palette: Palette { Theme.nerve }
 
@@ -71,7 +73,10 @@ struct CheckFlowView: View {
     /// Surprise Topic (step up again for a new one).
     private var again: (() -> Void)? {
         if stakes.oneTake || isSurprise { return nil }
-        return { stage = .record }
+        return {
+            roomReport = nil
+            stage = .record
+        }
     }
 
     /// One Take has no way out between the start of the take and its result.
@@ -98,7 +103,7 @@ struct CheckFlowView: View {
                     }
                 case .record:
                     if let piece {
-                        PieceRecordPage(piece: piece, label: takeLabel, desk: desk, onLockChange: { takeLocked = $0 }) { recording in handle(recording) }
+                        PieceRecordPage(piece: piece, label: takeLabel, desk: desk, onLockChange: { takeLocked = $0 }, onRoomReport: { roomReport = $0 }) { recording in handle(recording) }
                     } else {
                         recordPage
                     }
@@ -117,6 +122,7 @@ struct CheckFlowView: View {
                         number: history.entries.count,
                         date: takenAt,
                         extras: extras,
+                        room: roomReport,
                         onAgain: again,
                         onPractise: {
                             dismiss()
@@ -150,39 +156,46 @@ struct CheckFlowView: View {
             autoStart: autoStarts,
             locked: stakes.oneTake,
             curveballs: curveballs,
-            mirror: stakes.mirror
+            mirror: stakes.showsMirror,
+            room: stakes.room
         )
     }
 
+    /// The top panel and the stop control stay put; only the text to read scrolls between them.
     private var recordPage: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityLabel("What to say")
-                    .disabled(takeLocked)
-                Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")
-                    .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
-                if let summary = stakes.summary {
-                    Text(summary).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
-                }
-                RecordPanel(
-                    maxSeconds: Recorder.hardLimit,
-                    label: takeLabel,
-                    script: script,
-                    countdown: desk.countdown,
-                    autoStart: desk.autoStart,
-                    locked: desk.locked,
-                    curveballs: desk.curveballs,
-                    mirror: desk.mirror,
-                    onLockChange: { takeLocked = $0 }
-                ) { recording in handle(recording) }
-                Text("Your take is measured on this iPhone. The recording is kept on this iPhone only, so you can play it back later, and never leaves it. You can delete recordings in Settings.")
-                    .font(Theme.body(13, relativeTo: .footnote))
-                    .foregroundStyle(palette.muted)
+        VStack(alignment: .leading, spacing: 12) {
+            PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("What to say")
+                .disabled(takeLocked)
+            Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")
+                .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
+            if let summary = stakes.summary {
+                Text(summary).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
             }
-            .padding(20)
+            RecordPanel(
+                maxSeconds: Recorder.hardLimit,
+                label: takeLabel,
+                script: script,
+                countdown: desk.countdown,
+                autoStart: desk.autoStart,
+                locked: desk.locked,
+                curveballs: desk.curveballs,
+                mirror: desk.mirror,
+                room: desk.room,
+                pinned: true,
+                middle: AnyView(
+                    Text("Your take is measured on this iPhone. The recording is kept on this iPhone only, so you can play it back later, and never leaves it. You can delete recordings in Settings.")
+                        .font(Theme.body(13, relativeTo: .footnote))
+                        .foregroundStyle(palette.muted)
+                ),
+                onLockChange: { takeLocked = $0 },
+                onRoomReport: { roomReport = $0 }
+            ) { recording in handle(recording) }
         }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 12)
     }
 
     private func handle(_ recording: Recording) {
@@ -213,6 +226,7 @@ struct CheckFlowView: View {
                 stage = .result(analysis)
             case .failure(let failure):
                 takeLocked = false
+                roomReport = nil
                 if oneTake {
                     // No retake: there is nothing measurable to keep, so the flow can only close.
                     problem = failure.message + " A One Take has no second go, so there is no print to keep this time."
@@ -233,4 +247,5 @@ struct DeskSetup {
     var locked = false
     var curveballs: [CurveballMoment] = []
     var mirror = false
+    var room: RoomMode = .off
 }

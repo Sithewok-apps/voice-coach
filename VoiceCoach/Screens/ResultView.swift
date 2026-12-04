@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 /// One finished take: the glowing print, the voice type in italic serif, the scores, the Composure
-/// panel when curveballs were on, tips and sharing.
+/// panel when curveballs were on, The Room's card when a room was watching, tips and sharing.
 /// Free users see the print, the type, the total and one sub-score. The purchase unlocks the rest.
 @MainActor
 struct ResultView: View {
@@ -16,6 +16,8 @@ struct ResultView: View {
     var animated = true
     /// One Take and curveball details saved with the take. Nil when no stakes were raised.
     var extras: TakeExtras? = nil
+    /// How The Room stood at the end, for a take just recorded in one. Never saved.
+    var room: RoomReport? = nil
     /// "Record another take". Nil hides the button.
     var onAgain: (() -> Void)? = nil
     let onPractise: () -> Void
@@ -82,6 +84,9 @@ struct ResultView: View {
                 .accessibilityHint("Shows what you said with fillers, rushed stretches and pauses marked")
                 if let results = extras?.composure, !results.isEmpty {
                     ComposurePanel(results: results, unlocked: entitlements.isPro) { showPaywall = true }
+                }
+                if let room {
+                    RoomCard(report: room)
                 }
                 ResultNotes(analysis: analysis, voiceType: voiceType, visible: visible, locked: locked, tips: tips, showsGrowthTip: entitlements.isPro, palette: palette) {
                     showPaywall = true

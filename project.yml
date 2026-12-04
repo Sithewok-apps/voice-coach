@@ -18,10 +18,21 @@ targets:
     # The same rule bundles VoiceCoach/Content/collections.json and lessons.json (the Library and
     # the Lessons), which the app reads with Bundle.main.url(forResource:withExtension:).
     # The notes on where the texts came from (Content/*.md) are for the repository, not the app.
+    # The same rule bundles Content/room.json and room-chat.json (The Room's cast and chat lines,
+    # written by scripts/make_room_manifest.py).
+    # VoiceCoach/RoomClips holds The Room's video clips. It is bundled as a FOLDER (a folder
+    # reference), so the clips stay in "RoomClips/" inside the app and are found with
+    # Bundle.main.url(forResource:withExtension:subdirectory: "RoomClips"). It is excluded from
+    # the main source folder so the clips are not also copied loose into the bundle's root.
     sources:
       - path: VoiceCoach
         excludes:
           - "Content/*.md"
+          - "RoomClips"
+          - "RoomClips/**"
+      - path: VoiceCoach/RoomClips
+        type: folder
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sithewok.voicecoach

@@ -79,8 +79,18 @@ struct RecordPanel: View {
 
     /// The most of a pinned panel's height that the room's wall may take (under half the screen).
     static let roomShare: CGFloat = 0.48
+    /// What a pinned panel with a room needs for everything but the wall: the label line, the
+    /// chat, the progress line, the control, the gaps and a few lines of text.
+    static let roomChrome: CGFloat = 272
     /// The most of a pinned panel's height that the mirror may take.
     static let mirrorShare: CGFloat = 0.4
+
+    /// The width of the round control: full size among other content, a little smaller in a
+    /// pinned panel and smaller again beside a room, where the text needs the space.
+    private var controlSize: CGFloat {
+        guard pinned else { return 92 }
+        return showsRoom ? 64 : 76
+    }
 
     private var remaining: Int {
         max(0, Int((recorder.maxSeconds - recorder.elapsed).rounded(.up)))
@@ -180,8 +190,16 @@ struct RecordPanel: View {
                 }
                 .frame(maxHeight: .infinity)
                 TakeProgressLine(fraction: fraction)
-                button
-                status
+                if showsRoom {
+                    // The wall is tall, so the caption sits beside the control, not under it.
+                    HStack(spacing: 14) {
+                        status
+                        button
+                    }
+                } else {
+                    button
+                    status
+                }
                 mirrorNote
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -191,7 +209,9 @@ struct RecordPanel: View {
     /// How tall the top panel of a pinned layout is, for the space the panel has.
     private func pinnedDeskHeight(in size: CGSize) -> CGFloat {
         if showsRoom {
-            return max(0, min(RoomWall.height(forWidth: size.width), size.height * RecordPanel.roomShare))
+            // Never so tall that the text to read is squeezed out.
+            let spare = size.height - RecordPanel.roomChrome
+            return max(0, min(RoomWall.height(forWidth: size.width), size.height * RecordPanel.roomShare, spare))
         }
         if mirrorPlanned {
             // Tall enough for a whole face. Kept at this height before the take too, so the
@@ -276,13 +296,12 @@ struct RecordPanel: View {
                 if isWorking {
                     ProgressView().tint(palette.text)
                 } else if isRecording {
-                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.pink).frame(width: pinned ? 28 : 34, height: pinned ? 28 : 34)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.pink).frame(width: controlSize * 0.37, height: controlSize * 0.37)
                 } else {
-                    Circle().fill(Theme.gradient).frame(width: pinned ? 34 : 40, height: pinned ? 34 : 40)
+                    Circle().fill(Theme.gradient).frame(width: controlSize * 0.44, height: controlSize * 0.44)
                 }
             }
-            // A little smaller in a pinned panel, where the text needs the room.
-            .frame(width: pinned ? 76 : 92, height: pinned ? 76 : 92)
+            .frame(width: controlSize, height: controlSize)
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -323,6 +342,8 @@ struct RecordPanel: View {
             if mirrorPlanned { camera.start() }
         case .recording:
             UIApplication.shared.isIdleTimerDisabled = true
+            // Normally started in `.starting`; asked again here in case that step went unseen.
+            if mirrorPlanned { camera.start() }
             if showsRoom {
                 onRoomReport(nil)
                 audience.takeStarted()

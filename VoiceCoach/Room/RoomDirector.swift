@@ -62,7 +62,28 @@ struct RoomDirector {
         (count: 4, weight: 5), (count: 5, weight: 3), (count: 6, weight: 2)
     ]
     /// Villains who are the same person at another age, so only one of each group is cast.
-    static let alternates: [[String]] = [["villain-7", "villain-16"], ["villain-9", "villain-19"]]
+    static let alternates: [[String]] = [
+        ["villain-7", "villain-16"], ["villain-9", "villain-19"],
+        ["latecomer-3", "latecomer-7"], ["latecomer-5", "latecomer-15"], ["whisperer-5", "whisperer-7"],
+        ["nodder-6", "nodder-16"], ["interrupter-5", "interrupter-15"], ["interrupter-3", "interrupter-13"],
+        ["eye-roller-5", "eye-roller-15"], ["phone-checker-2", "phone-checker-12"]
+    ]
+
+    /// Drops the later member of each pair of alternates (the same person made younger and older),
+    /// so a room never shows both. Call it on an already shuffled list.
+    static func withoutAlternates(_ people: [RoomPerson]) -> [RoomPerson] {
+        var kept = people
+        for group in alternates {
+            var seen = false
+            kept.removeAll { person in
+                guard group.contains(person.id) else { return false }
+                if seen { return true }
+                seen = true
+                return false
+            }
+        }
+        return kept
+    }
 
     // MARK: Casting
 
@@ -88,22 +109,12 @@ struct RoomDirector {
         var chosen: [RoomPerson] = []
 
         if mode == .hostile {
-            var villains = people.filter { $0.isVillain }.shuffled(using: &generator)
-            // Keep one of each pair of alternates: the first after the shuffle.
-            for group in alternates {
-                var seen = false
-                villains.removeAll { villain in
-                    guard group.contains(villain.id) else { return false }
-                    if seen { return true }
-                    seen = true
-                    return false
-                }
-            }
+            let villains = withoutAlternates(people.filter { $0.isVillain }.shuffled(using: &generator))
             let wanted = villainCount(using: &generator)
             chosen.append(contentsOf: villains.prefix(wanted))
         }
 
-        let ordinary = people.filter { !$0.isVillain }
+        let ordinary = withoutAlternates(people.filter { !$0.isVillain }.shuffled(using: &generator))
         let ordinarySeats = RoomLibrary.seats - chosen.count
         var picked: [RoomPerson] = []
         // One per role first, the roles in a random order in case there are fewer seats than roles.

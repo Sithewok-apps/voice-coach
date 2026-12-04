@@ -122,8 +122,9 @@ struct PieceView: View {
     }
 }
 
-/// The recording page for a piece: the desk stays at the top while the text (or the prompt and
-/// its guidance) scrolls under it, so a long text can be read without losing the stop control.
+/// The recording page for a piece: the desk (ribbons, mirror or The Room's wall) stays at the
+/// top and the stop control at the bottom, while the text (or the prompt and its guidance)
+/// scrolls between them.
 @MainActor
 struct PieceRecordPage: View {
     let piece: Piece
@@ -132,12 +133,14 @@ struct PieceRecordPage: View {
     /// The stakes in play for the desk. All off by default.
     var desk = DeskSetup()
     var onLockChange: (Bool) -> Void = { _ in }
+    /// Told how The Room stood when the take ended.
+    var onRoomReport: (RoomReport?) -> Void = { _ in }
     let onRecording: (Recording) -> Void
 
     private var palette: Palette { Theme.nerve }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             Text(piece.kind == .read ? "Read this aloud in your normal voice" : "Answer in your own words for 20 to 30 seconds")
                 .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
             RecordPanel(
@@ -149,32 +152,38 @@ struct PieceRecordPage: View {
                 locked: desk.locked,
                 curveballs: desk.curveballs,
                 mirror: desk.mirror,
+                room: desk.room,
+                pinned: true,
+                middle: AnyView(text),
+                readText: piece.kind == .read ? piece.text : nil,
                 onLockChange: onLockChange,
+                onRoomReport: onRoomReport,
                 onRecording: onRecording
             )
-            Rule(color: palette.hairline, thickness: 1)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    Text(piece.title).capsLabel(bold: true, color: palette.soft)
-                    Text(piece.kind == .read ? piece.text : piece.prompt)
-                        .font(Theme.body(21, relativeTo: .title3))
-                        .lineSpacing(6)
-                        .foregroundStyle(palette.text)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    if piece.kind == .respond, let guidance = piece.guidance {
-                        Text(guidance)
-                            .font(Theme.body(17))
-                            .lineSpacing(4)
-                            .foregroundStyle(palette.soft)
-                    }
-                    Text("Your take is measured on this iPhone. The recording is kept on this iPhone only and never leaves it. You can delete recordings in Settings.")
-                        .font(Theme.body(13, relativeTo: .footnote))
-                        .foregroundStyle(palette.muted)
-                }
-                .padding(.bottom, 20)
-            }
         }
         .padding(.horizontal, 20)
         .padding(.top, 12)
+        .padding(.bottom, 12)
+    }
+
+    /// What scrolls between the desk and the control.
+    private var text: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(piece.title).capsLabel(bold: true, color: palette.soft)
+            Text(piece.kind == .read ? piece.text : piece.prompt)
+                .font(Theme.body(21, relativeTo: .title3))
+                .lineSpacing(6)
+                .foregroundStyle(palette.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if piece.kind == .respond, let guidance = piece.guidance {
+                Text(guidance)
+                    .font(Theme.body(17))
+                    .lineSpacing(4)
+                    .foregroundStyle(palette.soft)
+            }
+            Text("Your take is measured on this iPhone. The recording is kept on this iPhone only and never leaves it. You can delete recordings in Settings.")
+                .font(Theme.body(13, relativeTo: .footnote))
+                .foregroundStyle(palette.muted)
+        }
     }
 }
