@@ -1,0 +1,5547 @@
+[
+ {
+  "file": "hostilia-hostile1",
+  "voice": "Eleanor",
+  "text": "[amused] Oh, this is delicious. Do go on."
+ },
+ {
+  "file": "hostilia-hostile2",
+  "voice": "Eleanor",
+  "text": "[laughs softly] And there it goes."
+ },
+ {
+  "file": "hostilia-beaten",
+  "voice": "Eleanor",
+  "text": "[flat, sour] Fine. That was... adequate."
+ },
+ {
+  "file": "villain-2-hostile1",
+  "voice": "Bernard",
+  "text": "[sighs] That is not what that word means."
+ },
+ {
+  "file": "villain-2-hostile2",
+  "voice": "Bernard",
+  "text": "[dry] Fascinating. Entirely wrong, but fascinating."
+ },
+ {
+  "file": "villain-2-beaten",
+  "voice": "Bernard",
+  "text": "[grudging] Hm. A sound point, I suppose."
+ },
+ {
+  "file": "villain-3-hostile1",
+  "voice": "Kylie",
+  "text": "[mocking] Oh my god, this is so cringe."
+ },
+ {
+  "file": "villain-3-hostile2",
+  "voice": "Kylie",
+  "text": "[giggling] I'm literally filming this."
+ },
+ {
+  "file": "villain-3-beaten",
+  "voice": "Kylie",
+  "text": "[surprised] Okay, wait, that was actually good."
+ },
+ {
+  "file": "villain-4-hostile1",
+  "voice": "Clint",
+  "text": "[barking] Come on, come on, pick up the pace!"
+ },
+ {
+  "file": "villain-4-hostile2",
+  "voice": "Clint",
+  "text": "[impatient] We haven't got all day!"
+ },
+ {
+  "file": "villain-4-beaten",
+  "voice": "Clint",
+  "text": "[firm] That's it. Now you're moving."
+ },
+ {
+  "file": "villain-5-hostile1",
+  "voice": "Mabel",
+  "text": "[pitying] Oh, bless. You're doing your best, dear."
+ },
+ {
+  "file": "villain-5-hostile2",
+  "voice": "Mabel",
+  "text": "[gentle sigh] Oh dear, oh dear."
+ },
+ {
+  "file": "villain-5-beaten",
+  "voice": "Mabel",
+  "text": "[delighted] Well! Listen to you!"
+ },
+ {
+  "file": "villain-6-hostile1",
+  "voice": "Chad",
+  "text": "[distracted] Sorry, what? I was answering an email."
+ },
+ {
+  "file": "villain-6-hostile2",
+  "voice": "Chad",
+  "text": "[brisk] Can we get the short version?"
+ },
+ {
+  "file": "villain-6-beaten",
+  "voice": "Chad",
+  "text": "[interested] Okay. Now you have my attention."
+ },
+ {
+  "file": "villain-7-hostile1",
+  "voice": "Noah",
+  "text": "[skeptical] Yeah, right. Sure."
+ },
+ {
+  "file": "villain-7-hostile2",
+  "voice": "Noah",
+  "text": "[sarcastic] Wow. Totally convincing."
+ },
+ {
+  "file": "villain-7-beaten",
+  "voice": "Noah",
+  "text": "[conceding] Alright. Fair enough."
+ },
+ {
+  "file": "villain-8-hostile1",
+  "voice": "Sandra",
+  "text": "[cutting in] Ooh, can I just say something?"
+ },
+ {
+  "file": "villain-8-hostile2",
+  "voice": "Sandra",
+  "text": "[loud sigh] Are you going to finish that sentence?"
+ },
+ {
+  "file": "villain-8-beaten",
+  "voice": "Sandra",
+  "text": "[resigned] Fine, fine. Carry on."
+ },
+ {
+  "file": "villain-9-hostile1",
+  "voice": "Elliot",
+  "text": "[smug] I'd have opened stronger than that."
+ },
+ {
+  "file": "villain-9-hostile2",
+  "voice": "Elliot",
+  "text": "[under breath] Amateur hour."
+ },
+ {
+  "file": "villain-9-beaten",
+  "voice": "Elliot",
+  "text": "[quiet] Huh. Not bad."
+ },
+ {
+  "file": "villain-10-hostile1",
+  "voice": "Miriam",
+  "text": "[flat] Noted."
+ },
+ {
+  "file": "villain-10-hostile2",
+  "voice": "Miriam",
+  "text": "[cool] I'm marking that down."
+ },
+ {
+  "file": "villain-10-beaten",
+  "voice": "Miriam",
+  "text": "[even] Consistent. Good."
+ },
+ {
+  "file": "villain-11-hostile1",
+  "voice": "Martin",
+  "text": "[sharp] Enunciate! I can't make out a word."
+ },
+ {
+  "file": "villain-11-hostile2",
+  "voice": "Martin",
+  "text": "[stern] Don't mumble."
+ },
+ {
+  "file": "villain-11-beaten",
+  "voice": "Martin",
+  "text": "[satisfied] There. Clear as a bell."
+ },
+ {
+  "file": "villain-12-hostile1",
+  "voice": "Marlene",
+  "text": "[deadpan] Bravo. Very dramatic."
+ },
+ {
+  "file": "villain-12-hostile2",
+  "voice": "Marlene",
+  "text": "[dry] Seen it. A hundred times."
+ },
+ {
+  "file": "villain-12-beaten",
+  "voice": "Marlene",
+  "text": "[low] Okay. That one was real."
+ },
+ {
+  "file": "villain-13-hostile1",
+  "voice": "Rusty",
+  "text": "[laughing hard] Ha! You call that a speech?"
+ },
+ {
+  "file": "villain-13-hostile2",
+  "voice": "Rusty",
+  "text": "[jeering] Boo! Next!"
+ },
+ {
+  "file": "villain-13-beaten",
+  "voice": "Rusty",
+  "text": "[grudging] Alright, alright. Not bad, buddy."
+ },
+ {
+  "file": "villain-14-hostile1",
+  "voice": "Ragnar",
+  "text": "[low growl] You're wasting my time."
+ },
+ {
+  "file": "villain-14-hostile2",
+  "voice": "Ragnar",
+  "text": "[cold] Is that all you've got?"
+ },
+ {
+  "file": "villain-14-beaten",
+  "voice": "Ragnar",
+  "text": "[low] Hm. Respect."
+ },
+ {
+  "file": "villain-15-hostile1",
+  "voice": "Niki",
+  "text": "[gasps] Wow. Did you really just say it like that?"
+ },
+ {
+  "file": "villain-15-hostile2",
+  "voice": "Niki",
+  "text": "[disapproving] That is so not okay."
+ },
+ {
+  "file": "villain-15-beaten",
+  "voice": "Niki",
+  "text": "[reluctant] Fine. That was... well put."
+ },
+ {
+  "file": "villain-16-hostile1",
+  "voice": "Arjun",
+  "text": "[skeptical] I don't buy it."
+ },
+ {
+  "file": "villain-16-hostile2",
+  "voice": "Arjun",
+  "text": "[sarcastic] Oh, sure, that'll happen."
+ },
+ {
+  "file": "villain-16-beaten",
+  "voice": "Arjun",
+  "text": "[conceding] Okay, you've convinced me."
+ },
+ {
+  "file": "villain-19-hostile1",
+  "voice": "James",
+  "text": "[smug] My version's better."
+ },
+ {
+  "file": "villain-19-hostile2",
+  "voice": "James",
+  "text": "[dismissive] Rookie mistake."
+ },
+ {
+  "file": "villain-19-beaten",
+  "voice": "James",
+  "text": "[quiet] Alright. That landed."
+ },
+ {
+  "file": "crowd-quiet-1",
+  "voice": "Mark",
+  "text": "[shouting] Speak up!"
+ },
+ {
+  "file": "crowd-quiet-2",
+  "voice": "Maya",
+  "text": "[shouting] We can't hear you at the back!"
+ },
+ {
+  "file": "crowd-quiet-3",
+  "voice": "Billy",
+  "text": "[shouting] Louder!"
+ },
+ {
+  "file": "crowd-quiet-4",
+  "voice": "Lara",
+  "text": "[calling out] Is the microphone on?"
+ },
+ {
+  "file": "crowd-quiet-5",
+  "voice": "Frank",
+  "text": "[calling out] What did you say?"
+ },
+ {
+  "file": "crowd-quiet-6",
+  "voice": "Paula",
+  "text": "[shouting] Can't hear a thing!"
+ },
+ {
+  "file": "crowd-slow-1",
+  "voice": "Kirk",
+  "text": "[impatient] Get on with it!"
+ },
+ {
+  "file": "crowd-slow-2",
+  "voice": "Katie",
+  "text": "[bored] Any day now."
+ },
+ {
+  "file": "crowd-slow-3",
+  "voice": "Malachi",
+  "text": "[calling out] Hello? Still there?"
+ },
+ {
+  "file": "crowd-slow-4",
+  "voice": "Lisa",
+  "text": "[flat] We're waiting."
+ },
+ {
+  "file": "crowd-slow-5",
+  "voice": "Jack",
+  "text": "[mocking] Did you forget the next bit?"
+ },
+ {
+  "file": "crowd-slow-6",
+  "voice": "Claudia",
+  "text": "[sing-song] Tick tock."
+ },
+ {
+  "file": "crowd-fast-1",
+  "voice": "Vincent",
+  "text": "[calling out] Slow down!"
+ },
+ {
+  "file": "crowd-fast-2",
+  "voice": "Maggie",
+  "text": "[alarmed] Whoa, breathe!"
+ },
+ {
+  "file": "crowd-fast-3",
+  "voice": "Kendrick",
+  "text": "[calling out] What's the rush?"
+ },
+ {
+  "file": "crowd-fast-4",
+  "voice": "Ella",
+  "text": "[calling out] Too fast! Start again!"
+ },
+ {
+  "file": "crowd-fast-5",
+  "voice": "Brodie",
+  "text": "[calling out] Take a breath!"
+ },
+ {
+  "file": "crowd-fast-6",
+  "voice": "Rina",
+  "text": "[calming] Easy, easy!"
+ },
+ {
+  "file": "crowd-fillers-1",
+  "voice": "Elias",
+  "text": "[mocking] Um, um, um!"
+ },
+ {
+  "file": "crowd-fillers-2",
+  "voice": "Mariah",
+  "text": "[dry] That's a lot of ums."
+ },
+ {
+  "file": "crowd-fillers-3",
+  "voice": "Serene",
+  "text": "[mocking] Do you know what comes next?"
+ },
+ {
+  "file": "crowd-fillers-4",
+  "voice": "Leslie",
+  "text": "[mocking] Like, like, like."
+ },
+ {
+  "file": "crowd-fillers-5",
+  "voice": "Myrna",
+  "text": "[impatient] Spit it out!"
+ },
+ {
+  "file": "crowd-fillers-6",
+  "voice": "Mark",
+  "text": "[impatient] Just say it!"
+ },
+ {
+  "file": "crowd-flat-1",
+  "voice": "Maya",
+  "text": "[shouting] Boring!"
+ },
+ {
+  "file": "crowd-flat-2",
+  "voice": "Billy",
+  "text": "[bored] Wake me when it's over."
+ },
+ {
+  "file": "crowd-flat-3",
+  "voice": "Lara",
+  "text": "[yawns loudly] Sorry. Carry on."
+ },
+ {
+  "file": "crowd-flat-4",
+  "voice": "Frank",
+  "text": "[calling out] Put some life in it!"
+ },
+ {
+  "file": "crowd-flat-5",
+  "voice": "Paula",
+  "text": "[mocking] Are you reading the phone book?"
+ },
+ {
+  "file": "crowd-flat-6",
+  "voice": "Kirk",
+  "text": "[groaning] Ugh. So dull."
+ },
+ {
+  "file": "crowd-mumble-1",
+  "voice": "Katie",
+  "text": "[calling out] Enunciate!"
+ },
+ {
+  "file": "crowd-mumble-2",
+  "voice": "Malachi",
+  "text": "[calling out] What was that?"
+ },
+ {
+  "file": "crowd-mumble-3",
+  "voice": "Lisa",
+  "text": "[annoyed] Stop mumbling!"
+ },
+ {
+  "file": "crowd-mumble-4",
+  "voice": "Jack",
+  "text": "[calling out] Words, please!"
+ },
+ {
+  "file": "crowd-mumble-5",
+  "voice": "Claudia",
+  "text": "[calling out] Say again?"
+ },
+ {
+  "file": "crowd-mumble-6",
+  "voice": "Vincent",
+  "text": "[calling out] Clearly this time!"
+ },
+ {
+  "file": "crowd-murmur-1",
+  "voice": "Maggie",
+  "text": "[coughs loudly]"
+ },
+ {
+  "file": "crowd-murmur-2",
+  "voice": "Kendrick",
+  "text": "[clears throat loudly]"
+ },
+ {
+  "file": "crowd-murmur-3",
+  "voice": "Ella",
+  "text": "[whispering] How long is this going to be?"
+ },
+ {
+  "file": "crowd-murmur-4",
+  "voice": "Brodie",
+  "text": "[whispering] Is it nearly over?"
+ },
+ {
+  "file": "crowd-murmur-5",
+  "voice": "Rina",
+  "text": "[heavy sigh]"
+ },
+ {
+  "file": "crowd-murmur-6",
+  "voice": "Elias",
+  "text": "[stifled laugh]"
+ },
+ {
+  "file": "crowd-approve-1",
+  "voice": "Mariah",
+  "text": "[pleased] Oh, nice."
+ },
+ {
+  "file": "crowd-approve-2",
+  "voice": "Serene",
+  "text": "[nodding] Good point."
+ },
+ {
+  "file": "crowd-approve-3",
+  "voice": "Leslie",
+  "text": "[cheering] Yes! That's it!"
+ },
+ {
+  "file": "crowd-approve-4",
+  "voice": "Myrna",
+  "text": "[warm] Now that's better."
+ },
+ {
+  "file": "crowd-approve-5",
+  "voice": "Mark",
+  "text": "[encouraging] Go on, go on."
+ },
+ {
+  "file": "crowd-approve-6",
+  "voice": "Maya",
+  "text": "[agreeing] Hear, hear."
+ },
+ {
+  "file": "hostilia-hostile3",
+  "voice": "Eleanor",
+  "text": "[delighted] Oh no. Oh, that was a stumble, wasn't it?"
+ },
+ {
+  "file": "hostilia-hostile4",
+  "voice": "Eleanor",
+  "text": "[purring] Take your time. I'm enjoying this."
+ },
+ {
+  "file": "hostilia-hostile5",
+  "voice": "Eleanor",
+  "text": "[laughs] Lost your place? How lovely."
+ },
+ {
+  "file": "hostilia-hostile6",
+  "voice": "Eleanor",
+  "text": "[mock sympathy] Nerves? Poor thing. Keep going."
+ },
+ {
+  "file": "hostilia-hostile7",
+  "voice": "Eleanor",
+  "text": "[amused] I could watch this all day."
+ },
+ {
+  "file": "hostilia-hostile8",
+  "voice": "Eleanor",
+  "text": "[sweetly] Was that supposed to happen?"
+ },
+ {
+  "file": "hostilia-hostile9",
+  "voice": "Eleanor",
+  "text": "[soft laugh] There's the wobble. I was waiting for it."
+ },
+ {
+  "file": "hostilia-beaten2",
+  "voice": "Eleanor",
+  "text": "[bored] Oh. You've stopped being entertaining."
+ },
+ {
+  "file": "hostilia-beaten3",
+  "voice": "Eleanor",
+  "text": "[clipped] Well. That's annoying. You were good."
+ },
+ {
+  "file": "villain-2-hostile3",
+  "voice": "Bernard",
+  "text": "[wearily] Could we have a point, at some stage?"
+ },
+ {
+  "file": "villain-2-hostile4",
+  "voice": "Bernard",
+  "text": "[dry] 'Um' is not a citation."
+ },
+ {
+  "file": "villain-2-hostile5",
+  "voice": "Bernard",
+  "text": "[sighs] You've said that already. Twice."
+ },
+ {
+  "file": "villain-2-hostile6",
+  "voice": "Bernard",
+  "text": "[sharp] Precision, please. Precision."
+ },
+ {
+  "file": "villain-2-hostile7",
+  "voice": "Bernard",
+  "text": "[muttering] I have marked first-years who argued this better."
+ },
+ {
+  "file": "villain-2-hostile8",
+  "voice": "Bernard",
+  "text": "[dry] Do continue. I am taking notes on what not to do."
+ },
+ {
+  "file": "villain-2-hostile9",
+  "voice": "Bernard",
+  "text": "[pained] That sentence had no verb."
+ },
+ {
+  "file": "villain-2-beaten2",
+  "voice": "Bernard",
+  "text": "[grudging] Hm. That was properly structured."
+ },
+ {
+  "file": "villain-2-beaten3",
+  "voice": "Bernard",
+  "text": "[surprised] Well argued. I withdraw my eyebrow."
+ },
+ {
+  "file": "villain-3-hostile3",
+  "voice": "Kylie",
+  "text": "[mocking] Ew. Did you hear yourself?"
+ },
+ {
+  "file": "villain-3-hostile4",
+  "voice": "Kylie",
+  "text": "[laughing] No, stop, I can't."
+ },
+ {
+  "file": "villain-3-hostile5",
+  "voice": "Kylie",
+  "text": "[bored] This is giving nothing."
+ },
+ {
+  "file": "villain-3-hostile6",
+  "voice": "Kylie",
+  "text": "[whispering loudly] Is this for real?"
+ },
+ {
+  "file": "villain-3-hostile7",
+  "voice": "Kylie",
+  "text": "[mocking] Wow. So inspiring. Not."
+ },
+ {
+  "file": "villain-3-hostile8",
+  "voice": "Kylie",
+  "text": "[flat] I'm so bored I might actually study."
+ },
+ {
+  "file": "villain-3-hostile9",
+  "voice": "Kylie",
+  "text": "[giggling] This is going in the group chat."
+ },
+ {
+  "file": "villain-3-beaten2",
+  "voice": "Kylie",
+  "text": "[reluctant] Okay, fine, that kind of slapped."
+ },
+ {
+  "file": "villain-3-beaten3",
+  "voice": "Kylie",
+  "text": "[surprised] Wait. I'm actually listening. Weird."
+ },
+ {
+  "file": "villain-4-hostile3",
+  "voice": "Clint",
+  "text": "[barking] Move it! You're dragging!"
+ },
+ {
+  "file": "villain-4-hostile4",
+  "voice": "Clint",
+  "text": "[sharp] Don't stop! Why did you stop?"
+ },
+ {
+  "file": "villain-4-hostile5",
+  "voice": "Clint",
+  "text": "[impatient] Tempo! Tempo! Tempo!"
+ },
+ {
+  "file": "villain-4-hostile6",
+  "voice": "Clint",
+  "text": "[barking] I've seen faster traffic jams!"
+ },
+ {
+  "file": "villain-4-hostile7",
+  "voice": "Clint",
+  "text": "[clapping hands] Let's go, let's go, let's go!"
+ },
+ {
+  "file": "villain-4-hostile8",
+  "voice": "Clint",
+  "text": "[sharp] Dead air! Fill it!"
+ },
+ {
+  "file": "villain-4-hostile9",
+  "voice": "Clint",
+  "text": "[growling] You're losing them. Push!"
+ },
+ {
+  "file": "villain-4-beaten2",
+  "voice": "Clint",
+  "text": "[firm] Good. Hold that pace."
+ },
+ {
+  "file": "villain-4-beaten3",
+  "voice": "Clint",
+  "text": "[proud] That's the rhythm. Don't lose it."
+ },
+ {
+  "file": "villain-5-hostile3",
+  "voice": "Mabel",
+  "text": "[gently] Oh, sweetheart. Is your voice all right?"
+ },
+ {
+  "file": "villain-5-hostile4",
+  "voice": "Mabel",
+  "text": "[pitying] It's very brave of you to try."
+ },
+ {
+  "file": "villain-5-hostile5",
+  "voice": "Mabel",
+  "text": "[soft] Shall we get you a glass of water, dear?"
+ },
+ {
+  "file": "villain-5-hostile6",
+  "voice": "Mabel",
+  "text": "[sighing] Oh, your poor nerves."
+ },
+ {
+  "file": "villain-5-hostile7",
+  "voice": "Mabel",
+  "text": "[kindly] Never mind, pet. Not everyone's a speaker."
+ },
+ {
+  "file": "villain-5-hostile8",
+  "voice": "Mabel",
+  "text": "[worried] You're trembling, love."
+ },
+ {
+  "file": "villain-5-hostile9",
+  "voice": "Mabel",
+  "text": "[tutting] Tsk, tsk, tsk. Oh dear me."
+ },
+ {
+  "file": "villain-5-beaten2",
+  "voice": "Mabel",
+  "text": "[warm surprise] Oh! Now that was lovely and steady."
+ },
+ {
+  "file": "villain-5-beaten3",
+  "voice": "Mabel",
+  "text": "[proud] Goodness. You don't need my sympathy at all."
+ },
+ {
+  "file": "villain-6-hostile3",
+  "voice": "Chad",
+  "text": "[brisk] Bottom line it for me."
+ },
+ {
+  "file": "villain-6-hostile4",
+  "voice": "Chad",
+  "text": "[distracted] Uh huh. Uh huh. Sorry, say that again?"
+ },
+ {
+  "file": "villain-6-hostile5",
+  "voice": "Chad",
+  "text": "[impatient] I've got a hard stop in two minutes."
+ },
+ {
+  "file": "villain-6-hostile6",
+  "voice": "Chad",
+  "text": "[flat] You lost me about a minute ago."
+ },
+ {
+  "file": "villain-6-hostile7",
+  "voice": "Chad",
+  "text": "[typing, distracted] Keep going, I'm listening. Sort of."
+ },
+ {
+  "file": "villain-6-hostile8",
+  "voice": "Chad",
+  "text": "[brisk] Skip to the end."
+ },
+ {
+  "file": "villain-6-hostile9",
+  "voice": "Chad",
+  "text": "[bored] Is there a slide with the summary?"
+ },
+ {
+  "file": "villain-6-beaten2",
+  "voice": "Chad",
+  "text": "[sitting up] Okay, that was tight. Keep going."
+ },
+ {
+  "file": "villain-6-beaten3",
+  "voice": "Chad",
+  "text": "[impressed] Clear and quick. I like it."
+ },
+ {
+  "file": "villain-7-hostile3",
+  "voice": "Noah",
+  "text": "[scoffing] Says who?"
+ },
+ {
+  "file": "villain-7-hostile4",
+  "voice": "Noah",
+  "text": "[flat] I'm not convinced."
+ },
+ {
+  "file": "villain-7-hostile5",
+  "voice": "Noah",
+  "text": "[sarcastic] Oh, definitely. Sure. Uh huh."
+ },
+ {
+  "file": "villain-7-hostile6",
+  "voice": "Noah",
+  "text": "[skeptical] You don't sound like you believe that."
+ },
+ {
+  "file": "villain-7-hostile7",
+  "voice": "Noah",
+  "text": "[dry] Was that a question or a statement?"
+ },
+ {
+  "file": "villain-7-hostile8",
+  "voice": "Noah",
+  "text": "[scoffs] Come on."
+ },
+ {
+  "file": "villain-7-hostile9",
+  "voice": "Noah",
+  "text": "[doubtful] Hmm. Nope."
+ },
+ {
+  "file": "villain-7-beaten2",
+  "voice": "Noah",
+  "text": "[grudging] Okay. You sounded sure that time."
+ },
+ {
+  "file": "villain-7-beaten3",
+  "voice": "Noah",
+  "text": "[nodding] Yeah. Alright. I believe you."
+ },
+ {
+  "file": "villain-8-hostile3",
+  "voice": "Sandra",
+  "text": "[eager] Sorry, sorry, just quickly..."
+ },
+ {
+  "file": "villain-8-hostile4",
+  "voice": "Sandra",
+  "text": "[bursting] Oh! That reminds me of something!"
+ },
+ {
+  "file": "villain-8-hostile5",
+  "voice": "Sandra",
+  "text": "[impatient] Yes, yes, we get it, go on."
+ },
+ {
+  "file": "villain-8-hostile6",
+  "voice": "Sandra",
+  "text": "[cutting in] If I could just jump in there..."
+ },
+ {
+  "file": "villain-8-hostile7",
+  "voice": "Sandra",
+  "text": "[huffing] Well, if you're not going to say anything, I will."
+ },
+ {
+  "file": "villain-8-hostile8",
+  "voice": "Sandra",
+  "text": "[tapping] Mm hm. Mm hm. Mm hm. And?"
+ },
+ {
+  "file": "villain-8-hostile9",
+  "voice": "Sandra",
+  "text": "[sighing] You pause an awful lot, don't you?"
+ },
+ {
+  "file": "villain-8-beaten2",
+  "voice": "Sandra",
+  "text": "[deflated] Oh. There's no gap to jump into."
+ },
+ {
+  "file": "villain-8-beaten3",
+  "voice": "Sandra",
+  "text": "[grumbling] Fine. You keep the floor."
+ },
+ {
+  "file": "villain-9-hostile3",
+  "voice": "Elliot",
+  "text": "[smug] I'd have cut that line."
+ },
+ {
+  "file": "villain-9-hostile4",
+  "voice": "Elliot",
+  "text": "[quiet laugh] Weak opening."
+ },
+ {
+  "file": "villain-9-hostile5",
+  "voice": "Elliot",
+  "text": "[smug] Watch and learn. Oh wait, it's still your turn."
+ },
+ {
+  "file": "villain-9-hostile6",
+  "voice": "Elliot",
+  "text": "[murmuring] No energy. None."
+ },
+ {
+  "file": "villain-9-hostile7",
+  "voice": "Elliot",
+  "text": "[dismissive] I did this better in rehearsal."
+ },
+ {
+  "file": "villain-9-hostile8",
+  "voice": "Elliot",
+  "text": "[smug] Is that your big finish?"
+ },
+ {
+  "file": "villain-9-hostile9",
+  "voice": "Elliot",
+  "text": "[muttering] They're giving you the slot over me?"
+ },
+ {
+  "file": "villain-9-beaten2",
+  "voice": "Elliot",
+  "text": "[tight] Okay. That was a strong start."
+ },
+ {
+  "file": "villain-9-beaten3",
+  "voice": "Elliot",
+  "text": "[grudging] Fine. You earned the room."
+ },
+ {
+  "file": "villain-10-hostile3",
+  "voice": "Miriam",
+  "text": "[flat] That will cost you."
+ },
+ {
+  "file": "villain-10-hostile4",
+  "voice": "Miriam",
+  "text": "[neutral] Minus one."
+ },
+ {
+  "file": "villain-10-hostile5",
+  "voice": "Miriam",
+  "text": "[cool] Dip in delivery. Recorded."
+ },
+ {
+  "file": "villain-10-hostile6",
+  "voice": "Miriam",
+  "text": "[flat] Again, please. Properly."
+ },
+ {
+  "file": "villain-10-hostile7",
+  "voice": "Miriam",
+  "text": "[even] I've heard it done better this morning."
+ },
+ {
+  "file": "villain-10-hostile8",
+  "voice": "Miriam",
+  "text": "[cool] Inconsistent."
+ },
+ {
+  "file": "villain-10-hostile9",
+  "voice": "Miriam",
+  "text": "[flat] Hmm. No."
+ },
+ {
+  "file": "villain-10-beaten2",
+  "voice": "Miriam",
+  "text": "[even] Steady. That's what I'm looking for."
+ },
+ {
+  "file": "villain-10-beaten3",
+  "voice": "Miriam",
+  "text": "[neutral] Full marks for that passage."
+ },
+ {
+  "file": "villain-11-hostile3",
+  "voice": "Martin",
+  "text": "[sharp] Consonants! Use them!"
+ },
+ {
+  "file": "villain-11-hostile4",
+  "voice": "Martin",
+  "text": "[cross] Speak properly, will you?"
+ },
+ {
+  "file": "villain-11-hostile5",
+  "voice": "Martin",
+  "text": "[calling] Open your mouth when you talk!"
+ },
+ {
+  "file": "villain-11-hostile6",
+  "voice": "Martin",
+  "text": "[stern] Again, and this time clearly."
+ },
+ {
+  "file": "villain-11-hostile7",
+  "voice": "Martin",
+  "text": "[irritated] Mumble, mumble, mumble."
+ },
+ {
+  "file": "villain-11-hostile8",
+  "voice": "Martin",
+  "text": "[sharp] I didn't catch a syllable of that."
+ },
+ {
+  "file": "villain-11-hostile9",
+  "voice": "Martin",
+  "text": "[stern] Words have endings. Pronounce them."
+ },
+ {
+  "file": "villain-11-beaten2",
+  "voice": "Martin",
+  "text": "[pleased] Much better. Every word."
+ },
+ {
+  "file": "villain-11-beaten3",
+  "voice": "Martin",
+  "text": "[warm] Now that is how one speaks."
+ },
+ {
+  "file": "villain-12-hostile3",
+  "voice": "Marlene",
+  "text": "[deadpan] Wow. Such emotion."
+ },
+ {
+  "file": "villain-12-hostile4",
+  "voice": "Marlene",
+  "text": "[dry] Easy on the fireworks."
+ },
+ {
+  "file": "villain-12-hostile5",
+  "voice": "Marlene",
+  "text": "[flat] And... scene."
+ },
+ {
+  "file": "villain-12-hostile6",
+  "voice": "Marlene",
+  "text": "[dry] Were the hand gestures in the script?"
+ },
+ {
+  "file": "villain-12-hostile7",
+  "voice": "Marlene",
+  "text": "[deadpan] I'm moved. Truly. Can't you tell?"
+ },
+ {
+  "file": "villain-12-hostile8",
+  "voice": "Marlene",
+  "text": "[dry] Less. Do less."
+ },
+ {
+  "file": "villain-12-hostile9",
+  "voice": "Marlene",
+  "text": "[sighing] Here comes the big dramatic bit."
+ },
+ {
+  "file": "villain-12-beaten2",
+  "voice": "Marlene",
+  "text": "[quiet] There. Simple. That works."
+ },
+ {
+  "file": "villain-12-beaten3",
+  "voice": "Marlene",
+  "text": "[low] Honest. I'll take that."
+ },
+ {
+  "file": "villain-13-hostile3",
+  "voice": "Rusty",
+  "text": "[cackling] Oh man, this is a train wreck!"
+ },
+ {
+  "file": "villain-13-hostile4",
+  "voice": "Rusty",
+  "text": "[jeering] Get off the stage!"
+ },
+ {
+  "file": "villain-13-hostile5",
+  "voice": "Rusty",
+  "text": "[laughing] My dog gives better speeches!"
+ },
+ {
+  "file": "villain-13-hostile6",
+  "voice": "Rusty",
+  "text": "[mocking] Uhh, duhh, what was I saying?"
+ },
+ {
+  "file": "villain-13-hostile7",
+  "voice": "Rusty",
+  "text": "[whooping] Yeah, real smooth, champ!"
+ },
+ {
+  "file": "villain-13-hostile8",
+  "voice": "Rusty",
+  "text": "[snorting] Is this a joke? It's gotta be a joke."
+ },
+ {
+  "file": "villain-13-hostile9",
+  "voice": "Rusty",
+  "text": "[heckling] Louder! No wait, don't!"
+ },
+ {
+  "file": "villain-13-beaten2",
+  "voice": "Rusty",
+  "text": "[surprised] Huh. Okay, you can talk."
+ },
+ {
+  "file": "villain-13-beaten3",
+  "voice": "Rusty",
+  "text": "[laughing] Alright, I got nothin'. That was good."
+ },
+ {
+  "file": "villain-14-hostile3",
+  "voice": "Ragnar",
+  "text": "[low] Don't waste my time."
+ },
+ {
+  "file": "villain-14-hostile4",
+  "voice": "Ragnar",
+  "text": "[cold] Weak."
+ },
+ {
+  "file": "villain-14-hostile5",
+  "voice": "Ragnar",
+  "text": "[low growl] Look at me when you talk."
+ },
+ {
+  "file": "villain-14-hostile6",
+  "voice": "Ragnar",
+  "text": "[flat] I've heard enough."
+ },
+ {
+  "file": "villain-14-hostile7",
+  "voice": "Ragnar",
+  "text": "[cold] You're shaking."
+ },
+ {
+  "file": "villain-14-hostile8",
+  "voice": "Ragnar",
+  "text": "[low] Say it like you mean it."
+ },
+ {
+  "file": "villain-14-hostile9",
+  "voice": "Ragnar",
+  "text": "[grunts] Hm. No."
+ },
+ {
+  "file": "villain-14-beaten2",
+  "voice": "Ragnar",
+  "text": "[low] Better."
+ },
+ {
+  "file": "villain-14-beaten3",
+  "voice": "Ragnar",
+  "text": "[slow] You've got nerve. I'll give you that."
+ },
+ {
+  "file": "villain-15-hostile3",
+  "voice": "Niki",
+  "text": "[sharp inhale] Um. Excuse me?"
+ },
+ {
+  "file": "villain-15-hostile4",
+  "voice": "Niki",
+  "text": "[disapproving] Wow. Okay. So we're doing this."
+ },
+ {
+  "file": "villain-15-hostile5",
+  "voice": "Niki",
+  "text": "[offended] I literally cannot with that delivery."
+ },
+ {
+  "file": "villain-15-hostile6",
+  "voice": "Niki",
+  "text": "[tutting] Yikes. Just... yikes."
+ },
+ {
+  "file": "villain-15-hostile7",
+  "voice": "Niki",
+  "text": "[stern] Do better."
+ },
+ {
+  "file": "villain-15-hostile8",
+  "voice": "Niki",
+  "text": "[sighing] That stumble was really problematic."
+ },
+ {
+  "file": "villain-15-hostile9",
+  "voice": "Niki",
+  "text": "[sharp] I'm going to need you to try that again."
+ },
+ {
+  "file": "villain-15-beaten2",
+  "voice": "Niki",
+  "text": "[grudging] Okay. No notes."
+ },
+ {
+  "file": "villain-15-beaten3",
+  "voice": "Niki",
+  "text": "[reluctant] That was... actually thoughtful."
+ },
+ {
+  "file": "villain-16-hostile3",
+  "voice": "Arjun",
+  "text": "[doubtful] Really? You sure about that?"
+ },
+ {
+  "file": "villain-16-hostile4",
+  "voice": "Arjun",
+  "text": "[flat] Doesn't add up."
+ },
+ {
+  "file": "villain-16-hostile5",
+  "voice": "Arjun",
+  "text": "[sarcastic] Great. Very believable."
+ },
+ {
+  "file": "villain-16-hostile6",
+  "voice": "Arjun",
+  "text": "[scoffing] Nah."
+ },
+ {
+  "file": "villain-16-hostile7",
+  "voice": "Arjun",
+  "text": "[skeptical] You're guessing, aren't you?"
+ },
+ {
+  "file": "villain-16-hostile8",
+  "voice": "Arjun",
+  "text": "[dry] That sounded like a question."
+ },
+ {
+  "file": "villain-16-hostile9",
+  "voice": "Arjun",
+  "text": "[doubtful] Mm. I'm not seeing it."
+ },
+ {
+  "file": "villain-16-beaten2",
+  "voice": "Arjun",
+  "text": "[nodding] Okay, that I believe."
+ },
+ {
+  "file": "villain-16-beaten3",
+  "voice": "Arjun",
+  "text": "[conceding] You sound like you know. Fine."
+ },
+ {
+  "file": "villain-19-hostile3",
+  "voice": "James",
+  "text": "[smug] I'd have rehearsed more."
+ },
+ {
+  "file": "villain-19-hostile4",
+  "voice": "James",
+  "text": "[muttering] Flat. Completely flat."
+ },
+ {
+  "file": "villain-19-hostile5",
+  "voice": "James",
+  "text": "[smug] That's the part I'd have nailed."
+ },
+ {
+  "file": "villain-19-hostile6",
+  "voice": "James",
+  "text": "[dismissive] Beginner's nerves."
+ },
+ {
+  "file": "villain-19-hostile7",
+  "voice": "James",
+  "text": "[quiet laugh] Lost them already."
+ },
+ {
+  "file": "villain-19-hostile8",
+  "voice": "James",
+  "text": "[smug] Want me to take over?"
+ },
+ {
+  "file": "villain-19-hostile9",
+  "voice": "James",
+  "text": "[murmuring] No presence at all."
+ },
+ {
+  "file": "villain-19-beaten2",
+  "voice": "James",
+  "text": "[tight] Strong. I'll admit it."
+ },
+ {
+  "file": "villain-19-beaten3",
+  "voice": "James",
+  "text": "[grudging] You opened better than I would have."
+ },
+ {
+  "file": "hostilia-hostile10",
+  "voice": "Eleanor",
+  "text": "[amused] Oh, a freeze. My favourite part."
+ },
+ {
+  "file": "hostilia-hostile11",
+  "voice": "Eleanor",
+  "text": "[purring] Don't rush. The silence is exquisite."
+ },
+ {
+  "file": "hostilia-hostile12",
+  "voice": "Eleanor",
+  "text": "[delighted] There it is. The sentence just collapsed."
+ },
+ {
+  "file": "hostilia-hostile13",
+  "voice": "Eleanor",
+  "text": "[sweetly] Shall I wait while you find the thread?"
+ },
+ {
+  "file": "hostilia-hostile14",
+  "voice": "Eleanor",
+  "text": "[soft laugh] You tripped on your own opening line."
+ },
+ {
+  "file": "hostilia-hostile15",
+  "voice": "Eleanor",
+  "text": "[mock sympathy] Oh no. Was that word too slippery?"
+ },
+ {
+  "file": "hostilia-hostile16",
+  "voice": "Eleanor",
+  "text": "[amused] Third stumble. I'm keeping count, darling."
+ },
+ {
+  "file": "hostilia-hostile17",
+  "voice": "Eleanor",
+  "text": "[laughing] Start again. Please. I want to watch twice."
+ },
+ {
+  "file": "hostilia-hostile18",
+  "voice": "Eleanor",
+  "text": "[silky] I do adore a sentence with no ending."
+ },
+ {
+  "file": "hostilia-hostile19",
+  "voice": "Eleanor",
+  "text": "[delighted] And the notes have deserted you. Marvellous."
+ },
+ {
+  "file": "hostilia-hostile20",
+  "voice": "Eleanor",
+  "text": "[purring] Go on, freeze again. It suits the evening."
+ },
+ {
+  "file": "hostilia-hostile21",
+  "voice": "Eleanor",
+  "text": "[mocking] So close to a full sentence. So close."
+ },
+ {
+  "file": "hostilia-hostile22",
+  "voice": "Eleanor",
+  "text": "[amused] That pause has lasted longer than your point."
+ },
+ {
+  "file": "hostilia-hostile23",
+  "voice": "Eleanor",
+  "text": "[sweetly] Lost for words? I'm not complaining."
+ },
+ {
+  "file": "hostilia-hostile24",
+  "voice": "Eleanor",
+  "text": "[dry] I came for a speech. This is far better."
+ },
+ {
+  "file": "hostilia-hostile25",
+  "voice": "Eleanor",
+  "text": "[laughs softly] Oh, the wheels are coming off beautifully."
+ },
+ {
+  "file": "hostilia-hostile26",
+  "voice": "Eleanor",
+  "text": "[whispering] Nobody move. It's falling apart on its own."
+ },
+ {
+  "file": "hostilia-hostile27",
+  "voice": "Eleanor",
+  "text": "[mock sympathy] Tongue tied? What a shame. Continue."
+ },
+ {
+  "file": "hostilia-hostile28",
+  "voice": "Eleanor",
+  "text": "[amused] Was that a restart? I do love a restart."
+ },
+ {
+  "file": "hostilia-hostile29",
+  "voice": "Eleanor",
+  "text": "[delighted] You said that word three different ways."
+ },
+ {
+  "file": "hostilia-hostile30",
+  "voice": "Eleanor",
+  "text": "[silky] Every stumble is a little gift to me."
+ },
+ {
+  "file": "hostilia-hostile31",
+  "voice": "Eleanor",
+  "text": "[teasing] Careful. There's another long word coming."
+ },
+ {
+  "file": "hostilia-hostile32",
+  "voice": "Eleanor",
+  "text": "[laughing] I haven't enjoyed a collapse like this in ages."
+ },
+ {
+  "file": "hostilia-hostile33",
+  "voice": "Eleanor",
+  "text": "[sweetly] Your place, dear. You've lost it again."
+ },
+ {
+  "file": "hostilia-hostile34",
+  "voice": "Eleanor",
+  "text": "[purring] Mm. Silence. You do that so well."
+ },
+ {
+  "file": "hostilia-hostile35",
+  "voice": "Eleanor",
+  "text": "[amused] Do trip over the next line too."
+ },
+ {
+  "file": "hostilia-hostile36",
+  "voice": "Eleanor",
+  "text": "[smug] I knew that sentence would get away from you."
+ },
+ {
+  "file": "hostilia-hostile37",
+  "voice": "Eleanor",
+  "text": "[mocking] Applause for the pause, everyone."
+ },
+ {
+  "file": "hostilia-beaten4",
+  "voice": "Eleanor",
+  "text": "[sour] Oh. You've found your footing. How dull."
+ },
+ {
+  "file": "hostilia-beaten5",
+  "voice": "Eleanor",
+  "text": "[bored] No stumbles. What am I supposed to enjoy?"
+ },
+ {
+  "file": "hostilia-beaten6",
+  "voice": "Eleanor",
+  "text": "[clipped] Smooth. Irritatingly smooth."
+ },
+ {
+  "file": "hostilia-beaten7",
+  "voice": "Eleanor",
+  "text": "[flat] I liked you better when you froze."
+ },
+ {
+  "file": "hostilia-beaten8",
+  "voice": "Eleanor",
+  "text": "[sighs] Well, that's my evening ruined. Nicely done."
+ },
+ {
+  "file": "hostilia-beaten9",
+  "voice": "Eleanor",
+  "text": "[sour] Not a single wobble. Tedious."
+ },
+ {
+  "file": "hostilia-beaten10",
+  "voice": "Eleanor",
+  "text": "[bored] Yes, yes, very fluent. Wake me if you trip."
+ },
+ {
+  "file": "hostilia-beaten11",
+  "voice": "Eleanor",
+  "text": "[cold] You're good. I find that deeply inconvenient."
+ },
+ {
+  "file": "villain-2-hostile10",
+  "voice": "Bernard",
+  "text": "[dry] 'Sort of' is not a measurement."
+ },
+ {
+  "file": "villain-2-hostile11",
+  "voice": "Bernard",
+  "text": "[sighs] We appear to have wandered off the map."
+ },
+ {
+  "file": "villain-2-hostile12",
+  "voice": "Bernard",
+  "text": "[wearily] Is there a thesis hiding in there somewhere?"
+ },
+ {
+  "file": "villain-2-hostile13",
+  "voice": "Bernard",
+  "text": "[dry] 'Stuff' and 'things'. How rigorous."
+ },
+ {
+  "file": "villain-2-hostile14",
+  "voice": "Bernard",
+  "text": "[pained] That was a paragraph with no full stop."
+ },
+ {
+  "file": "villain-2-hostile15",
+  "voice": "Bernard",
+  "text": "[sharp] Define your terms. Any of them."
+ },
+ {
+  "file": "villain-2-hostile16",
+  "voice": "Bernard",
+  "text": "[muttering] 'You know.' No. I do not know."
+ },
+ {
+  "file": "villain-2-hostile17",
+  "voice": "Bernard",
+  "text": "[dry] I counted nine ums. Then I stopped counting."
+ },
+ {
+  "file": "villain-2-hostile18",
+  "voice": "Bernard",
+  "text": "[sighs] A tangent off a tangent. Remarkable."
+ },
+ {
+  "file": "villain-2-hostile19",
+  "voice": "Bernard",
+  "text": "[wearily] Which of those points was the point?"
+ },
+ {
+  "file": "villain-2-hostile20",
+  "voice": "Bernard",
+  "text": "[dry] 'Basically' is doing a great deal of work there."
+ },
+ {
+  "file": "villain-2-hostile21",
+  "voice": "Bernard",
+  "text": "[sharp] Evidence, please. Not atmosphere."
+ },
+ {
+  "file": "villain-2-hostile22",
+  "voice": "Bernard",
+  "text": "[pained] You began that sentence in a different talk."
+ },
+ {
+  "file": "villain-2-hostile23",
+  "voice": "Bernard",
+  "text": "[muttering] Vague, vaguer, vaguest."
+ },
+ {
+  "file": "villain-2-hostile24",
+  "voice": "Bernard",
+  "text": "[dry] Kindly land the argument. We are circling."
+ },
+ {
+  "file": "villain-2-hostile25",
+  "voice": "Bernard",
+  "text": "[sighs] 'Kind of' what, precisely?"
+ },
+ {
+  "file": "villain-2-hostile26",
+  "voice": "Bernard",
+  "text": "[lecturing] A conclusion usually follows from something."
+ },
+ {
+  "file": "villain-2-hostile27",
+  "voice": "Bernard",
+  "text": "[wearily] I have lost the subject of that clause."
+ },
+ {
+  "file": "villain-2-hostile28",
+  "voice": "Bernard",
+  "text": "[dry] That footnote has become the whole lecture."
+ },
+ {
+  "file": "villain-2-hostile29",
+  "voice": "Bernard",
+  "text": "[sharp] Say what you mean. Then stop."
+ },
+ {
+  "file": "villain-2-hostile30",
+  "voice": "Bernard",
+  "text": "[muttering] An outline would have spared us this."
+ },
+ {
+  "file": "villain-2-hostile31",
+  "voice": "Bernard",
+  "text": "[dry] 'Like' appears to be your favourite source."
+ },
+ {
+  "file": "villain-2-hostile32",
+  "voice": "Bernard",
+  "text": "[pained] Somewhere, a full stop is waiting for you."
+ },
+ {
+  "file": "villain-2-hostile33",
+  "voice": "Bernard",
+  "text": "[sighs] You are describing the fog, not the road."
+ },
+ {
+  "file": "villain-2-hostile34",
+  "voice": "Bernard",
+  "text": "[dry] Is this the introduction still?"
+ },
+ {
+  "file": "villain-2-hostile35",
+  "voice": "Bernard",
+  "text": "[lecturing] First, second, third. Try it. It helps."
+ },
+ {
+  "file": "villain-2-hostile36",
+  "voice": "Bernard",
+  "text": "[wearily] 'And so on' is not an ending."
+ },
+ {
+  "file": "villain-2-hostile37",
+  "voice": "Bernard",
+  "text": "[dry] I would return this draft covered in red ink."
+ },
+ {
+  "file": "villain-2-beaten4",
+  "voice": "Bernard",
+  "text": "[grudging] Clear premise, clean conclusion. Irritatingly sound."
+ },
+ {
+  "file": "villain-2-beaten5",
+  "voice": "Bernard",
+  "text": "[surprised] Not one 'um'. I checked."
+ },
+ {
+  "file": "villain-2-beaten6",
+  "voice": "Bernard",
+  "text": "[grudging] Hm. You defined your terms. Rare."
+ },
+ {
+  "file": "villain-2-beaten7",
+  "voice": "Bernard",
+  "text": "[dry] I find nothing to correct. How unsettling."
+ },
+ {
+  "file": "villain-2-beaten8",
+  "voice": "Bernard",
+  "text": "[conceding] Concise. I may borrow that phrasing."
+ },
+ {
+  "file": "villain-2-beaten9",
+  "voice": "Bernard",
+  "text": "[reluctant] Very well. That was rigorous."
+ },
+ {
+  "file": "villain-2-beaten10",
+  "voice": "Bernard",
+  "text": "[surprised] A point, made once, and made well."
+ },
+ {
+  "file": "villain-2-beaten11",
+  "voice": "Bernard",
+  "text": "[grudging] I shall put away the red pen."
+ },
+ {
+  "file": "villain-3-hostile10",
+  "voice": "Kylie",
+  "text": "[bored] Same note. For, like, ever."
+ },
+ {
+  "file": "villain-3-hostile11",
+  "voice": "Kylie",
+  "text": "[mocking] Is there a volume two of this? Hope not."
+ },
+ {
+  "file": "villain-3-hostile12",
+  "voice": "Kylie",
+  "text": "[flat] My phone is at four percent and still more exciting."
+ },
+ {
+  "file": "villain-3-hostile13",
+  "voice": "Kylie",
+  "text": "[giggling] You sound like a voicemail greeting."
+ },
+ {
+  "file": "villain-3-hostile14",
+  "voice": "Kylie",
+  "text": "[mocking] Wow. One whole tone. Iconic."
+ },
+ {
+  "file": "villain-3-hostile15",
+  "voice": "Kylie",
+  "text": "[bored] I've scrolled past better speeches than this."
+ },
+ {
+  "file": "villain-3-hostile16",
+  "voice": "Kylie",
+  "text": "[groaning] Ugh, change it up already."
+ },
+ {
+  "file": "villain-3-hostile17",
+  "voice": "Kylie",
+  "text": "[whispering loudly] Is it meant to sound like that?"
+ },
+ {
+  "file": "villain-3-hostile18",
+  "voice": "Kylie",
+  "text": "[flat] Zero vibes. Actual zero."
+ },
+ {
+  "file": "villain-3-hostile19",
+  "voice": "Kylie",
+  "text": "[mocking] Thrilling. I almost looked up."
+ },
+ {
+  "file": "villain-3-hostile20",
+  "voice": "Kylie",
+  "text": "[laughing] It's like a robot reading terms and conditions."
+ },
+ {
+  "file": "villain-3-hostile21",
+  "voice": "Kylie",
+  "text": "[bored] Skip. Skip. Why can't I skip this?"
+ },
+ {
+  "file": "villain-3-hostile22",
+  "voice": "Kylie",
+  "text": "[mocking] Do the voice again. The flat one. Oh wait."
+ },
+ {
+  "file": "villain-3-hostile23",
+  "voice": "Kylie",
+  "text": "[sighs] This is the longest minute of my life."
+ },
+ {
+  "file": "villain-3-hostile24",
+  "voice": "Kylie",
+  "text": "[deadpan] So fun. So, so fun."
+ },
+ {
+  "file": "villain-3-hostile25",
+  "voice": "Kylie",
+  "text": "[giggling] Even my screen saver has more energy."
+ },
+ {
+  "file": "villain-3-hostile26",
+  "voice": "Kylie",
+  "text": "[bored] Are we at the good part yet?"
+ },
+ {
+  "file": "villain-3-hostile27",
+  "voice": "Kylie",
+  "text": "[mocking] Second-hand embarrassment. I'm getting it."
+ },
+ {
+  "file": "villain-3-hostile28",
+  "voice": "Kylie",
+  "text": "[flat] I zoned out at hello. Literally at hello."
+ },
+ {
+  "file": "villain-3-hostile29",
+  "voice": "Kylie",
+  "text": "[groaning] Can somebody turn the energy on?"
+ },
+ {
+  "file": "villain-3-hostile30",
+  "voice": "Kylie",
+  "text": "[mocking] Monotone much?"
+ },
+ {
+  "file": "villain-3-hostile31",
+  "voice": "Kylie",
+  "text": "[bored] I'm watching a loading bar. That's this speech."
+ },
+ {
+  "file": "villain-3-hostile32",
+  "voice": "Kylie",
+  "text": "[laughing] Stop, that delivery was so awkward."
+ },
+ {
+  "file": "villain-3-hostile33",
+  "voice": "Kylie",
+  "text": "[whispering] I'm texting everyone how dull this is."
+ },
+ {
+  "file": "villain-3-hostile34",
+  "voice": "Kylie",
+  "text": "[flat] Nope. Still boring. Just checked."
+ },
+ {
+  "file": "villain-3-hostile35",
+  "voice": "Kylie",
+  "text": "[mocking] Say it with feeling. Any feeling."
+ },
+ {
+  "file": "villain-3-hostile36",
+  "voice": "Kylie",
+  "text": "[bored] Lullaby vibes. Not in a good way."
+ },
+ {
+  "file": "villain-3-hostile37",
+  "voice": "Kylie",
+  "text": "[scoffing] Okay, we get it, you memorised words."
+ },
+ {
+  "file": "villain-3-beaten4",
+  "voice": "Kylie",
+  "text": "[surprised] Wait, your voice just did a thing. Nice."
+ },
+ {
+  "file": "villain-3-beaten5",
+  "voice": "Kylie",
+  "text": "[reluctant] Ugh, fine, I put my phone down."
+ },
+ {
+  "file": "villain-3-beaten6",
+  "voice": "Kylie",
+  "text": "[surprised] Okay, that was not boring. Rude."
+ },
+ {
+  "file": "villain-3-beaten7",
+  "voice": "Kylie",
+  "text": "[grudging] Low-key that was kind of good."
+ },
+ {
+  "file": "villain-3-beaten8",
+  "voice": "Kylie",
+  "text": "[impressed] Okay, energy. I see you."
+ },
+ {
+  "file": "villain-3-beaten9",
+  "voice": "Kylie",
+  "text": "[reluctant] I'd actually repost that bit."
+ },
+ {
+  "file": "villain-3-beaten10",
+  "voice": "Kylie",
+  "text": "[surprised] No cringe. Where did the cringe go?"
+ },
+ {
+  "file": "villain-3-beaten11",
+  "voice": "Kylie",
+  "text": "[grudging] Fine, you're interesting now. Whatever."
+ },
+ {
+  "file": "villain-4-hostile10",
+  "voice": "Clint",
+  "text": "[barking] Clock's running! Talk!"
+ },
+ {
+  "file": "villain-4-hostile11",
+  "voice": "Clint",
+  "text": "[impatient] That pause needs a substitution!"
+ },
+ {
+  "file": "villain-4-hostile12",
+  "voice": "Clint",
+  "text": "[shouting] Faster! This isn't a warm-up lap!"
+ },
+ {
+  "file": "villain-4-hostile13",
+  "voice": "Clint",
+  "text": "[barking] No standing around! Next sentence!"
+ },
+ {
+  "file": "villain-4-hostile14",
+  "voice": "Clint",
+  "text": "[sharp] You stalled! Restart the engine!"
+ },
+ {
+  "file": "villain-4-hostile15",
+  "voice": "Clint",
+  "text": "[clapping] Hustle, hustle! Words out, now!"
+ },
+ {
+  "file": "villain-4-hostile16",
+  "voice": "Clint",
+  "text": "[growling] I've timed shorter halftimes than that pause."
+ },
+ {
+  "file": "villain-4-hostile17",
+  "voice": "Clint",
+  "text": "[barking] Keep the ball moving, champ!"
+ },
+ {
+  "file": "villain-4-hostile18",
+  "voice": "Clint",
+  "text": "[impatient] Slow, slow, slow. Speed it up!"
+ },
+ {
+  "file": "villain-4-hostile19",
+  "voice": "Clint",
+  "text": "[shouting] You're walking! I asked for a sprint!"
+ },
+ {
+  "file": "villain-4-hostile20",
+  "voice": "Clint",
+  "text": "[sharp] Too much gap between plays!"
+ },
+ {
+  "file": "villain-4-hostile21",
+  "voice": "Clint",
+  "text": "[barking] Don't admire the silence! Go!"
+ },
+ {
+  "file": "villain-4-hostile22",
+  "voice": "Clint",
+  "text": "[growling] My stopwatch gave up on you."
+ },
+ {
+  "file": "villain-4-hostile23",
+  "voice": "Clint",
+  "text": "[shouting] Second half! Wake that pace up!"
+ },
+ {
+  "file": "villain-4-hostile24",
+  "voice": "Clint",
+  "text": "[impatient] One more pause and I'm calling a timeout!"
+ },
+ {
+  "file": "villain-4-hostile25",
+  "voice": "Clint",
+  "text": "[barking] Quicker off the mark! Again!"
+ },
+ {
+  "file": "villain-4-hostile26",
+  "voice": "Clint",
+  "text": "[sharp] Every sentence is arriving late!"
+ },
+ {
+  "file": "villain-4-hostile27",
+  "voice": "Clint",
+  "text": "[shouting] Drive through the line! Don't coast!"
+ },
+ {
+  "file": "villain-4-hostile28",
+  "voice": "Clint",
+  "text": "[growling] That's a jog. Barely."
+ },
+ {
+  "file": "villain-4-hostile29",
+  "voice": "Clint",
+  "text": "[barking] Eyes up, pace up! Come on!"
+ },
+ {
+  "file": "villain-4-hostile30",
+  "voice": "Clint",
+  "text": "[impatient] Are you waiting for a whistle?"
+ },
+ {
+  "file": "villain-4-hostile31",
+  "voice": "Clint",
+  "text": "[shouting] Momentum! You had it, you dropped it!"
+ },
+ {
+  "file": "villain-4-hostile32",
+  "voice": "Clint",
+  "text": "[sharp] Stop resting between words!"
+ },
+ {
+  "file": "villain-4-hostile33",
+  "voice": "Clint",
+  "text": "[barking] Finish the sentence, then breathe!"
+ },
+ {
+  "file": "villain-4-hostile34",
+  "voice": "Clint",
+  "text": "[groaning] We'll be here till next season."
+ },
+ {
+  "file": "villain-4-hostile35",
+  "voice": "Clint",
+  "text": "[shouting] Pick your feet up! Verbally!"
+ },
+ {
+  "file": "villain-4-hostile36",
+  "voice": "Clint",
+  "text": "[flat] That silence scored nothing."
+ },
+ {
+  "file": "villain-4-hostile37",
+  "voice": "Clint",
+  "text": "[barking] No more gaps! Close them up!"
+ },
+ {
+  "file": "villain-4-beaten4",
+  "voice": "Clint",
+  "text": "[proud] Now that's game speed!"
+ },
+ {
+  "file": "villain-4-beaten5",
+  "voice": "Clint",
+  "text": "[firm] No slow spots. That's training paying off."
+ },
+ {
+  "file": "villain-4-beaten6",
+  "voice": "Clint",
+  "text": "[grudging] Fine. I've got nothing to yell about."
+ },
+ {
+  "file": "villain-4-beaten7",
+  "voice": "Clint",
+  "text": "[pleased] Quick, clean, no stalling. Good work."
+ },
+ {
+  "file": "villain-4-beaten8",
+  "voice": "Clint",
+  "text": "[surprised] Well, look who found a second gear!"
+ },
+ {
+  "file": "villain-4-beaten9",
+  "voice": "Clint",
+  "text": "[firm] Smooth run, start to finish. Good."
+ },
+ {
+  "file": "villain-4-beaten10",
+  "voice": "Clint",
+  "text": "[clapping] Yes! That's how you run a sentence!"
+ },
+ {
+  "file": "villain-4-beaten11",
+  "voice": "Clint",
+  "text": "[gruff] Alright, champ. You made the team."
+ },
+ {
+  "file": "villain-5-hostile10",
+  "voice": "Mabel",
+  "text": "[pitying] Oh, such a tiny little voice."
+ },
+ {
+  "file": "villain-5-hostile11",
+  "voice": "Mabel",
+  "text": "[gently] Don't strain yourself, dear. We'll guess the rest."
+ },
+ {
+  "file": "villain-5-hostile12",
+  "voice": "Mabel",
+  "text": "[soft] It's all right, pet. Whisper if you must."
+ },
+ {
+  "file": "villain-5-hostile13",
+  "voice": "Mabel",
+  "text": "[worried] Your voice is wobbling like a jelly, love."
+ },
+ {
+  "file": "villain-5-hostile14",
+  "voice": "Mabel",
+  "text": "[kindly] Shall I come and hold the microphone for you?"
+ },
+ {
+  "file": "villain-5-hostile15",
+  "voice": "Mabel",
+  "text": "[sighing] Oh, that voice has gone all quivery."
+ },
+ {
+  "file": "villain-5-hostile16",
+  "voice": "Mabel",
+  "text": "[pitying] There, there. It'll be over soon."
+ },
+ {
+  "file": "villain-5-hostile17",
+  "voice": "Mabel",
+  "text": "[gently] Nobody minds that we can't hear you, dear."
+ },
+ {
+  "file": "villain-5-hostile18",
+  "voice": "Mabel",
+  "text": "[soft] Would a nice sit down help, sweetheart?"
+ },
+ {
+  "file": "villain-5-hostile19",
+  "voice": "Mabel",
+  "text": "[tutting] Such a shaky start. Never mind."
+ },
+ {
+  "file": "villain-5-hostile20",
+  "voice": "Mabel",
+  "text": "[kindly] You just mouth the words, pet. We'll clap anyway."
+ },
+ {
+  "file": "villain-5-hostile21",
+  "voice": "Mabel",
+  "text": "[worried] Is that as loud as it goes, love?"
+ },
+ {
+  "file": "villain-5-hostile22",
+  "voice": "Mabel",
+  "text": "[pitying] Aw. Quiet as a little mouse up there."
+ },
+ {
+  "file": "villain-5-hostile23",
+  "voice": "Mabel",
+  "text": "[gently] I've a cough sweet in my bag, dear."
+ },
+ {
+  "file": "villain-5-hostile24",
+  "voice": "Mabel",
+  "text": "[sighing] It does tremble so, that voice."
+ },
+ {
+  "file": "villain-5-hostile25",
+  "voice": "Mabel",
+  "text": "[soft] Don't you worry. Trying is what counts."
+ },
+ {
+  "file": "villain-5-hostile26",
+  "voice": "Mabel",
+  "text": "[kindly] We'll all pretend we heard that, shall we?"
+ },
+ {
+  "file": "villain-5-hostile27",
+  "voice": "Mabel",
+  "text": "[pitying] Oh, petal. It keeps fading away on you."
+ },
+ {
+  "file": "villain-5-hostile28",
+  "voice": "Mabel",
+  "text": "[worried] Deep breath, love. Your voice has gone all faint."
+ },
+ {
+  "file": "villain-5-hostile29",
+  "voice": "Mabel",
+  "text": "[gently] I'll lean in, dear. You carry on whispering."
+ },
+ {
+  "file": "villain-5-hostile30",
+  "voice": "Mabel",
+  "text": "[tutting] Dear, dear. So much shaking in one sentence."
+ },
+ {
+  "file": "villain-5-hostile31",
+  "voice": "Mabel",
+  "text": "[soft] It's only a little speech, pet. Nearly done."
+ },
+ {
+  "file": "villain-5-hostile32",
+  "voice": "Mabel",
+  "text": "[pitying] Bless that wobbly little voice."
+ },
+ {
+  "file": "villain-5-hostile33",
+  "voice": "Mabel",
+  "text": "[kindly] Would you like me to say it for you?"
+ },
+ {
+  "file": "villain-5-hostile34",
+  "voice": "Mabel",
+  "text": "[sighing] Oh, I do feel for you up there."
+ },
+ {
+  "file": "villain-5-hostile35",
+  "voice": "Mabel",
+  "text": "[gently] No need to be loud, dear. Not everyone can."
+ },
+ {
+  "file": "villain-5-hostile36",
+  "voice": "Mabel",
+  "text": "[worried] It cracked again, sweetheart. Did you notice?"
+ },
+ {
+  "file": "villain-5-hostile37",
+  "voice": "Mabel",
+  "text": "[pitying] All that effort, and barely a peep."
+ },
+ {
+  "file": "villain-5-beaten4",
+  "voice": "Mabel",
+  "text": "[delighted] Oh my! I heard every word from here!"
+ },
+ {
+  "file": "villain-5-beaten5",
+  "voice": "Mabel",
+  "text": "[surprised] Goodness, where did that strong voice come from?"
+ },
+ {
+  "file": "villain-5-beaten6",
+  "voice": "Mabel",
+  "text": "[proud] Steady as a rock. Well I never."
+ },
+ {
+  "file": "villain-5-beaten7",
+  "voice": "Mabel",
+  "text": "[warm] I shan't fuss over you any more, dear."
+ },
+ {
+  "file": "villain-5-beaten8",
+  "voice": "Mabel",
+  "text": "[delighted] No wobble at all! I could listen all afternoon."
+ },
+ {
+  "file": "villain-5-beaten9",
+  "voice": "Mabel",
+  "text": "[surprised] Well, you don't need my cough sweets."
+ },
+ {
+  "file": "villain-5-beaten10",
+  "voice": "Mabel",
+  "text": "[warm] That carried right to the back, pet."
+ },
+ {
+  "file": "villain-5-beaten11",
+  "voice": "Mabel",
+  "text": "[proud] Oh, I'm putting my tissues away."
+ },
+ {
+  "file": "villain-6-hostile10",
+  "voice": "Chad",
+  "text": "[brisk] What's the headline? Lead with that."
+ },
+ {
+  "file": "villain-6-hostile11",
+  "voice": "Chad",
+  "text": "[impatient] This could have been a one-line message."
+ },
+ {
+  "file": "villain-6-hostile12",
+  "voice": "Chad",
+  "text": "[distracted] Hang on, is this still the first point?"
+ },
+ {
+  "file": "villain-6-hostile13",
+  "voice": "Chad",
+  "text": "[flat] I bill by the hour. You owe me."
+ },
+ {
+  "file": "villain-6-hostile14",
+  "voice": "Chad",
+  "text": "[brisk] Whoa, too fast. Give me one clear takeaway."
+ },
+ {
+  "file": "villain-6-hostile15",
+  "voice": "Chad",
+  "text": "[checking watch] We are way over time here."
+ },
+ {
+  "file": "villain-6-hostile16",
+  "voice": "Chad",
+  "text": "[impatient] Skip to the ask."
+ },
+ {
+  "file": "villain-6-hostile17",
+  "voice": "Chad",
+  "text": "[dry] Great, a ten-minute intro. My favourite."
+ },
+ {
+  "file": "villain-6-hostile18",
+  "voice": "Chad",
+  "text": "[brisk] Slow down. Nobody invests in a blur."
+ },
+ {
+  "file": "villain-6-hostile19",
+  "voice": "Chad",
+  "text": "[distracted] Sorry, calendar alert. Are you still going?"
+ },
+ {
+  "file": "villain-6-hostile20",
+  "voice": "Chad",
+  "text": "[flat] That's five minutes I'm not getting back."
+ },
+ {
+  "file": "villain-6-hostile21",
+  "voice": "Chad",
+  "text": "[impatient] Wrap it up. I mean it."
+ },
+ {
+  "file": "villain-6-hostile22",
+  "voice": "Chad",
+  "text": "[brisk] Three bullet points. That's all I need."
+ },
+ {
+  "file": "villain-6-hostile23",
+  "voice": "Chad",
+  "text": "[sighs] Every extra minute here costs me money."
+ },
+ {
+  "file": "villain-6-hostile24",
+  "voice": "Chad",
+  "text": "[dry] Speed-talking doesn't make it shorter. Just worse."
+ },
+ {
+  "file": "villain-6-hostile25",
+  "voice": "Chad",
+  "text": "[impatient] Land it. Land it now."
+ },
+ {
+  "file": "villain-6-hostile26",
+  "voice": "Chad",
+  "text": "[distracted] Mm. Yeah. Circle back when it's shorter."
+ },
+ {
+  "file": "villain-6-hostile27",
+  "voice": "Chad",
+  "text": "[brisk] Cut half. Then cut half again."
+ },
+ {
+  "file": "villain-6-hostile28",
+  "voice": "Chad",
+  "text": "[flat] My next meeting started during that sentence."
+ },
+ {
+  "file": "villain-6-hostile29",
+  "voice": "Chad",
+  "text": "[impatient] Stop sprinting. I missed the whole pitch."
+ },
+ {
+  "file": "villain-6-hostile30",
+  "voice": "Chad",
+  "text": "[dry] Is there an executive summary of this summary?"
+ },
+ {
+  "file": "villain-6-hostile31",
+  "voice": "Chad",
+  "text": "[brisk] Time check. You're deep in overtime."
+ },
+ {
+  "file": "villain-6-hostile32",
+  "voice": "Chad",
+  "text": "[bored] I've closed funding rounds faster than this."
+ },
+ {
+  "file": "villain-6-hostile33",
+  "voice": "Chad",
+  "text": "[impatient] One idea per breath. Not twelve."
+ },
+ {
+  "file": "villain-6-hostile34",
+  "voice": "Chad",
+  "text": "[flat] You rushed the only part I wanted."
+ },
+ {
+  "file": "villain-6-hostile35",
+  "voice": "Chad",
+  "text": "[distracted] Still talking? Okay. Wow."
+ },
+ {
+  "file": "villain-6-hostile36",
+  "voice": "Chad",
+  "text": "[brisk] Less runway, more takeoff."
+ },
+ {
+  "file": "villain-6-hostile37",
+  "voice": "Chad",
+  "text": "[dry] Pace yourself. This isn't an auction."
+ },
+ {
+  "file": "villain-6-beaten4",
+  "voice": "Chad",
+  "text": "[impressed] Short, sharp, done. I'd fund that."
+ },
+ {
+  "file": "villain-6-beaten5",
+  "voice": "Chad",
+  "text": "[surprised] Huh. I didn't check my phone once."
+ },
+ {
+  "file": "villain-6-beaten6",
+  "voice": "Chad",
+  "text": "[nodding] Good pace. I caught every point."
+ },
+ {
+  "file": "villain-6-beaten7",
+  "voice": "Chad",
+  "text": "[brisk] Okay, that was worth the time."
+ },
+ {
+  "file": "villain-6-beaten8",
+  "voice": "Chad",
+  "text": "[grudging] Fine. Take another minute. You've earned it."
+ },
+ {
+  "file": "villain-6-beaten9",
+  "voice": "Chad",
+  "text": "[interested] That's a clean pitch. Send me the deck."
+ },
+ {
+  "file": "villain-6-beaten10",
+  "voice": "Chad",
+  "text": "[impressed] Right length, right speed. Rare."
+ },
+ {
+  "file": "villain-6-beaten11",
+  "voice": "Chad",
+  "text": "[surprised] I just cancelled my next call. Keep talking."
+ },
+ {
+  "file": "villain-7-hostile10",
+  "voice": "Noah",
+  "text": "[skeptical] That 'maybe' gave you away."
+ },
+ {
+  "file": "villain-7-hostile11",
+  "voice": "Noah",
+  "text": "[scoffing] You don't even believe that one."
+ },
+ {
+  "file": "villain-7-hostile12",
+  "voice": "Noah",
+  "text": "[sarcastic] 'I think.' Great. Very solid."
+ },
+ {
+  "file": "villain-7-hostile13",
+  "voice": "Noah",
+  "text": "[flat] You trailed off. That says it all."
+ },
+ {
+  "file": "villain-7-hostile14",
+  "voice": "Noah",
+  "text": "[doubtful] Pretty shaky for a fact."
+ },
+ {
+  "file": "villain-7-hostile15",
+  "voice": "Noah",
+  "text": "[scoffing] Prove it."
+ },
+ {
+  "file": "villain-7-hostile16",
+  "voice": "Noah",
+  "text": "[sarcastic] 'Probably.' Oh, well, if it's probably."
+ },
+ {
+  "file": "villain-7-hostile17",
+  "voice": "Noah",
+  "text": "[skeptical] Why'd you hesitate, then?"
+ },
+ {
+  "file": "villain-7-hostile18",
+  "voice": "Noah",
+  "text": "[dry] That's a lot of hedging for a sure thing."
+ },
+ {
+  "file": "villain-7-hostile19",
+  "voice": "Noah",
+  "text": "[flat] Yeah, no. Try that one again."
+ },
+ {
+  "file": "villain-7-hostile20",
+  "voice": "Noah",
+  "text": "[doubtful] You said it like you're asking permission."
+ },
+ {
+  "file": "villain-7-hostile21",
+  "voice": "Noah",
+  "text": "[scoffing] Sounds made up."
+ },
+ {
+  "file": "villain-7-hostile22",
+  "voice": "Noah",
+  "text": "[sarcastic] Oh, I'm so persuaded right now."
+ },
+ {
+  "file": "villain-7-hostile23",
+  "voice": "Noah",
+  "text": "[skeptical] Source? Anything? No?"
+ },
+ {
+  "file": "villain-7-hostile24",
+  "voice": "Noah",
+  "text": "[dry] Even you didn't nod at that."
+ },
+ {
+  "file": "villain-7-hostile25",
+  "voice": "Noah",
+  "text": "[flat] Zero conviction. I felt nothing."
+ },
+ {
+  "file": "villain-7-hostile26",
+  "voice": "Noah",
+  "text": "[doubtful] Hmm. That wobbled."
+ },
+ {
+  "file": "villain-7-hostile27",
+  "voice": "Noah",
+  "text": "[scoffing] If you're not sure, why should I be?"
+ },
+ {
+  "file": "villain-7-hostile28",
+  "voice": "Noah",
+  "text": "[sarcastic] Bold claim. Tiny voice."
+ },
+ {
+  "file": "villain-7-hostile29",
+  "voice": "Noah",
+  "text": "[skeptical] You backed off halfway through that sentence."
+ },
+ {
+  "file": "villain-7-hostile30",
+  "voice": "Noah",
+  "text": "[dry] 'I guess' is not an argument."
+ },
+ {
+  "file": "villain-7-hostile31",
+  "voice": "Noah",
+  "text": "[flat] Still don't believe you."
+ },
+ {
+  "file": "villain-7-hostile32",
+  "voice": "Noah",
+  "text": "[doubtful] Did you just change your answer?"
+ },
+ {
+  "file": "villain-7-hostile33",
+  "voice": "Noah",
+  "text": "[scoffing] Pfft. As if."
+ },
+ {
+  "file": "villain-7-hostile34",
+  "voice": "Noah",
+  "text": "[sarcastic] Wow, you almost sounded certain there."
+ },
+ {
+  "file": "villain-7-hostile35",
+  "voice": "Noah",
+  "text": "[skeptical] Commit to it or drop it."
+ },
+ {
+  "file": "villain-7-hostile36",
+  "voice": "Noah",
+  "text": "[dry] That ended with a shrug. I heard it."
+ },
+ {
+  "file": "villain-7-hostile37",
+  "voice": "Noah",
+  "text": "[flat] I've heard firmer excuses for late homework."
+ },
+ {
+  "file": "villain-7-beaten4",
+  "voice": "Noah",
+  "text": "[surprised] Huh. No hedging. Okay."
+ },
+ {
+  "file": "villain-7-beaten5",
+  "voice": "Noah",
+  "text": "[grudging] Fine. That one I can't argue with."
+ },
+ {
+  "file": "villain-7-beaten6",
+  "voice": "Noah",
+  "text": "[conceding] You said it straight. I'll take it."
+ },
+ {
+  "file": "villain-7-beaten7",
+  "voice": "Noah",
+  "text": "[nodding] Okay, that sounded like you meant it."
+ },
+ {
+  "file": "villain-7-beaten8",
+  "voice": "Noah",
+  "text": "[reluctant] Alright, alright. I'm listening."
+ },
+ {
+  "file": "villain-7-beaten9",
+  "voice": "Noah",
+  "text": "[surprised] Wait, that actually holds up."
+ },
+ {
+  "file": "villain-7-beaten10",
+  "voice": "Noah",
+  "text": "[grudging] No 'maybe' that time. Noticed."
+ },
+ {
+  "file": "villain-7-beaten11",
+  "voice": "Noah",
+  "text": "[conceding] Yeah, okay. You win this one."
+ },
+ {
+  "file": "villain-8-hostile10",
+  "voice": "Sandra",
+  "text": "[cutting in] Oh, a gap! Well, as I was saying..."
+ },
+ {
+  "file": "villain-8-hostile11",
+  "voice": "Sandra",
+  "text": "[eager] While you're thinking, a quick story!"
+ },
+ {
+  "file": "villain-8-hostile12",
+  "voice": "Sandra",
+  "text": "[bursting] Ooh, ooh, is it my turn?"
+ },
+ {
+  "file": "villain-8-hostile13",
+  "voice": "Sandra",
+  "text": "[cheerful] You pause, I'll fill. Teamwork!"
+ },
+ {
+  "file": "villain-8-hostile14",
+  "voice": "Sandra",
+  "text": "[cutting in] Funny you should stop there, because..."
+ },
+ {
+  "file": "villain-8-hostile15",
+  "voice": "Sandra",
+  "text": "[eager] Are you done? You sounded done."
+ },
+ {
+  "file": "villain-8-hostile16",
+  "voice": "Sandra",
+  "text": "[bright] I'll take that silence if you're not using it."
+ },
+ {
+  "file": "villain-8-hostile17",
+  "voice": "Sandra",
+  "text": "[huffing] Honestly, I could have told three stories by now."
+ },
+ {
+  "file": "villain-8-hostile18",
+  "voice": "Sandra",
+  "text": "[cutting in] Speaking of long waits, my hedge needs trimming!"
+ },
+ {
+  "file": "villain-8-hostile19",
+  "voice": "Sandra",
+  "text": "[cheerful] Hello? Shall I carry on for you?"
+ },
+ {
+  "file": "villain-8-hostile20",
+  "voice": "Sandra",
+  "text": "[eager] Quick thought while there's a lull!"
+ },
+ {
+  "file": "villain-8-hostile21",
+  "voice": "Sandra",
+  "text": "[bursting] Oh, I know this one! Let me!"
+ },
+ {
+  "file": "villain-8-hostile22",
+  "voice": "Sandra",
+  "text": "[fidgeting] I've got so much to add, you know."
+ },
+ {
+  "file": "villain-8-hostile23",
+  "voice": "Sandra",
+  "text": "[cutting in] Sorry, was that a full stop or a breath?"
+ },
+ {
+  "file": "villain-8-hostile24",
+  "voice": "Sandra",
+  "text": "[bright] Pass it over here, I'll finish it!"
+ },
+ {
+  "file": "villain-8-hostile25",
+  "voice": "Sandra",
+  "text": "[eager] That's a lovely long pause. May I?"
+ },
+ {
+  "file": "villain-8-hostile26",
+  "voice": "Sandra",
+  "text": "[chatty] You know who'd fill that silence? Me."
+ },
+ {
+  "file": "villain-8-hostile27",
+  "voice": "Sandra",
+  "text": "[huffing] Some of us have things to say, you know."
+ },
+ {
+  "file": "villain-8-hostile28",
+  "voice": "Sandra",
+  "text": "[cutting in] Right, if nobody's talking..."
+ },
+ {
+  "file": "villain-8-hostile29",
+  "voice": "Sandra",
+  "text": "[cheerful] Don't mind me, just keeping the chat alive!"
+ },
+ {
+  "file": "villain-8-hostile30",
+  "voice": "Sandra",
+  "text": "[eager] Ooh, quiet! Did I tell you about my bins?"
+ },
+ {
+  "file": "villain-8-hostile31",
+  "voice": "Sandra",
+  "text": "[bursting] I can't bear a silence! Can anyone?"
+ },
+ {
+  "file": "villain-8-hostile32",
+  "voice": "Sandra",
+  "text": "[bright] Need a word? I've got hundreds!"
+ },
+ {
+  "file": "villain-8-hostile33",
+  "voice": "Sandra",
+  "text": "[cutting in] Anyway! Enough from you, perhaps?"
+ },
+ {
+  "file": "villain-8-hostile34",
+  "voice": "Sandra",
+  "text": "[chatty] Every time you stop, I think it's my go."
+ },
+ {
+  "file": "villain-8-hostile35",
+  "voice": "Sandra",
+  "text": "[eager] Me next! Me next!"
+ },
+ {
+  "file": "villain-8-hostile36",
+  "voice": "Sandra",
+  "text": "[huffing] Well, don't just stand there breathing."
+ },
+ {
+  "file": "villain-8-hostile37",
+  "voice": "Sandra",
+  "text": "[cheerful] I've prepared a few remarks, just in case!"
+ },
+ {
+  "file": "villain-8-beaten4",
+  "voice": "Sandra",
+  "text": "[deflated] Not one pause. I've been waiting ages."
+ },
+ {
+  "file": "villain-8-beaten5",
+  "voice": "Sandra",
+  "text": "[grumbling] Well, I can't get a word in. Lovely."
+ },
+ {
+  "file": "villain-8-beaten6",
+  "voice": "Sandra",
+  "text": "[surprised] Oh! I forgot what I was going to say."
+ },
+ {
+  "file": "villain-8-beaten7",
+  "voice": "Sandra",
+  "text": "[resigned] No, no, you go on. You're on a roll."
+ },
+ {
+  "file": "villain-8-beaten8",
+  "voice": "Sandra",
+  "text": "[grudging] I suppose my story can wait."
+ },
+ {
+  "file": "villain-8-beaten9",
+  "voice": "Sandra",
+  "text": "[sighing] Seamless. How very inconsiderate of you."
+ },
+ {
+  "file": "villain-8-beaten10",
+  "voice": "Sandra",
+  "text": "[cheerful] Oh, go on then. I'm actually enjoying it."
+ },
+ {
+  "file": "villain-8-beaten11",
+  "voice": "Sandra",
+  "text": "[deflated] There goes my moment. Nicely spoken."
+ },
+ {
+  "file": "villain-9-hostile10",
+  "voice": "Elliot",
+  "text": "[smug] That opening put the front row to sleep."
+ },
+ {
+  "file": "villain-9-hostile11",
+  "voice": "Elliot",
+  "text": "[murmuring] I'd have had them by the first line."
+ },
+ {
+  "file": "villain-9-hostile12",
+  "voice": "Elliot",
+  "text": "[quiet laugh] Is the energy arriving separately?"
+ },
+ {
+  "file": "villain-9-hostile13",
+  "voice": "Elliot",
+  "text": "[dismissive] Limp start. Hard to recover from that."
+ },
+ {
+  "file": "villain-9-hostile14",
+  "voice": "Elliot",
+  "text": "[smug] My warm-up has more zip than this."
+ },
+ {
+  "file": "villain-9-hostile15",
+  "voice": "Elliot",
+  "text": "[under breath] No hook. Not even a small one."
+ },
+ {
+  "file": "villain-9-hostile16",
+  "voice": "Elliot",
+  "text": "[smug] First ten seconds matter. Those were wasted."
+ },
+ {
+  "file": "villain-9-hostile17",
+  "voice": "Elliot",
+  "text": "[murmuring] Flat as a rehearsal read-through."
+ },
+ {
+  "file": "villain-9-hostile18",
+  "voice": "Elliot",
+  "text": "[dismissive] I've given better toasts half asleep."
+ },
+ {
+  "file": "villain-9-hostile19",
+  "voice": "Elliot",
+  "text": "[smug] Shall I show you how an opening works?"
+ },
+ {
+  "file": "villain-9-hostile20",
+  "voice": "Elliot",
+  "text": "[quiet laugh] The room was warmer before you began."
+ },
+ {
+  "file": "villain-9-hostile21",
+  "voice": "Elliot",
+  "text": "[under breath] All that stage, and no spark."
+ },
+ {
+  "file": "villain-9-hostile22",
+  "voice": "Elliot",
+  "text": "[smug] I open with a story. You opened with a sigh."
+ },
+ {
+  "file": "villain-9-hostile23",
+  "voice": "Elliot",
+  "text": "[dismissive] That's not a start. That's a throat clearing."
+ },
+ {
+  "file": "villain-9-hostile24",
+  "voice": "Elliot",
+  "text": "[murmuring] Come on, give me some competition."
+ },
+ {
+  "file": "villain-9-hostile25",
+  "voice": "Elliot",
+  "text": "[smug] My slot is next. They'll notice the difference."
+ },
+ {
+  "file": "villain-9-hostile26",
+  "voice": "Elliot",
+  "text": "[dry] You're saving the energy for later, I assume."
+ },
+ {
+  "file": "villain-9-hostile27",
+  "voice": "Elliot",
+  "text": "[under breath] Sleepy. The whole first minute, sleepy."
+ },
+ {
+  "file": "villain-9-hostile28",
+  "voice": "Elliot",
+  "text": "[smug] I'd have walked on with a line, not a mumble."
+ },
+ {
+  "file": "villain-9-hostile29",
+  "voice": "Elliot",
+  "text": "[dismissive] Tired delivery. And we've only just begun."
+ },
+ {
+  "file": "villain-9-hostile30",
+  "voice": "Elliot",
+  "text": "[quiet laugh] That landed like a wet napkin."
+ },
+ {
+  "file": "villain-9-hostile31",
+  "voice": "Elliot",
+  "text": "[smug] Lift it. Or hand me the microphone."
+ },
+ {
+  "file": "villain-9-hostile32",
+  "voice": "Elliot",
+  "text": "[murmuring] Where's the drive? I'm not hearing any."
+ },
+ {
+  "file": "villain-9-hostile33",
+  "voice": "Elliot",
+  "text": "[dismissive] Low battery up there, friend."
+ },
+ {
+  "file": "villain-9-hostile34",
+  "voice": "Elliot",
+  "text": "[smug] This makes my set look even better."
+ },
+ {
+  "file": "villain-9-hostile35",
+  "voice": "Elliot",
+  "text": "[under breath] Slow fade from the very first word."
+ },
+ {
+  "file": "villain-9-hostile36",
+  "voice": "Elliot",
+  "text": "[smug] Openings are my speciality. Clearly not yours."
+ },
+ {
+  "file": "villain-9-hostile37",
+  "voice": "Elliot",
+  "text": "[dry] Call that an entrance?"
+ },
+ {
+  "file": "villain-9-beaten4",
+  "voice": "Elliot",
+  "text": "[tight] Fine. That opening was sharp."
+ },
+ {
+  "file": "villain-9-beaten5",
+  "voice": "Elliot",
+  "text": "[grudging] I couldn't have lifted the room faster."
+ },
+ {
+  "file": "villain-9-beaten6",
+  "voice": "Elliot",
+  "text": "[quiet] Hm. I might steal that first line."
+ },
+ {
+  "file": "villain-9-beaten7",
+  "voice": "Elliot",
+  "text": "[surprised] Where was that energy hiding?"
+ },
+ {
+  "file": "villain-9-beaten8",
+  "voice": "Elliot",
+  "text": "[reluctant] Alright. You're real competition."
+ },
+ {
+  "file": "villain-9-beaten9",
+  "voice": "Elliot",
+  "text": "[tight] Good. Annoyingly good."
+ },
+ {
+  "file": "villain-9-beaten10",
+  "voice": "Elliot",
+  "text": "[grudging] I'd follow that, and I'd be nervous."
+ },
+ {
+  "file": "villain-9-beaten11",
+  "voice": "Elliot",
+  "text": "[quiet] Okay. The stage is yours."
+ },
+ {
+  "file": "villain-10-hostile10",
+  "voice": "Miriam",
+  "text": "[flat] Dropped. Half a point."
+ },
+ {
+  "file": "villain-10-hostile11",
+  "voice": "Miriam",
+  "text": "[cool] Pace slipped. Noted."
+ },
+ {
+  "file": "villain-10-hostile12",
+  "voice": "Miriam",
+  "text": "[neutral] Weak ending. Deducted."
+ },
+ {
+  "file": "villain-10-hostile13",
+  "voice": "Miriam",
+  "text": "[flat] That faded. Mark it."
+ },
+ {
+  "file": "villain-10-hostile14",
+  "voice": "Miriam",
+  "text": "[even] Below standard."
+ },
+ {
+  "file": "villain-10-hostile15",
+  "voice": "Miriam",
+  "text": "[cool] Energy fell. I saw."
+ },
+ {
+  "file": "villain-10-hostile16",
+  "voice": "Miriam",
+  "text": "[flat] Sloppy transition."
+ },
+ {
+  "file": "villain-10-hostile17",
+  "voice": "Miriam",
+  "text": "[neutral] Volume dropped. Minus two."
+ },
+ {
+  "file": "villain-10-hostile18",
+  "voice": "Miriam",
+  "text": "[cool] Unsteady. Scored accordingly."
+ },
+ {
+  "file": "villain-10-hostile19",
+  "voice": "Miriam",
+  "text": "[flat] Not your best."
+ },
+ {
+  "file": "villain-10-hostile20",
+  "voice": "Miriam",
+  "text": "[even] Clarity lost. Recorded."
+ },
+ {
+  "file": "villain-10-hostile21",
+  "voice": "Miriam",
+  "text": "[flat] You sagged there."
+ },
+ {
+  "file": "villain-10-hostile22",
+  "voice": "Miriam",
+  "text": "[cool] Pen down. Disappointing."
+ },
+ {
+  "file": "villain-10-hostile23",
+  "voice": "Miriam",
+  "text": "[neutral] Lower score, that section."
+ },
+ {
+  "file": "villain-10-hostile24",
+  "voice": "Miriam",
+  "text": "[flat] Uneven. Again."
+ },
+ {
+  "file": "villain-10-hostile25",
+  "voice": "Miriam",
+  "text": "[even] That slipped a grade."
+ },
+ {
+  "file": "villain-10-hostile26",
+  "voice": "Miriam",
+  "text": "[cool] Momentum gone."
+ },
+ {
+  "file": "villain-10-hostile27",
+  "voice": "Miriam",
+  "text": "[flat] Timing off. Penalty."
+ },
+ {
+  "file": "villain-10-hostile28",
+  "voice": "Miriam",
+  "text": "[neutral] Hesitation. That counts."
+ },
+ {
+  "file": "villain-10-hostile29",
+  "voice": "Miriam",
+  "text": "[flat] Slight dip. Still a dip."
+ },
+ {
+  "file": "villain-10-hostile30",
+  "voice": "Miriam",
+  "text": "[cool] Focus wavered. Marked."
+ },
+ {
+  "file": "villain-10-hostile31",
+  "voice": "Miriam",
+  "text": "[even] Standard not met."
+ },
+ {
+  "file": "villain-10-hostile32",
+  "voice": "Miriam",
+  "text": "[flat] Trailing off. Costly."
+ },
+ {
+  "file": "villain-10-hostile33",
+  "voice": "Miriam",
+  "text": "[neutral] Next section. Improve."
+ },
+ {
+  "file": "villain-10-hostile34",
+  "voice": "Miriam",
+  "text": "[cool] I expected more."
+ },
+ {
+  "file": "villain-10-hostile35",
+  "voice": "Miriam",
+  "text": "[flat] Filler word. Deduction."
+ },
+ {
+  "file": "villain-10-hostile36",
+  "voice": "Miriam",
+  "text": "[even] Score going down."
+ },
+ {
+  "file": "villain-10-hostile37",
+  "voice": "Miriam",
+  "text": "[flat] Recover. Quickly."
+ },
+ {
+  "file": "villain-10-beaten4",
+  "voice": "Miriam",
+  "text": "[even] No deductions."
+ },
+ {
+  "file": "villain-10-beaten5",
+  "voice": "Miriam",
+  "text": "[neutral] Clean. Top band."
+ },
+ {
+  "file": "villain-10-beaten6",
+  "voice": "Miriam",
+  "text": "[cool] Nothing to mark down."
+ },
+ {
+  "file": "villain-10-beaten7",
+  "voice": "Miriam",
+  "text": "[even] Held throughout. Well done."
+ },
+ {
+  "file": "villain-10-beaten8",
+  "voice": "Miriam",
+  "text": "[flat] High score. Deserved."
+ },
+ {
+  "file": "villain-10-beaten9",
+  "voice": "Miriam",
+  "text": "[neutral] Controlled. Precise. Good."
+ },
+ {
+  "file": "villain-10-beaten10",
+  "voice": "Miriam",
+  "text": "[even] I've stopped writing."
+ },
+ {
+  "file": "villain-10-beaten11",
+  "voice": "Miriam",
+  "text": "[cool] That passes. Comfortably."
+ },
+ {
+  "file": "villain-11-hostile10",
+  "voice": "Martin",
+  "text": "[sharp] Lips! Teeth! Tongue! Use all three!"
+ },
+ {
+  "file": "villain-11-hostile11",
+  "voice": "Martin",
+  "text": "[stern] Is that a word or a hum?"
+ },
+ {
+  "file": "villain-11-hostile12",
+  "voice": "Martin",
+  "text": "[cross] Take the marbles out and try again."
+ },
+ {
+  "file": "villain-11-hostile13",
+  "voice": "Martin",
+  "text": "[sharp] Crisp, please! Not porridge!"
+ },
+ {
+  "file": "villain-11-hostile14",
+  "voice": "Martin",
+  "text": "[stern] Every syllable deserves an airing."
+ },
+ {
+  "file": "villain-11-hostile15",
+  "voice": "Martin",
+  "text": "[irritated] You swallowed that whole sentence."
+ },
+ {
+  "file": "villain-11-hostile16",
+  "voice": "Martin",
+  "text": "[calling] Project to the back row!"
+ },
+ {
+  "file": "villain-11-hostile17",
+  "voice": "Martin",
+  "text": "[sharp] Diction! Diction! Diction!"
+ },
+ {
+  "file": "villain-11-hostile18",
+  "voice": "Martin",
+  "text": "[stern] I heard vowels. Where were the rest?"
+ },
+ {
+  "file": "villain-11-hostile19",
+  "voice": "Martin",
+  "text": "[cross] Don't chew your words. Speak them."
+ },
+ {
+  "file": "villain-11-hostile20",
+  "voice": "Martin",
+  "text": "[sharp] Finish the word before starting the next!"
+ },
+ {
+  "file": "villain-11-hostile21",
+  "voice": "Martin",
+  "text": "[stern] That ran together like wet ink."
+ },
+ {
+  "file": "villain-11-hostile22",
+  "voice": "Martin",
+  "text": "[irritated] Speak to us, not to your shoes."
+ },
+ {
+  "file": "villain-11-hostile23",
+  "voice": "Martin",
+  "text": "[calling] Sound your t's and d's!"
+ },
+ {
+  "file": "villain-11-hostile24",
+  "voice": "Martin",
+  "text": "[sharp] Slurring! I won't have it!"
+ },
+ {
+  "file": "villain-11-hostile25",
+  "voice": "Martin",
+  "text": "[stern] Once more, and shape each word."
+ },
+ {
+  "file": "villain-11-hostile26",
+  "voice": "Martin",
+  "text": "[cross] That came out as one long smudge."
+ },
+ {
+  "file": "villain-11-hostile27",
+  "voice": "Martin",
+  "text": "[sharp] Chin up and articulate!"
+ },
+ {
+  "file": "villain-11-hostile28",
+  "voice": "Martin",
+  "text": "[stern] Muttering is for corridors, not stages."
+ },
+ {
+  "file": "villain-11-hostile29",
+  "voice": "Martin",
+  "text": "[irritated] Half of that never left your mouth."
+ },
+ {
+  "file": "villain-11-hostile30",
+  "voice": "Martin",
+  "text": "[calling] Separate your words, please!"
+ },
+ {
+  "file": "villain-11-hostile31",
+  "voice": "Martin",
+  "text": "[sharp] Clarity! It costs nothing!"
+ },
+ {
+  "file": "villain-11-hostile32",
+  "voice": "Martin",
+  "text": "[stern] I shall wait until you speak distinctly."
+ },
+ {
+  "file": "villain-11-hostile33",
+  "voice": "Martin",
+  "text": "[cross] That was a murmur, not a sentence."
+ },
+ {
+  "file": "villain-11-hostile34",
+  "voice": "Martin",
+  "text": "[sharp] Sharpen it up! Too woolly by half!"
+ },
+ {
+  "file": "villain-11-hostile35",
+  "voice": "Martin",
+  "text": "[stern] Slow down and pronounce it properly."
+ },
+ {
+  "file": "villain-11-hostile36",
+  "voice": "Martin",
+  "text": "[irritated] I'd need subtitles for that last part."
+ },
+ {
+  "file": "villain-11-hostile37",
+  "voice": "Martin",
+  "text": "[sharp] Out loud and distinct, if you please!"
+ },
+ {
+  "file": "villain-11-beaten4",
+  "voice": "Martin",
+  "text": "[pleased] Crisp as a new page. Well done."
+ },
+ {
+  "file": "villain-11-beaten5",
+  "voice": "Martin",
+  "text": "[satisfied] I heard every consonant. Splendid."
+ },
+ {
+  "file": "villain-11-beaten6",
+  "voice": "Martin",
+  "text": "[warm] Now, that is proper diction."
+ },
+ {
+  "file": "villain-11-beaten7",
+  "voice": "Martin",
+  "text": "[surprised] Good gracious. Not a mumble in sight."
+ },
+ {
+  "file": "villain-11-beaten8",
+  "voice": "Martin",
+  "text": "[approving] Gold star for clarity."
+ },
+ {
+  "file": "villain-11-beaten9",
+  "voice": "Martin",
+  "text": "[pleased] Distinct, measured, audible. Excellent."
+ },
+ {
+  "file": "villain-11-beaten10",
+  "voice": "Martin",
+  "text": "[grudging] Hm. I can put the chalk down."
+ },
+ {
+  "file": "villain-11-beaten11",
+  "voice": "Martin",
+  "text": "[warm] You may go to the top of the class."
+ },
+ {
+  "file": "villain-12-hostile10",
+  "voice": "Marlene",
+  "text": "[deadpan] Lovely. Now try it without the opera."
+ },
+ {
+  "file": "villain-12-hostile11",
+  "voice": "Marlene",
+  "text": "[dry] Was that a whisper, then a shout? Bold."
+ },
+ {
+  "file": "villain-12-hostile12",
+  "voice": "Marlene",
+  "text": "[flat] The balcony heard you. Twice."
+ },
+ {
+  "file": "villain-12-hostile13",
+  "voice": "Marlene",
+  "text": "[dry] Somebody's auditioning."
+ },
+ {
+  "file": "villain-12-hostile14",
+  "voice": "Marlene",
+  "text": "[deadpan] Ah, the dramatic pause. How original."
+ },
+ {
+  "file": "villain-12-hostile15",
+  "voice": "Marlene",
+  "text": "[sighing] Up, down, up, down. I'm seasick."
+ },
+ {
+  "file": "villain-12-hostile16",
+  "voice": "Marlene",
+  "text": "[dry] It's a speech, darling, not a tragedy."
+ },
+ {
+  "file": "villain-12-hostile17",
+  "voice": "Marlene",
+  "text": "[flat] Save some for the second act."
+ },
+ {
+  "file": "villain-12-hostile18",
+  "voice": "Marlene",
+  "text": "[deadpan] I felt nothing. Loudly."
+ },
+ {
+  "file": "villain-12-hostile19",
+  "voice": "Marlene",
+  "text": "[dry] Chewing the scenery again, I see."
+ },
+ {
+  "file": "villain-12-hostile20",
+  "voice": "Marlene",
+  "text": "[low] You're performing. Try talking."
+ },
+ {
+  "file": "villain-12-hostile21",
+  "voice": "Marlene",
+  "text": "[dry] Volume is not the same as meaning."
+ },
+ {
+  "file": "villain-12-hostile22",
+  "voice": "Marlene",
+  "text": "[deadpan] And the award for most acting goes to you."
+ },
+ {
+  "file": "villain-12-hostile23",
+  "voice": "Marlene",
+  "text": "[flat] Rein it in."
+ },
+ {
+  "file": "villain-12-hostile24",
+  "voice": "Marlene",
+  "text": "[dry] That swoop in pitch. Was it on purpose?"
+ },
+ {
+  "file": "villain-12-hostile25",
+  "voice": "Marlene",
+  "text": "[sighing] Every line cannot be the climax."
+ },
+ {
+  "file": "villain-12-hostile26",
+  "voice": "Marlene",
+  "text": "[deadpan] Oh good, a trembling whisper. Classic."
+ },
+ {
+  "file": "villain-12-hostile27",
+  "voice": "Marlene",
+  "text": "[dry] I've seen pantomimes with more restraint."
+ },
+ {
+  "file": "villain-12-hostile28",
+  "voice": "Marlene",
+  "text": "[flat] Too much. Far too much."
+ },
+ {
+  "file": "villain-12-hostile29",
+  "voice": "Marlene",
+  "text": "[dry] Who are you playing right now?"
+ },
+ {
+  "file": "villain-12-hostile30",
+  "voice": "Marlene",
+  "text": "[deadpan] Stirring. For somebody, presumably."
+ },
+ {
+  "file": "villain-12-hostile31",
+  "voice": "Marlene",
+  "text": "[low] Drop the voice. The fake one."
+ },
+ {
+  "file": "villain-12-hostile32",
+  "voice": "Marlene",
+  "text": "[dry] Loud, soft, loud. Pick a lane."
+ },
+ {
+  "file": "villain-12-hostile33",
+  "voice": "Marlene",
+  "text": "[sighing] The ham is strong tonight."
+ },
+ {
+  "file": "villain-12-hostile34",
+  "voice": "Marlene",
+  "text": "[deadpan] Curtain. Please. Curtain."
+ },
+ {
+  "file": "villain-12-hostile35",
+  "voice": "Marlene",
+  "text": "[dry] You shouted the comma."
+ },
+ {
+  "file": "villain-12-hostile36",
+  "voice": "Marlene",
+  "text": "[flat] Nobody talks like that. Nobody."
+ },
+ {
+  "file": "villain-12-hostile37",
+  "voice": "Marlene",
+  "text": "[dry] Subtlety called. You missed it."
+ },
+ {
+  "file": "villain-12-beaten4",
+  "voice": "Marlene",
+  "text": "[low] No tricks. Good."
+ },
+ {
+  "file": "villain-12-beaten5",
+  "voice": "Marlene",
+  "text": "[quiet] You just talked to us. Finally."
+ },
+ {
+  "file": "villain-12-beaten6",
+  "voice": "Marlene",
+  "text": "[grudging] Restraint. I didn't expect it."
+ },
+ {
+  "file": "villain-12-beaten7",
+  "voice": "Marlene",
+  "text": "[low] That was true. Don't spoil it."
+ },
+ {
+  "file": "villain-12-beaten8",
+  "voice": "Marlene",
+  "text": "[surprised] Huh. I forgot to be bored."
+ },
+ {
+  "file": "villain-12-beaten9",
+  "voice": "Marlene",
+  "text": "[quiet] Plain and steady. I believed it."
+ },
+ {
+  "file": "villain-12-beaten10",
+  "voice": "Marlene",
+  "text": "[dry] Fine. I'd pay for a ticket."
+ },
+ {
+  "file": "villain-12-beaten11",
+  "voice": "Marlene",
+  "text": "[low] Understated. Well played."
+ },
+ {
+  "file": "villain-13-hostile10",
+  "voice": "Rusty",
+  "text": "[laughing] Whoo, that went sideways!"
+ },
+ {
+  "file": "villain-13-hostile11",
+  "voice": "Rusty",
+  "text": "[jeering] Somebody get the hook!"
+ },
+ {
+  "file": "villain-13-hostile12",
+  "voice": "Rusty",
+  "text": "[cackling] Ha! Say that part again, I dare ya!"
+ },
+ {
+  "file": "villain-13-hostile13",
+  "voice": "Rusty",
+  "text": "[whooping] Swing and a miss, champ!"
+ },
+ {
+  "file": "villain-13-hostile14",
+  "voice": "Rusty",
+  "text": "[laughing] I've heard better from a busted radio!"
+ },
+ {
+  "file": "villain-13-hostile15",
+  "voice": "Rusty",
+  "text": "[jeering] Boo! Bring back the silence!"
+ },
+ {
+  "file": "villain-13-hostile16",
+  "voice": "Rusty",
+  "text": "[snorting] Was that the speech or the sound check?"
+ },
+ {
+  "file": "villain-13-hostile17",
+  "voice": "Rusty",
+  "text": "[mocking] Uh, um, er, ah! Great tune, buddy!"
+ },
+ {
+  "file": "villain-13-hostile18",
+  "voice": "Rusty",
+  "text": "[cackling] My truck starts smoother than that!"
+ },
+ {
+  "file": "villain-13-hostile19",
+  "voice": "Rusty",
+  "text": "[heckling] Hey, wake me for the good part!"
+ },
+ {
+  "file": "villain-13-hostile20",
+  "voice": "Rusty",
+  "text": "[laughing] You lost the plot and the map!"
+ },
+ {
+  "file": "villain-13-hostile21",
+  "voice": "Rusty",
+  "text": "[jeering] Is there an intermission? Asking for me!"
+ },
+ {
+  "file": "villain-13-hostile22",
+  "voice": "Rusty",
+  "text": "[whooping] Whoa, slow down, turbo! Ha!"
+ },
+ {
+  "file": "villain-13-hostile23",
+  "voice": "Rusty",
+  "text": "[snorting] That pause had its own zip code!"
+ },
+ {
+  "file": "villain-13-hostile24",
+  "voice": "Rusty",
+  "text": "[cackling] Oh, this is better than the rodeo!"
+ },
+ {
+  "file": "villain-13-hostile25",
+  "voice": "Rusty",
+  "text": "[heckling] Speak up or sit down, buddy!"
+ },
+ {
+  "file": "villain-13-hostile26",
+  "voice": "Rusty",
+  "text": "[laughing] That sentence fell right off the porch!"
+ },
+ {
+  "file": "villain-13-hostile27",
+  "voice": "Rusty",
+  "text": "[mocking] Blah, blah, blah! Got anything else?"
+ },
+ {
+  "file": "villain-13-hostile28",
+  "voice": "Rusty",
+  "text": "[jeering] I want a refund, and it was free!"
+ },
+ {
+  "file": "villain-13-hostile29",
+  "voice": "Rusty",
+  "text": "[cackling] Ha! Tangled up like fishing line!"
+ },
+ {
+  "file": "villain-13-hostile30",
+  "voice": "Rusty",
+  "text": "[whooping] Yee-haw, another um! That's ten!"
+ },
+ {
+  "file": "villain-13-hostile31",
+  "voice": "Rusty",
+  "text": "[heckling] Hey champ, the point's over that way!"
+ },
+ {
+  "file": "villain-13-hostile32",
+  "voice": "Rusty",
+  "text": "[laughing] My rooster's got better timing!"
+ },
+ {
+  "file": "villain-13-hostile33",
+  "voice": "Rusty",
+  "text": "[snorting] You practise that? Really?"
+ },
+ {
+  "file": "villain-13-hostile34",
+  "voice": "Rusty",
+  "text": "[jeering] Boring! Do a trick or something!"
+ },
+ {
+  "file": "villain-13-hostile35",
+  "voice": "Rusty",
+  "text": "[cackling] Flatter than yesterday's soda!"
+ },
+ {
+  "file": "villain-13-hostile36",
+  "voice": "Rusty",
+  "text": "[heckling] Whole lotta talking, not much saying!"
+ },
+ {
+  "file": "villain-13-hostile37",
+  "voice": "Rusty",
+  "text": "[laughing] Keep going, I need the laughs!"
+ },
+ {
+  "file": "villain-13-beaten4",
+  "voice": "Rusty",
+  "text": "[surprised] Well, shucks. That was good."
+ },
+ {
+  "file": "villain-13-beaten5",
+  "voice": "Rusty",
+  "text": "[grudging] Okay, okay, I'll quit hollering."
+ },
+ {
+  "file": "villain-13-beaten6",
+  "voice": "Rusty",
+  "text": "[laughing] Ha! Can't heckle that. No fair."
+ },
+ {
+  "file": "villain-13-beaten7",
+  "voice": "Rusty",
+  "text": "[whooping] Now that's a speech, buddy!"
+ },
+ {
+  "file": "villain-13-beaten8",
+  "voice": "Rusty",
+  "text": "[surprised] Huh. Smooth as a new road."
+ },
+ {
+  "file": "villain-13-beaten9",
+  "voice": "Rusty",
+  "text": "[grudging] Fine, I'm clapping. Don't tell nobody."
+ },
+ {
+  "file": "villain-13-beaten10",
+  "voice": "Rusty",
+  "text": "[impressed] Well, I'll be. You shut me up."
+ },
+ {
+  "file": "villain-13-beaten11",
+  "voice": "Rusty",
+  "text": "[laughing] Alright, champ, you got yourself a fan!"
+ },
+ {
+  "file": "villain-14-hostile10",
+  "voice": "Ragnar",
+  "text": "[cold] Still nothing."
+ },
+ {
+  "file": "villain-14-hostile11",
+  "voice": "Ragnar",
+  "text": "[low] Try harder."
+ },
+ {
+  "file": "villain-14-hostile12",
+  "voice": "Ragnar",
+  "text": "[flat] Not impressed."
+ },
+ {
+  "file": "villain-14-hostile13",
+  "voice": "Ragnar",
+  "text": "[low growl] Speak. Or sit."
+ },
+ {
+  "file": "villain-14-hostile14",
+  "voice": "Ragnar",
+  "text": "[cold] You lost the room."
+ },
+ {
+  "file": "villain-14-hostile15",
+  "voice": "Ragnar",
+  "text": "[low] I expected little. Got less."
+ },
+ {
+  "file": "villain-14-hostile16",
+  "voice": "Ragnar",
+  "text": "[flat] Empty words."
+ },
+ {
+  "file": "villain-14-hostile17",
+  "voice": "Ragnar",
+  "text": "[cold] Your voice gave out."
+ },
+ {
+  "file": "villain-14-hostile18",
+  "voice": "Ragnar",
+  "text": "[low] No spine in that sentence."
+ },
+ {
+  "file": "villain-14-hostile19",
+  "voice": "Ragnar",
+  "text": "[low growl] Louder. Once was not enough."
+ },
+ {
+  "file": "villain-14-hostile20",
+  "voice": "Ragnar",
+  "text": "[cold] You hesitated."
+ },
+ {
+  "file": "villain-14-hostile21",
+  "voice": "Ragnar",
+  "text": "[flat] Soft. All of it."
+ },
+ {
+  "file": "villain-14-hostile22",
+  "voice": "Ragnar",
+  "text": "[low] That meant nothing."
+ },
+ {
+  "file": "villain-14-hostile23",
+  "voice": "Ragnar",
+  "text": "[cold] Finish it. If you can."
+ },
+ {
+  "file": "villain-14-hostile24",
+  "voice": "Ragnar",
+  "text": "[low growl] Stop stalling."
+ },
+ {
+  "file": "villain-14-hostile25",
+  "voice": "Ragnar",
+  "text": "[flat] I've walked out on better."
+ },
+ {
+  "file": "villain-14-hostile26",
+  "voice": "Ragnar",
+  "text": "[cold] Words. No weight."
+ },
+ {
+  "file": "villain-14-hostile27",
+  "voice": "Ragnar",
+  "text": "[low] You flinched on that line."
+ },
+ {
+  "file": "villain-14-hostile28",
+  "voice": "Ragnar",
+  "text": "[slow] I rode a long way for this?"
+ },
+ {
+  "file": "villain-14-hostile29",
+  "voice": "Ragnar",
+  "text": "[cold] Thin. Very thin."
+ },
+ {
+  "file": "villain-14-hostile30",
+  "voice": "Ragnar",
+  "text": "[low] Stand behind your words."
+ },
+ {
+  "file": "villain-14-hostile31",
+  "voice": "Ragnar",
+  "text": "[flat] Not worth the silence it broke."
+ },
+ {
+  "file": "villain-14-hostile32",
+  "voice": "Ragnar",
+  "text": "[low growl] Enough ums."
+ },
+ {
+  "file": "villain-14-hostile33",
+  "voice": "Ragnar",
+  "text": "[cold] You're fading."
+ },
+ {
+  "file": "villain-14-hostile34",
+  "voice": "Ragnar",
+  "text": "[low] No fire. Just smoke."
+ },
+ {
+  "file": "villain-14-hostile35",
+  "voice": "Ragnar",
+  "text": "[flat] Forgettable. Already forgotten."
+ },
+ {
+  "file": "villain-14-hostile36",
+  "voice": "Ragnar",
+  "text": "[cold] Steady your voice."
+ },
+ {
+  "file": "villain-14-hostile37",
+  "voice": "Ragnar",
+  "text": "[slow] I'm still not listening."
+ },
+ {
+  "file": "villain-14-beaten4",
+  "voice": "Ragnar",
+  "text": "[low] Good. Keep talking."
+ },
+ {
+  "file": "villain-14-beaten5",
+  "voice": "Ragnar",
+  "text": "[slow] That had weight."
+ },
+ {
+  "file": "villain-14-beaten6",
+  "voice": "Ragnar",
+  "text": "[low] Hm. You held steady."
+ },
+ {
+  "file": "villain-14-beaten7",
+  "voice": "Ragnar",
+  "text": "[quiet] I heard you."
+ },
+ {
+  "file": "villain-14-beaten8",
+  "voice": "Ragnar",
+  "text": "[low] Strong words. Well carried."
+ },
+ {
+  "file": "villain-14-beaten9",
+  "voice": "Ragnar",
+  "text": "[grudging] You earned the quiet."
+ },
+ {
+  "file": "villain-14-beaten10",
+  "voice": "Ragnar",
+  "text": "[slow] Few do that. You did."
+ },
+ {
+  "file": "villain-14-beaten11",
+  "voice": "Ragnar",
+  "text": "[low] I'll stay. For now."
+ },
+ {
+  "file": "villain-15-hostile10",
+  "voice": "Niki",
+  "text": "[gasps] Wow. That many ums? Not okay."
+ },
+ {
+  "file": "villain-15-hostile11",
+  "voice": "Niki",
+  "text": "[disapproving] Yikes. That stumble needs to be unpacked."
+ },
+ {
+  "file": "villain-15-hostile12",
+  "voice": "Niki",
+  "text": "[offended] Um, the way you said 'um'? Problematic."
+ },
+ {
+  "file": "villain-15-hostile13",
+  "voice": "Niki",
+  "text": "[sharp] Do better. Starting with that sentence."
+ },
+ {
+  "file": "villain-15-hostile14",
+  "voice": "Niki",
+  "text": "[sighing] I'm really uncomfortable with that pause."
+ },
+ {
+  "file": "villain-15-hostile15",
+  "voice": "Niki",
+  "text": "[stern] We need to talk about your 'likes'."
+ },
+ {
+  "file": "villain-15-hostile16",
+  "voice": "Niki",
+  "text": "[tutting] That delivery was a choice. A bad one."
+ },
+ {
+  "file": "villain-15-hostile17",
+  "voice": "Niki",
+  "text": "[offended] Excuse me? You just tripped over that line."
+ },
+ {
+  "file": "villain-15-hostile18",
+  "voice": "Niki",
+  "text": "[disapproving] So nobody's going to address that filler?"
+ },
+ {
+  "file": "villain-15-hostile19",
+  "voice": "Niki",
+  "text": "[gasps] Three 'you knows' in a row? Yikes."
+ },
+ {
+  "file": "villain-15-hostile20",
+  "voice": "Niki",
+  "text": "[sharp] Not okay. Say it again, properly."
+ },
+ {
+  "file": "villain-15-hostile21",
+  "voice": "Niki",
+  "text": "[sighing] That fumble really harmed the sentence."
+ },
+ {
+  "file": "villain-15-hostile22",
+  "voice": "Niki",
+  "text": "[stern] I'm calling out that 'er'. Right now."
+ },
+ {
+  "file": "villain-15-hostile23",
+  "voice": "Niki",
+  "text": "[offended] The tone on that restart? So problematic."
+ },
+ {
+  "file": "villain-15-hostile24",
+  "voice": "Niki",
+  "text": "[disapproving] I expected better phrasing. I'm disappointed."
+ },
+ {
+  "file": "villain-15-hostile25",
+  "voice": "Niki",
+  "text": "[tutting] Honestly, hold yourself accountable for that mumble."
+ },
+ {
+  "file": "villain-15-hostile26",
+  "voice": "Niki",
+  "text": "[sharp] That filler was unnecessary and you know it."
+ },
+ {
+  "file": "villain-15-hostile27",
+  "voice": "Niki",
+  "text": "[gasps] Did you just 'basically' me?"
+ },
+ {
+  "file": "villain-15-hostile28",
+  "voice": "Niki",
+  "text": "[sighing] This delivery is making the room unsafe for sentences."
+ },
+ {
+  "file": "villain-15-hostile29",
+  "voice": "Niki",
+  "text": "[stern] Please reflect on that stumble."
+ },
+ {
+  "file": "villain-15-hostile30",
+  "voice": "Niki",
+  "text": "[offended] Wow. Just wow. That wobble was a lot."
+ },
+ {
+  "file": "villain-15-hostile31",
+  "voice": "Niki",
+  "text": "[disapproving] It's giving unprepared. That's not okay."
+ },
+ {
+  "file": "villain-15-hostile32",
+  "voice": "Niki",
+  "text": "[sharp] Educate yourself on where the full stop goes."
+ },
+ {
+  "file": "villain-15-hostile33",
+  "voice": "Niki",
+  "text": "[tutting] Another 'like'? We've talked about this."
+ },
+ {
+  "file": "villain-15-hostile34",
+  "voice": "Niki",
+  "text": "[gasps] I can't believe you botched that line twice."
+ },
+ {
+  "file": "villain-15-hostile35",
+  "voice": "Niki",
+  "text": "[stern] That pause was not the vibe."
+ },
+ {
+  "file": "villain-15-hostile36",
+  "voice": "Niki",
+  "text": "[offended] I'm sorry, but that phrasing was a mess."
+ },
+ {
+  "file": "villain-15-hostile37",
+  "voice": "Niki",
+  "text": "[sighing] Big yikes on that whole last minute."
+ },
+ {
+  "file": "villain-15-beaten4",
+  "voice": "Niki",
+  "text": "[reluctant] Okay. I have nothing to call out."
+ },
+ {
+  "file": "villain-15-beaten5",
+  "voice": "Niki",
+  "text": "[grudging] That was... honestly really clean."
+ },
+ {
+  "file": "villain-15-beaten6",
+  "voice": "Niki",
+  "text": "[surprised] Wait. Zero fillers? I respect that."
+ },
+ {
+  "file": "villain-15-beaten7",
+  "voice": "Niki",
+  "text": "[reluctant] Fine. That delivery was valid."
+ },
+ {
+  "file": "villain-15-beaten8",
+  "voice": "Niki",
+  "text": "[grudging] I looked for a yikes. Found none."
+ },
+ {
+  "file": "villain-15-beaten9",
+  "voice": "Niki",
+  "text": "[surprised] Oh. You actually did better."
+ },
+ {
+  "file": "villain-15-beaten10",
+  "voice": "Niki",
+  "text": "[nodding] I feel heard. Weirdly."
+ },
+ {
+  "file": "villain-15-beaten11",
+  "voice": "Niki",
+  "text": "[reluctant] Okay, that phrasing was kind of flawless."
+ },
+ {
+  "file": "villain-16-hostile10",
+  "voice": "Arjun",
+  "text": "[skeptical] You hedged that twice in one breath."
+ },
+ {
+  "file": "villain-16-hostile11",
+  "voice": "Arjun",
+  "text": "[flat] Not sold."
+ },
+ {
+  "file": "villain-16-hostile12",
+  "voice": "Arjun",
+  "text": "[doubtful] That 'um' right before the big claim? Hmm."
+ },
+ {
+  "file": "villain-16-hostile13",
+  "voice": "Arjun",
+  "text": "[sarcastic] Sure. And I'm the dean."
+ },
+ {
+  "file": "villain-16-hostile14",
+  "voice": "Arjun",
+  "text": "[scoffing] Convince yourself first."
+ },
+ {
+  "file": "villain-16-hostile15",
+  "voice": "Arjun",
+  "text": "[dry] Your voice dropped on the important bit."
+ },
+ {
+  "file": "villain-16-hostile16",
+  "voice": "Arjun",
+  "text": "[skeptical] Why so quiet if it's true?"
+ },
+ {
+  "file": "villain-16-hostile17",
+  "voice": "Arjun",
+  "text": "[flat] I'd want that in writing."
+ },
+ {
+  "file": "villain-16-hostile18",
+  "voice": "Arjun",
+  "text": "[doubtful] You paused like you were checking."
+ },
+ {
+  "file": "villain-16-hostile19",
+  "voice": "Arjun",
+  "text": "[sarcastic] Rock solid. Apart from all the wobbling."
+ },
+ {
+  "file": "villain-16-hostile20",
+  "voice": "Arjun",
+  "text": "[scoffing] Come off it."
+ },
+ {
+  "file": "villain-16-hostile21",
+  "voice": "Arjun",
+  "text": "[dry] 'Possibly' covers a lot of ground."
+ },
+ {
+  "file": "villain-16-hostile22",
+  "voice": "Arjun",
+  "text": "[skeptical] Say it again without the wince."
+ },
+ {
+  "file": "villain-16-hostile23",
+  "voice": "Arjun",
+  "text": "[flat] That didn't sound certain to me."
+ },
+ {
+  "file": "villain-16-hostile24",
+  "voice": "Arjun",
+  "text": "[doubtful] You rushed past that claim pretty quick."
+ },
+ {
+  "file": "villain-16-hostile25",
+  "voice": "Arjun",
+  "text": "[sarcastic] Oh, absolutely. Airtight. Clearly."
+ },
+ {
+  "file": "villain-16-hostile26",
+  "voice": "Arjun",
+  "text": "[scoffing] Even your notes sound unsure."
+ },
+ {
+  "file": "villain-16-hostile27",
+  "voice": "Arjun",
+  "text": "[dry] Lots of words. Not one I'd bet on."
+ },
+ {
+  "file": "villain-16-hostile28",
+  "voice": "Arjun",
+  "text": "[skeptical] That's the third time you've taken it back."
+ },
+ {
+  "file": "villain-16-hostile29",
+  "voice": "Arjun",
+  "text": "[flat] Flimsy. Next."
+ },
+ {
+  "file": "villain-16-hostile30",
+  "voice": "Arjun",
+  "text": "[doubtful] Hm. You mumbled the part that matters."
+ },
+ {
+  "file": "villain-16-hostile31",
+  "voice": "Arjun",
+  "text": "[sarcastic] Great, a confident 'I'm not sure'."
+ },
+ {
+  "file": "villain-16-hostile32",
+  "voice": "Arjun",
+  "text": "[scoffing] Pull the other one."
+ },
+ {
+  "file": "villain-16-hostile33",
+  "voice": "Arjun",
+  "text": "[dry] You sounded surprised by your own point."
+ },
+ {
+  "file": "villain-16-hostile34",
+  "voice": "Arjun",
+  "text": "[skeptical] Which is it? You've said both."
+ },
+ {
+  "file": "villain-16-hostile35",
+  "voice": "Arjun",
+  "text": "[flat] I'm going to need receipts."
+ },
+ {
+  "file": "villain-16-hostile36",
+  "voice": "Arjun",
+  "text": "[doubtful] You swallowed the ending. Suspicious."
+ },
+ {
+  "file": "villain-16-hostile37",
+  "voice": "Arjun",
+  "text": "[sarcastic] Nice story. Shame about the delivery."
+ },
+ {
+  "file": "villain-16-beaten4",
+  "voice": "Arjun",
+  "text": "[conceding] Okay. Sold."
+ },
+ {
+  "file": "villain-16-beaten5",
+  "voice": "Arjun",
+  "text": "[surprised] Huh. No wobble on the big claim."
+ },
+ {
+  "file": "villain-16-beaten6",
+  "voice": "Arjun",
+  "text": "[grudging] Alright, I can't poke a hole in that."
+ },
+ {
+  "file": "villain-16-beaten7",
+  "voice": "Arjun",
+  "text": "[nodding] Direct and steady. That works for me."
+ },
+ {
+  "file": "villain-16-beaten8",
+  "voice": "Arjun",
+  "text": "[reluctant] Fine. I was wrong to doubt it."
+ },
+ {
+  "file": "villain-16-beaten9",
+  "voice": "Arjun",
+  "text": "[surprised] You didn't blink. Okay then."
+ },
+ {
+  "file": "villain-16-beaten10",
+  "voice": "Arjun",
+  "text": "[conceding] That checks out. Annoyingly."
+ },
+ {
+  "file": "villain-16-beaten11",
+  "voice": "Arjun",
+  "text": "[grudging] Put me down as persuaded."
+ },
+ {
+  "file": "villain-19-hostile10",
+  "voice": "James",
+  "text": "[smug] I'd have had applause by now."
+ },
+ {
+  "file": "villain-19-hostile11",
+  "voice": "James",
+  "text": "[dismissive] Soft launch. Very soft."
+ },
+ {
+  "file": "villain-19-hostile12",
+  "voice": "James",
+  "text": "[muttering] No pulse in that intro."
+ },
+ {
+  "file": "villain-19-hostile13",
+  "voice": "James",
+  "text": "[smug] You started like you were apologising."
+ },
+ {
+  "file": "villain-19-hostile14",
+  "voice": "James",
+  "text": "[quiet laugh] Did it begin? I couldn't tell."
+ },
+ {
+  "file": "villain-19-hostile15",
+  "voice": "James",
+  "text": "[dismissive] Half speed, half volume, half an opening."
+ },
+ {
+  "file": "villain-19-hostile16",
+  "voice": "James",
+  "text": "[smug] I close stronger than you open."
+ },
+ {
+  "file": "villain-19-hostile17",
+  "voice": "James",
+  "text": "[muttering] Dragging. Already dragging."
+ },
+ {
+  "file": "villain-19-hostile18",
+  "voice": "James",
+  "text": "[smug] Good material. Pity about the engine."
+ },
+ {
+  "file": "villain-19-hostile19",
+  "voice": "James",
+  "text": "[dismissive] That intro needed a jump start."
+ },
+ {
+  "file": "villain-19-hostile20",
+  "voice": "James",
+  "text": "[quiet laugh] I've heard livelier safety briefings."
+ },
+ {
+  "file": "villain-19-hostile21",
+  "voice": "James",
+  "text": "[smug] The first line is free points. You dropped them."
+ },
+ {
+  "file": "villain-19-hostile22",
+  "voice": "James",
+  "text": "[muttering] Not a flicker of stage energy."
+ },
+ {
+  "file": "villain-19-hostile23",
+  "voice": "James",
+  "text": "[dismissive] Classic mistake. Starting cold."
+ },
+ {
+  "file": "villain-19-hostile24",
+  "voice": "James",
+  "text": "[smug] I could do this bit in my sleep. Livelier, too."
+ },
+ {
+  "file": "villain-19-hostile25",
+  "voice": "James",
+  "text": "[dry] Wake the voice up before the audience leaves."
+ },
+ {
+  "file": "villain-19-hostile26",
+  "voice": "James",
+  "text": "[smug] You're making my job easy tonight."
+ },
+ {
+  "file": "villain-19-hostile27",
+  "voice": "James",
+  "text": "[muttering] Where's the lift? There's no lift."
+ },
+ {
+  "file": "villain-19-hostile28",
+  "voice": "James",
+  "text": "[dismissive] Sluggish. Top to bottom."
+ },
+ {
+  "file": "villain-19-hostile29",
+  "voice": "James",
+  "text": "[smug] Let me know when the real opening starts."
+ },
+ {
+  "file": "villain-19-hostile30",
+  "voice": "James",
+  "text": "[quiet laugh] They're checking the programme for my name."
+ },
+ {
+  "file": "villain-19-hostile31",
+  "voice": "James",
+  "text": "[smug] I bring the room up. You let it sink."
+ },
+ {
+  "file": "villain-19-hostile32",
+  "voice": "James",
+  "text": "[muttering] Running on fumes, and it's minute one."
+ },
+ {
+  "file": "villain-19-hostile33",
+  "voice": "James",
+  "text": "[dismissive] Needs coffee, that delivery."
+ },
+ {
+  "file": "villain-19-hostile34",
+  "voice": "James",
+  "text": "[smug] Second place is still a place, friend."
+ },
+ {
+  "file": "villain-19-hostile35",
+  "voice": "James",
+  "text": "[dry] An opening line should open something."
+ },
+ {
+  "file": "villain-19-hostile36",
+  "voice": "James",
+  "text": "[smug] I'd have grabbed them. You tapped politely."
+ },
+ {
+  "file": "villain-19-hostile37",
+  "voice": "James",
+  "text": "[muttering] Still idling. Put it in gear."
+ },
+ {
+  "file": "villain-19-beaten4",
+  "voice": "James",
+  "text": "[tight] Well. That start had teeth."
+ },
+ {
+  "file": "villain-19-beaten5",
+  "voice": "James",
+  "text": "[grudging] Okay, the room's with you. I see it."
+ },
+ {
+  "file": "villain-19-beaten6",
+  "voice": "James",
+  "text": "[quiet] I'd have been happy with that opening."
+ },
+ {
+  "file": "villain-19-beaten7",
+  "voice": "James",
+  "text": "[surprised] That's real stage energy. Huh."
+ },
+ {
+  "file": "villain-19-beaten8",
+  "voice": "James",
+  "text": "[reluctant] Fine. Tonight you're the better speaker."
+ },
+ {
+  "file": "villain-19-beaten9",
+  "voice": "James",
+  "text": "[tight] I can't fault it. Believe me, I tried."
+ },
+ {
+  "file": "villain-19-beaten10",
+  "voice": "James",
+  "text": "[grudging] You lit that up. Credit where due."
+ },
+ {
+  "file": "villain-19-beaten11",
+  "voice": "James",
+  "text": "[quiet] I'll have to raise my game."
+ },
+ {
+  "file": "crowd-quiet-7",
+  "voice": "Paula",
+  "text": "[shouting] Turn it up!"
+ },
+ {
+  "file": "crowd-quiet-8",
+  "voice": "Kirk",
+  "text": "[calling out] Nothing's reaching row ten!"
+ },
+ {
+  "file": "crowd-quiet-9",
+  "voice": "Katie",
+  "text": "[shouting] Use your big voice!"
+ },
+ {
+  "file": "crowd-quiet-10",
+  "voice": "Malachi",
+  "text": "[confused] Did it start? I can't tell."
+ },
+ {
+  "file": "crowd-quiet-11",
+  "voice": "Lisa",
+  "text": "[calling out] A bit more volume, please!"
+ },
+ {
+  "file": "crowd-quiet-12",
+  "voice": "Jack",
+  "text": "[shouting] Project! Project!"
+ },
+ {
+  "file": "crowd-quiet-13",
+  "voice": "Claudia",
+  "text": "[whispering] Can you hear anything? I can't."
+ },
+ {
+  "file": "crowd-quiet-14",
+  "voice": "Vincent",
+  "text": "[annoyed] I'm lip-reading back here!"
+ },
+ {
+  "file": "crowd-quiet-15",
+  "voice": "Maggie",
+  "text": "[calling out] Pretend we're across the street!"
+ },
+ {
+  "file": "crowd-quiet-16",
+  "voice": "Kendrick",
+  "text": "[shouting] More voice, less whisper!"
+ },
+ {
+  "file": "crowd-quiet-17",
+  "voice": "Ella",
+  "text": "[dry] Lovely secret. Care to share it?"
+ },
+ {
+  "file": "crowd-quiet-18",
+  "voice": "Brodie",
+  "text": "[calling out] The back half got none of that!"
+ },
+ {
+  "file": "crowd-quiet-19",
+  "voice": "Rina",
+  "text": "[shouting] From the chest! Let it out!"
+ },
+ {
+  "file": "crowd-quiet-20",
+  "voice": "Elias",
+  "text": "[impatient] Is this a speech or a library?"
+ },
+ {
+  "file": "crowd-quiet-21",
+  "voice": "Mariah",
+  "text": "[calling out] Sorry, once more, but louder?"
+ },
+ {
+  "file": "crowd-quiet-22",
+  "voice": "Serene",
+  "text": "[mocking] Shh, everyone, there's a speech somewhere."
+ },
+ {
+  "file": "crowd-quiet-23",
+  "voice": "Leslie",
+  "text": "[shouting] Volume! We need volume!"
+ },
+ {
+  "file": "crowd-quiet-24",
+  "voice": "Myrna",
+  "text": "[confused] Something's being said. I just can't hear it."
+ },
+ {
+  "file": "crowd-quiet-25",
+  "voice": "Mark",
+  "text": "[calling out] Fill the room, friend!"
+ },
+ {
+  "file": "crowd-quiet-26",
+  "voice": "Maya",
+  "text": "[annoyed] I paid attention and got silence."
+ },
+ {
+  "file": "crowd-quiet-27",
+  "voice": "Billy",
+  "text": "[shouting] Can't hear you over the air conditioning!"
+ },
+ {
+  "file": "crowd-quiet-28",
+  "voice": "Lara",
+  "text": "[whispering] Is this the quiet part or the whole thing?"
+ },
+ {
+  "file": "crowd-quiet-29",
+  "voice": "Frank",
+  "text": "[calling out] Aim for the back wall!"
+ },
+ {
+  "file": "crowd-quiet-30",
+  "voice": "Paula",
+  "text": "[dry] My thoughts are louder than this."
+ },
+ {
+  "file": "crowd-quiet-31",
+  "voice": "Kirk",
+  "text": "[shouting] Give it some welly!"
+ },
+ {
+  "file": "crowd-quiet-32",
+  "voice": "Katie",
+  "text": "[impatient] Speak to us, not to the lectern!"
+ },
+ {
+  "file": "crowd-quiet-33",
+  "voice": "Malachi",
+  "text": "[calling out] We're leaning in as far as we can!"
+ },
+ {
+  "file": "crowd-quiet-34",
+  "voice": "Lisa",
+  "text": "[mocking] Was that a speech or a rumour?"
+ },
+ {
+  "file": "crowd-quiet-35",
+  "voice": "Jack",
+  "text": "[shouting] Bigger! Much bigger!"
+ },
+ {
+  "file": "crowd-quiet-36",
+  "voice": "Claudia",
+  "text": "[pleading] Just a little louder? Please?"
+ },
+ {
+  "file": "crowd-quiet-37",
+  "voice": "Vincent",
+  "text": "[calling out] You're fading out up there!"
+ },
+ {
+  "file": "crowd-quiet-38",
+  "voice": "Maggie",
+  "text": "[annoyed] I caught one word in ten."
+ },
+ {
+  "file": "crowd-quiet-39",
+  "voice": "Kendrick",
+  "text": "[shouting] Raise it! Raise the roof!"
+ },
+ {
+  "file": "crowd-quiet-40",
+  "voice": "Ella",
+  "text": "[dry] Great speech, probably."
+ },
+ {
+  "file": "crowd-quiet-41",
+  "voice": "Brodie",
+  "text": "[calling out] Still can't hear! Try again!"
+ },
+ {
+  "file": "crowd-slow-7",
+  "voice": "Rina",
+  "text": "[impatient] And then? And then?"
+ },
+ {
+  "file": "crowd-slow-8",
+  "voice": "Elias",
+  "text": "[bored] I'll just wait here, shall I?"
+ },
+ {
+  "file": "crowd-slow-9",
+  "voice": "Mariah",
+  "text": "[calling out] Next sentence, please!"
+ },
+ {
+  "file": "crowd-slow-10",
+  "voice": "Serene",
+  "text": "[mocking] Take your time. Oh, you are."
+ },
+ {
+  "file": "crowd-slow-11",
+  "voice": "Leslie",
+  "text": "[sighs] This pause has chapters."
+ },
+ {
+  "file": "crowd-slow-12",
+  "voice": "Myrna",
+  "text": "[shouting] Keep it moving!"
+ },
+ {
+  "file": "crowd-slow-13",
+  "voice": "Mark",
+  "text": "[dry] I've grown a beard during that pause."
+ },
+ {
+  "file": "crowd-slow-14",
+  "voice": "Maya",
+  "text": "[calling out] Has it frozen? Somebody check!"
+ },
+ {
+  "file": "crowd-slow-15",
+  "voice": "Billy",
+  "text": "[impatient] Faster, please, we have trains to catch!"
+ },
+ {
+  "file": "crowd-slow-16",
+  "voice": "Lara",
+  "text": "[whispering] Is that the end, or just a gap?"
+ },
+ {
+  "file": "crowd-slow-17",
+  "voice": "Frank",
+  "text": "[bored] Text me when the next word arrives."
+ },
+ {
+  "file": "crowd-slow-18",
+  "voice": "Paula",
+  "text": "[calling out] You stopped again!"
+ },
+ {
+  "file": "crowd-slow-19",
+  "voice": "Kirk",
+  "text": "[mocking] Buffering. Buffering. Still buffering."
+ },
+ {
+  "file": "crowd-slow-20",
+  "voice": "Katie",
+  "text": "[groaning] One word a minute. Lovely."
+ },
+ {
+  "file": "crowd-slow-21",
+  "voice": "Malachi",
+  "text": "[shouting] Pick it up a bit!"
+ },
+ {
+  "file": "crowd-slow-22",
+  "voice": "Lisa",
+  "text": "[dry] The suspense stopped being fun a while ago."
+ },
+ {
+  "file": "crowd-slow-23",
+  "voice": "Jack",
+  "text": "[impatient] Sometime this evening would be nice!"
+ },
+ {
+  "file": "crowd-slow-24",
+  "voice": "Claudia",
+  "text": "[calling out] Did the speech wander off?"
+ },
+ {
+  "file": "crowd-slow-25",
+  "voice": "Vincent",
+  "text": "[sing-song] Any minute now, any minute now."
+ },
+ {
+  "file": "crowd-slow-26",
+  "voice": "Maggie",
+  "text": "[bored] My coffee went cold in that silence."
+ },
+ {
+  "file": "crowd-slow-27",
+  "voice": "Kendrick",
+  "text": "[mocking] Dramatic pause, or lost property?"
+ },
+ {
+  "file": "crowd-slow-28",
+  "voice": "Ella",
+  "text": "[calling out] Shorter gaps, please!"
+ },
+ {
+  "file": "crowd-slow-29",
+  "voice": "Brodie",
+  "text": "[sighs] I could have read it myself by now."
+ },
+ {
+  "file": "crowd-slow-30",
+  "voice": "Rina",
+  "text": "[impatient] Come on, out with the next bit!"
+ },
+ {
+  "file": "crowd-slow-31",
+  "voice": "Elias",
+  "text": "[dry] Glaciers are overtaking you."
+ },
+ {
+  "file": "crowd-slow-32",
+  "voice": "Mariah",
+  "text": "[shouting] Speed up! We're drifting off!"
+ },
+ {
+  "file": "crowd-slow-33",
+  "voice": "Serene",
+  "text": "[whispering] Should somebody prompt the next line?"
+ },
+ {
+  "file": "crowd-slow-34",
+  "voice": "Leslie",
+  "text": "[groaning] So. Very. Slow."
+ },
+ {
+  "file": "crowd-slow-35",
+  "voice": "Myrna",
+  "text": "[calling out] Less pausing, more talking!"
+ },
+ {
+  "file": "crowd-slow-36",
+  "voice": "Mark",
+  "text": "[mocking] Is the next word being delivered by post?"
+ },
+ {
+  "file": "crowd-slow-37",
+  "voice": "Maya",
+  "text": "[bored] I've counted every ceiling tile. Twice."
+ },
+ {
+  "file": "crowd-slow-38",
+  "voice": "Billy",
+  "text": "[impatient] Today, please!"
+ },
+ {
+  "file": "crowd-slow-39",
+  "voice": "Lara",
+  "text": "[dry] Lovely silence. Is there more speech?"
+ },
+ {
+  "file": "crowd-slow-40",
+  "voice": "Frank",
+  "text": "[calling out] Don't stop now, keep going!"
+ },
+ {
+  "file": "crowd-slow-41",
+  "voice": "Paula",
+  "text": "[yawning] Is it still the same sentence?"
+ },
+ {
+  "file": "crowd-fast-7",
+  "voice": "Kirk",
+  "text": "[calling out] Whoa, whoa, hold your horses!"
+ },
+ {
+  "file": "crowd-fast-8",
+  "voice": "Katie",
+  "text": "[confused] Wait, what? Go back!"
+ },
+ {
+  "file": "crowd-fast-9",
+  "voice": "Malachi",
+  "text": "[shouting] Too quick! I missed all that!"
+ },
+ {
+  "file": "crowd-fast-10",
+  "voice": "Lisa",
+  "text": "[laughing] Is there a prize for finishing first?"
+ },
+ {
+  "file": "crowd-fast-11",
+  "voice": "Jack",
+  "text": "[calling out] One word at a time, please!"
+ },
+ {
+  "file": "crowd-fast-12",
+  "voice": "Claudia",
+  "text": "[dry] That was a whole speech in one breath."
+ },
+ {
+  "file": "crowd-fast-13",
+  "voice": "Vincent",
+  "text": "[alarmed] Slow down before you run out of air!"
+ },
+ {
+  "file": "crowd-fast-14",
+  "voice": "Maggie",
+  "text": "[calling out] Half speed, please!"
+ },
+ {
+  "file": "crowd-fast-15",
+  "voice": "Kendrick",
+  "text": "[mocking] Blink and you miss the point."
+ },
+ {
+  "file": "crowd-fast-16",
+  "voice": "Ella",
+  "text": "[shouting] Pause! Just once! Anywhere!"
+ },
+ {
+  "file": "crowd-fast-17",
+  "voice": "Brodie",
+  "text": "[confused] Was that five sentences or one?"
+ },
+ {
+  "file": "crowd-fast-18",
+  "voice": "Rina",
+  "text": "[calling out] We can't keep up back here!"
+ },
+ {
+  "file": "crowd-fast-19",
+  "voice": "Elias",
+  "text": "[laughing] Somebody's got a bus to catch!"
+ },
+ {
+  "file": "crowd-fast-20",
+  "voice": "Mariah",
+  "text": "[calming] Gently, gently. No hurry."
+ },
+ {
+  "file": "crowd-fast-21",
+  "voice": "Serene",
+  "text": "[dry] My ears need a moment to catch up."
+ },
+ {
+  "file": "crowd-fast-22",
+  "voice": "Leslie",
+  "text": "[calling out] Give the words some room!"
+ },
+ {
+  "file": "crowd-fast-23",
+  "voice": "Myrna",
+  "text": "[shouting] It's a speech, not a race!"
+ },
+ {
+  "file": "crowd-fast-24",
+  "voice": "Mark",
+  "text": "[breathless] I'm out of breath just listening!"
+ },
+ {
+  "file": "crowd-fast-25",
+  "voice": "Maya",
+  "text": "[calling out] Rewind! Then slower!"
+ },
+ {
+  "file": "crowd-fast-26",
+  "voice": "Billy",
+  "text": "[mocking] And the fastest talker award goes to..."
+ },
+ {
+  "file": "crowd-fast-27",
+  "voice": "Lara",
+  "text": "[annoyed] That all blurred together."
+ },
+ {
+  "file": "crowd-fast-28",
+  "voice": "Frank",
+  "text": "[calling out] Let it land before the next one!"
+ },
+ {
+  "file": "crowd-fast-29",
+  "voice": "Paula",
+  "text": "[dry] Full stops are allowed, you know."
+ },
+ {
+  "file": "crowd-fast-30",
+  "voice": "Kirk",
+  "text": "[shouting] Steady! Steady on!"
+ },
+ {
+  "file": "crowd-fast-31",
+  "voice": "Katie",
+  "text": "[confused] Sorry, which part was the important part?"
+ },
+ {
+  "file": "crowd-fast-32",
+  "voice": "Malachi",
+  "text": "[calling out] Pump the brakes, friend!"
+ },
+ {
+  "file": "crowd-fast-33",
+  "voice": "Lisa",
+  "text": "[laughing] Did you swallow a fast-forward button?"
+ },
+ {
+  "file": "crowd-fast-34",
+  "voice": "Jack",
+  "text": "[pleading] Slower, please, I'm taking notes!"
+ },
+ {
+  "file": "crowd-fast-35",
+  "voice": "Claudia",
+  "text": "[calling out] Nobody's chasing you!"
+ },
+ {
+  "file": "crowd-fast-36",
+  "voice": "Vincent",
+  "text": "[dry] I caught the first word and the last."
+ },
+ {
+  "file": "crowd-fast-37",
+  "voice": "Maggie",
+  "text": "[shouting] Less speed, more speech!"
+ },
+ {
+  "file": "crowd-fast-38",
+  "voice": "Kendrick",
+  "text": "[calming] There's plenty of time. Use it."
+ },
+ {
+  "file": "crowd-fast-39",
+  "voice": "Ella",
+  "text": "[annoyed] That flew straight past me."
+ },
+ {
+  "file": "crowd-fast-40",
+  "voice": "Brodie",
+  "text": "[calling out] Commas! Try some commas!"
+ },
+ {
+  "file": "crowd-fast-41",
+  "voice": "Rina",
+  "text": "[mocking] Speed reading night is next week."
+ },
+ {
+  "file": "crowd-fillers-7",
+  "voice": "Elias",
+  "text": "[mocking] Er, well, so, anyway..."
+ },
+ {
+  "file": "crowd-fillers-8",
+  "voice": "Mariah",
+  "text": "[dry] I'm keeping a tally. It's getting long."
+ },
+ {
+  "file": "crowd-fillers-9",
+  "voice": "Serene",
+  "text": "[calling out] Drop the 'likes'!"
+ },
+ {
+  "file": "crowd-fillers-10",
+  "voice": "Leslie",
+  "text": "[impatient] Skip the ums and tell us!"
+ },
+ {
+  "file": "crowd-fillers-11",
+  "voice": "Myrna",
+  "text": "[mocking] 'You know, you know.' Tell us, then!"
+ },
+ {
+  "file": "crowd-fillers-12",
+  "voice": "Mark",
+  "text": "[groaning] Another 'um'. That's a full set."
+ },
+ {
+  "file": "crowd-fillers-13",
+  "voice": "Maya",
+  "text": "[calling out] Pause instead! It's free!"
+ },
+ {
+  "file": "crowd-fillers-14",
+  "voice": "Billy",
+  "text": "[dry] That's 'basically' number six."
+ },
+ {
+  "file": "crowd-fillers-15",
+  "voice": "Lara",
+  "text": "[laughing] Someone count the 'likes' for me!"
+ },
+ {
+  "file": "crowd-fillers-16",
+  "voice": "Frank",
+  "text": "[annoyed] Less filler, more speech!"
+ },
+ {
+  "file": "crowd-fillers-17",
+  "voice": "Paula",
+  "text": "[mocking] So, um, like, yeah. Great sentence."
+ },
+ {
+  "file": "crowd-fillers-18",
+  "voice": "Kirk",
+  "text": "[calling out] Take the 'ers' out!"
+ },
+ {
+  "file": "crowd-fillers-19",
+  "voice": "Katie",
+  "text": "[whispering] That's twelve ums. I'm counting."
+ },
+ {
+  "file": "crowd-fillers-20",
+  "voice": "Malachi",
+  "text": "[impatient] Find the word, then say it!"
+ },
+ {
+  "file": "crowd-fillers-21",
+  "voice": "Lisa",
+  "text": "[dry] The ums are winning."
+ },
+ {
+  "file": "crowd-fillers-22",
+  "voice": "Jack",
+  "text": "[mocking] Sort of, kind of, maybe, sort of."
+ },
+ {
+  "file": "crowd-fillers-23",
+  "voice": "Claudia",
+  "text": "[calling out] Straight to the word, please!"
+ },
+ {
+  "file": "crowd-fillers-24",
+  "voice": "Vincent",
+  "text": "[groaning] Not 'like' again!"
+ },
+ {
+  "file": "crowd-fillers-25",
+  "voice": "Maggie",
+  "text": "[laughing] Um bingo! I've got a full row!"
+ },
+ {
+  "file": "crowd-fillers-26",
+  "voice": "Kendrick",
+  "text": "[annoyed] Every second word is 'you know'!"
+ },
+ {
+  "file": "crowd-fillers-27",
+  "voice": "Ella",
+  "text": "[dry] Was there a sentence between those ums?"
+ },
+ {
+  "file": "crowd-fillers-28",
+  "voice": "Brodie",
+  "text": "[calling out] Cut the padding!"
+ },
+ {
+  "file": "crowd-fillers-29",
+  "voice": "Rina",
+  "text": "[mocking] 'Actually, literally, honestly.' Pick one!"
+ },
+ {
+  "file": "crowd-fillers-30",
+  "voice": "Elias",
+  "text": "[impatient] We'll wait. Just no more 'ers'."
+ },
+ {
+  "file": "crowd-fillers-31",
+  "voice": "Mariah",
+  "text": "[whispering] Does 'um' count as a word?"
+ },
+ {
+  "file": "crowd-fillers-32",
+  "voice": "Serene",
+  "text": "[calling out] Silence beats 'um' every time!"
+ },
+ {
+  "file": "crowd-fillers-33",
+  "voice": "Leslie",
+  "text": "[dry] Lovely ums. Any nouns coming?"
+ },
+ {
+  "file": "crowd-fillers-34",
+  "voice": "Myrna",
+  "text": "[sighs] 'Like' is not a comma."
+ },
+ {
+  "file": "crowd-fillers-35",
+  "voice": "Mark",
+  "text": "[shouting] No more 'you knows'!"
+ },
+ {
+  "file": "crowd-fillers-36",
+  "voice": "Maya",
+  "text": "[mocking] Right, so, yeah, right, so."
+ },
+ {
+  "file": "crowd-fillers-37",
+  "voice": "Billy",
+  "text": "[annoyed] The fillers are louder than the point."
+ },
+ {
+  "file": "crowd-fillers-38",
+  "voice": "Lara",
+  "text": "[calling out] Breathe instead of saying 'um'!"
+ },
+ {
+  "file": "crowd-fillers-39",
+  "voice": "Frank",
+  "text": "[laughing] That 'um' went on for a week!"
+ },
+ {
+  "file": "crowd-fillers-40",
+  "voice": "Paula",
+  "text": "[dry] Fewer ums would halve the running time."
+ },
+ {
+  "file": "crowd-fillers-41",
+  "voice": "Kirk",
+  "text": "[groaning] Here comes another one. Yep. 'Um'."
+ },
+ {
+  "file": "crowd-flat-7",
+  "voice": "Katie",
+  "text": "[bored] Same tone, different sentence."
+ },
+ {
+  "file": "crowd-flat-8",
+  "voice": "Malachi",
+  "text": "[calling out] Give it some colour!"
+ },
+ {
+  "file": "crowd-flat-9",
+  "voice": "Lisa",
+  "text": "[yawning] Sorry, did I miss anything? No?"
+ },
+ {
+  "file": "crowd-flat-10",
+  "voice": "Jack",
+  "text": "[mocking] Thrilling stuff. Edge of my seat."
+ },
+ {
+  "file": "crowd-flat-11",
+  "voice": "Claudia",
+  "text": "[shouting] Liven it up!"
+ },
+ {
+  "file": "crowd-flat-12",
+  "voice": "Vincent",
+  "text": "[dry] I've heard dial tones with more range."
+ },
+ {
+  "file": "crowd-flat-13",
+  "voice": "Maggie",
+  "text": "[groaning] It's all one note!"
+ },
+ {
+  "file": "crowd-flat-14",
+  "voice": "Kendrick",
+  "text": "[calling out] Show us you care about it!"
+ },
+ {
+  "file": "crowd-flat-15",
+  "voice": "Ella",
+  "text": "[bored] This is a very long bedtime story."
+ },
+ {
+  "file": "crowd-flat-16",
+  "voice": "Brodie",
+  "text": "[whispering] Is the speech on a loop?"
+ },
+ {
+  "file": "crowd-flat-17",
+  "voice": "Rina",
+  "text": "[mocking] Next up, the weather. Grey, all day."
+ },
+ {
+  "file": "crowd-flat-18",
+  "voice": "Elias",
+  "text": "[calling out] Some feeling, please!"
+ },
+ {
+  "file": "crowd-flat-19",
+  "voice": "Mariah",
+  "text": "[dry] Riveting. I checked my watch twice."
+ },
+ {
+  "file": "crowd-flat-20",
+  "voice": "Serene",
+  "text": "[shouting] Wake us up!"
+ },
+ {
+  "file": "crowd-flat-21",
+  "voice": "Leslie",
+  "text": "[sighs] My foot has fallen asleep. Lucky foot."
+ },
+ {
+  "file": "crowd-flat-22",
+  "voice": "Myrna",
+  "text": "[bored] Is there a livelier version?"
+ },
+ {
+  "file": "crowd-flat-23",
+  "voice": "Mark",
+  "text": "[calling out] Lift your voice a little!"
+ },
+ {
+  "file": "crowd-flat-24",
+  "voice": "Maya",
+  "text": "[mocking] And the instructions continue on page nine."
+ },
+ {
+  "file": "crowd-flat-25",
+  "voice": "Billy",
+  "text": "[groaning] Up or down, just go somewhere!"
+ },
+ {
+  "file": "crowd-flat-26",
+  "voice": "Lara",
+  "text": "[dry] I'm awake. Just about."
+ },
+ {
+  "file": "crowd-flat-27",
+  "voice": "Frank",
+  "text": "[calling out] Sound interested in your own speech!"
+ },
+ {
+  "file": "crowd-flat-28",
+  "voice": "Paula",
+  "text": "[whispering] Has the tone changed once? Anything?"
+ },
+ {
+  "file": "crowd-flat-29",
+  "voice": "Kirk",
+  "text": "[bored] Drone, drone, drone."
+ },
+ {
+  "file": "crowd-flat-30",
+  "voice": "Katie",
+  "text": "[shouting] More spark!"
+ },
+ {
+  "file": "crowd-flat-31",
+  "voice": "Malachi",
+  "text": "[mocking] Careful, that nearly had expression in it."
+ },
+ {
+  "file": "crowd-flat-32",
+  "voice": "Lisa",
+  "text": "[dry] A shopping list has more drama."
+ },
+ {
+  "file": "crowd-flat-33",
+  "voice": "Jack",
+  "text": "[calling out] Vary it! Loud bits, soft bits!"
+ },
+ {
+  "file": "crowd-flat-34",
+  "voice": "Claudia",
+  "text": "[yawning] Lovely and soothing. Too soothing."
+ },
+ {
+  "file": "crowd-flat-35",
+  "voice": "Vincent",
+  "text": "[groaning] I'm reading the fire exit sign for fun."
+ },
+ {
+  "file": "crowd-flat-36",
+  "voice": "Maggie",
+  "text": "[bored] Still the same hum."
+ },
+ {
+  "file": "crowd-flat-37",
+  "voice": "Kendrick",
+  "text": "[calling out] Where's the excitement?"
+ },
+ {
+  "file": "crowd-flat-38",
+  "voice": "Ella",
+  "text": "[mocking] Announcement voice. All the way through."
+ },
+ {
+  "file": "crowd-flat-39",
+  "voice": "Brodie",
+  "text": "[dry] Even the microphone is nodding off."
+ },
+ {
+  "file": "crowd-flat-40",
+  "voice": "Rina",
+  "text": "[shouting] Come on, some oomph!"
+ },
+ {
+  "file": "crowd-flat-41",
+  "voice": "Elias",
+  "text": "[sighs] Flat road, no scenery, no end."
+ },
+ {
+  "file": "crowd-mumble-7",
+  "voice": "Mariah",
+  "text": "[calling out] Sorry, in words this time?"
+ },
+ {
+  "file": "crowd-mumble-8",
+  "voice": "Serene",
+  "text": "[confused] Was that one word or six?"
+ },
+ {
+  "file": "crowd-mumble-9",
+  "voice": "Leslie",
+  "text": "[shouting] Clearer, please!"
+ },
+ {
+  "file": "crowd-mumble-10",
+  "voice": "Myrna",
+  "text": "[annoyed] It's all running together!"
+ },
+ {
+  "file": "crowd-mumble-11",
+  "voice": "Mark",
+  "text": "[calling out] Open it up! We can't follow!"
+ },
+ {
+  "file": "crowd-mumble-12",
+  "voice": "Maya",
+  "text": "[dry] I understood the pauses. Only the pauses."
+ },
+ {
+  "file": "crowd-mumble-13",
+  "voice": "Billy",
+  "text": "[whispering] Did you get that? Me neither."
+ },
+ {
+  "file": "crowd-mumble-14",
+  "voice": "Lara",
+  "text": "[calling out] One clear sentence, that's all we ask!"
+ },
+ {
+  "file": "crowd-mumble-15",
+  "voice": "Frank",
+  "text": "[mocking] Rhubarb, rhubarb, rhubarb. That's all I got."
+ },
+ {
+  "file": "crowd-mumble-16",
+  "voice": "Paula",
+  "text": "[shouting] Sharper words, please!"
+ },
+ {
+  "file": "crowd-mumble-17",
+  "voice": "Kirk",
+  "text": "[confused] Sorry, that sentence came out scrambled."
+ },
+ {
+  "file": "crowd-mumble-18",
+  "voice": "Katie",
+  "text": "[annoyed] Half the words went missing!"
+ },
+ {
+  "file": "crowd-mumble-19",
+  "voice": "Malachi",
+  "text": "[calling out] Finish your words!"
+ },
+ {
+  "file": "crowd-mumble-20",
+  "voice": "Lisa",
+  "text": "[dry] Lovely murmur. What did it say?"
+ },
+ {
+  "file": "crowd-mumble-21",
+  "voice": "Jack",
+  "text": "[whispering] I think that was a sentence."
+ },
+ {
+  "file": "crowd-mumble-22",
+  "voice": "Claudia",
+  "text": "[calling out] Lift your head and say it!"
+ },
+ {
+  "file": "crowd-mumble-23",
+  "voice": "Vincent",
+  "text": "[mocking] Could you blur that a bit more?"
+ },
+ {
+  "file": "crowd-mumble-24",
+  "voice": "Maggie",
+  "text": "[shouting] Land the hard sounds!"
+ },
+ {
+  "file": "crowd-mumble-25",
+  "voice": "Kendrick",
+  "text": "[confused] Hang on, which word was that?"
+ },
+ {
+  "file": "crowd-mumble-26",
+  "voice": "Ella",
+  "text": "[annoyed] That was a noise, not a word!"
+ },
+ {
+  "file": "crowd-mumble-27",
+  "voice": "Brodie",
+  "text": "[calling out] The ends of your words keep vanishing!"
+ },
+ {
+  "file": "crowd-mumble-28",
+  "voice": "Rina",
+  "text": "[dry] Clear as fog, that."
+ },
+ {
+  "file": "crowd-mumble-29",
+  "voice": "Elias",
+  "text": "[whispering] Was that the main point? I missed it."
+ },
+ {
+  "file": "crowd-mumble-30",
+  "voice": "Mariah",
+  "text": "[calling out] Loud and clear, please! Both!"
+ },
+ {
+  "file": "crowd-mumble-31",
+  "voice": "Serene",
+  "text": "[mocking] Try it with your lips moving!"
+ },
+ {
+  "file": "crowd-mumble-32",
+  "voice": "Leslie",
+  "text": "[shouting] Spell it out for us!"
+ },
+ {
+  "file": "crowd-mumble-33",
+  "voice": "Myrna",
+  "text": "[confused] Did anyone catch that last bit?"
+ },
+ {
+  "file": "crowd-mumble-34",
+  "voice": "Mark",
+  "text": "[annoyed] Stop talking into your notes!"
+ },
+ {
+  "file": "crowd-mumble-35",
+  "voice": "Maya",
+  "text": "[calling out] Nice and distinct, please!"
+ },
+ {
+  "file": "crowd-mumble-36",
+  "voice": "Billy",
+  "text": "[dry] That one stayed behind your teeth."
+ },
+ {
+  "file": "crowd-mumble-37",
+  "voice": "Lara",
+  "text": "[groaning] Not a clue what that was."
+ },
+ {
+  "file": "crowd-mumble-38",
+  "voice": "Frank",
+  "text": "[calling out] Give each word a turn!"
+ },
+ {
+  "file": "crowd-mumble-39",
+  "voice": "Paula",
+  "text": "[mocking] One long word. Very efficient."
+ },
+ {
+  "file": "crowd-mumble-40",
+  "voice": "Kirk",
+  "text": "[shouting] Unmuddle it!"
+ },
+ {
+  "file": "crowd-mumble-41",
+  "voice": "Katie",
+  "text": "[pleading] Once more, clearly, for the back row?"
+ },
+ {
+  "file": "crowd-approve-7",
+  "voice": "Malachi",
+  "text": "[cheering] Yes! More of that!"
+ },
+ {
+  "file": "crowd-approve-8",
+  "voice": "Lisa",
+  "text": "[warm] Lovely. Really lovely."
+ },
+ {
+  "file": "crowd-approve-9",
+  "voice": "Jack",
+  "text": "[impressed] Ooh, good line."
+ },
+ {
+  "file": "crowd-approve-10",
+  "voice": "Claudia",
+  "text": "[clapping] Well said!"
+ },
+ {
+  "file": "crowd-approve-11",
+  "voice": "Vincent",
+  "text": "[agreeing] Exactly right."
+ },
+ {
+  "file": "crowd-approve-12",
+  "voice": "Maggie",
+  "text": "[whispering] This one's good, isn't it?"
+ },
+ {
+  "file": "crowd-approve-13",
+  "voice": "Kendrick",
+  "text": "[encouraging] Keep going, you've got us."
+ },
+ {
+  "file": "crowd-approve-14",
+  "voice": "Ella",
+  "text": "[pleased] Now we're talking."
+ },
+ {
+  "file": "crowd-approve-15",
+  "voice": "Brodie",
+  "text": "[cheering] Bravo! Bravo!"
+ },
+ {
+  "file": "crowd-approve-16",
+  "voice": "Rina",
+  "text": "[nodding] Mm. Makes sense."
+ },
+ {
+  "file": "crowd-approve-17",
+  "voice": "Elias",
+  "text": "[warm] Clear as day. Thank you."
+ },
+ {
+  "file": "crowd-approve-18",
+  "voice": "Mariah",
+  "text": "[surprised] Oh, that's rather good."
+ },
+ {
+  "file": "crowd-approve-19",
+  "voice": "Serene",
+  "text": "[encouraging] That's the way. Nice and steady."
+ },
+ {
+  "file": "crowd-approve-20",
+  "voice": "Leslie",
+  "text": "[laughing] Ha! Good one!"
+ },
+ {
+  "file": "crowd-approve-21",
+  "voice": "Myrna",
+  "text": "[agreeing] Couldn't agree more."
+ },
+ {
+  "file": "crowd-approve-22",
+  "voice": "Mark",
+  "text": "[impressed] Great pace. Easy to follow."
+ },
+ {
+  "file": "crowd-approve-23",
+  "voice": "Maya",
+  "text": "[cheering] Woo! Keep it coming!"
+ },
+ {
+  "file": "crowd-approve-24",
+  "voice": "Billy",
+  "text": "[warm] You've got a lovely rhythm going."
+ },
+ {
+  "file": "crowd-approve-25",
+  "voice": "Lara",
+  "text": "[whispering] I'm writing that one down."
+ },
+ {
+  "file": "crowd-approve-26",
+  "voice": "Frank",
+  "text": "[pleased] Spot on."
+ },
+ {
+  "file": "crowd-approve-27",
+  "voice": "Paula",
+  "text": "[encouraging] You're flying now!"
+ },
+ {
+  "file": "crowd-approve-28",
+  "voice": "Kirk",
+  "text": "[clapping] Yes, yes, yes!"
+ },
+ {
+  "file": "crowd-approve-29",
+  "voice": "Katie",
+  "text": "[nodding] True. Very true."
+ },
+ {
+  "file": "crowd-approve-30",
+  "voice": "Malachi",
+  "text": "[impressed] I heard every word. Perfect."
+ },
+ {
+  "file": "crowd-approve-31",
+  "voice": "Lisa",
+  "text": "[cheering] That's how it's done!"
+ },
+ {
+  "file": "crowd-approve-32",
+  "voice": "Jack",
+  "text": "[warm] Confident. I like it."
+ },
+ {
+  "file": "crowd-approve-33",
+  "voice": "Claudia",
+  "text": "[agreeing] Right. Absolutely right."
+ },
+ {
+  "file": "crowd-approve-34",
+  "voice": "Vincent",
+  "text": "[surprised] Wow, strong finish to that bit."
+ },
+ {
+  "file": "crowd-approve-35",
+  "voice": "Maggie",
+  "text": "[encouraging] Don't stop, this is great!"
+ },
+ {
+  "file": "crowd-approve-36",
+  "voice": "Kendrick",
+  "text": "[pleased] Nicely put, that."
+ },
+ {
+  "file": "crowd-approve-37",
+  "voice": "Ella",
+  "text": "[whispering] Told you this would be good."
+ },
+ {
+  "file": "crowd-approve-38",
+  "voice": "Brodie",
+  "text": "[cheering] We've got a real speaker here!"
+ },
+ {
+  "file": "crowd-approve-39",
+  "voice": "Rina",
+  "text": "[warm] Great energy. Keep it there."
+ },
+ {
+  "file": "crowd-approve-40",
+  "voice": "Elias",
+  "text": "[impressed] Great point, well made."
+ },
+ {
+  "file": "crowd-approve-41",
+  "voice": "Mariah",
+  "text": "[clapping] More! More!"
+ }
+]
