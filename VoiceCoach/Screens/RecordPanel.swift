@@ -179,7 +179,14 @@ struct RecordPanel: View {
             VStack(spacing: 12) {
                 header
                 desk(height: pinnedDeskHeight(in: geometry.size))
-                if showsRoom { RoomChatStrip(messages: audience.messages) }
+                if showsRoom {
+                    // A curveball card takes the chat's place for a moment, so it never covers the faces.
+                    if let card = activeCard {
+                        CurveballCard(text: card.text).transition(.opacity)
+                    } else {
+                        RoomChatStrip(messages: audience.messages)
+                    }
+                }
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         if script != nil { scriptText }
@@ -272,7 +279,7 @@ struct RecordPanel: View {
                     .shadow(color: Color.black.opacity(showsRoom ? 0.8 : 0), radius: 8)
                     .accessibilityLabel("Starting in \(countdownLeft)")
             }
-            if let card = activeCard {
+            if let card = activeCard, !showsRoom {
                 CurveballCard(text: card.text)
                     .frame(maxHeight: .infinity, alignment: .top)
                     .transition(.opacity)

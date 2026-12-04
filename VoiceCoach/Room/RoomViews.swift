@@ -6,8 +6,10 @@ import SwiftUI
 struct RoomWall: View {
     let tiles: [RoomTilePlayer]
 
-    static let columns = 3
-    static let rows = 4
+    // Four across and three down fills the width of the screen, so each face is as large as
+    // twelve people allow.
+    static let columns = 4
+    static let rows = 3
     static let gap: CGFloat = 4
     static let corner: CGFloat = 10
 
