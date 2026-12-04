@@ -49,6 +49,13 @@ final class Recorder: ObservableObject {
 
     var isBusy: Bool { phase == .starting || phase == .recording || phase == .finishing }
 
+    /// The words recognised so far in the take being recorded, for The Room. Nil when no take is
+    /// running or the iPhone is not turning speech into text. A snapshot: not published.
+    var liveWords: [SpokenWord]? {
+        guard phase == .recording, let speech else { return nil }
+        return speech.latestWords
+    }
+
     /// Asks for permissions if needed, then starts recording. Speech recognition is optional:
     /// without it the take is still recorded and the transcript scores are skipped.
     func start(maxSeconds requested: Double = Recorder.hardLimit) async {

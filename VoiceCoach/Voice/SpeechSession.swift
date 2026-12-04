@@ -95,6 +95,11 @@ final class SpeechSession: @unchecked Sendable {
         task?.cancel()
     }
 
+    /// The words recognised so far, while the take is still running. They can change as the
+    /// recogniser hears more, and their timings are not to be relied on until the end.
+    /// Safe to read from any thread.
+    var latestWords: [SpokenWord] { snapshot }
+
     private var isFinished: Bool {
         lock.lock()
         defer { lock.unlock() }

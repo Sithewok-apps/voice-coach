@@ -109,6 +109,8 @@ final class RoomModel: ObservableObject {
     static let chatSeconds = 9.0
 
     private(set) var mode: RoomMode = .off
+    /// How the room stood at the end of the last take. Nil until a take ends, and once it is dropped.
+    private(set) var report: RoomReport?
     private var director: RoomDirector?
     private var signals = RoomSignals()
     private var chat = RoomChat(mode: .off)
@@ -159,6 +161,7 @@ final class RoomModel: ObservableObject {
         messages = []
         takeTime = 0
         lastUpdate = 0
+        report = nil
         live = true
     }
 
@@ -191,19 +194,21 @@ final class RoomModel: ObservableObject {
         signals.update(at: time, wordCount: wordCount, fillerCount: fillerCount)
     }
 
-    /// The take is over. Returns how the room stood at the end; nil when no room was open or the
-    /// take never started.
-    func takeEnded() -> RoomReport? {
-        guard live else { return nil }
+    /// The take is over: everyone goes back to waiting, and `report` says how the room stood.
+    /// Safe to call twice.
+    func takeEnded() {
+        guard live else { return }
         live = false
         messages = []
-        return director?.report(heardWords: signals.heardWords)
+        report = director?.report(heardWords: signals.heardWords)
     }
 
-    /// The take fell through (cancelled, interrupted): back to waiting, nothing to report.
+    /// The take fell through (cancelled, interrupted) or has been handed on: back to waiting,
+    /// nothing to report.
     func takeDropped() {
         live = false
-        messages = []
+        report = nil
+        if !messages.isEmpty { messages = [] }
     }
 
     /// Stops every player and lets go of them.
@@ -215,6 +220,7 @@ final class RoomModel: ObservableObject {
         tiles = []
         messages = []
         director = nil
+        report = nil
         mode = .off
     }
 

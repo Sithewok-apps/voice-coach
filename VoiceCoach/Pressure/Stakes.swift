@@ -1,6 +1,7 @@
 import Foundation
 
-/// The four opt-in ways to raise the stakes of a take. All off by default; any mix can be on.
+/// The five opt-in ways to raise the stakes of a take. All off by default; any mix can be on,
+/// except that The Room takes the Mirror's place on screen.
 /// Chosen on the STAGE tab and remembered in `UserDefaults` under the keys in `Stakes.Key`.
 struct Stakes: Equatable, Sendable {
     /// A 3-2-1 countdown, then no cancel and no retake.
@@ -11,12 +12,16 @@ struct Stakes: Equatable, Sendable {
     var curveballs = false
     /// The front camera preview behind the live ribbons. Nothing from the camera is recorded.
     var mirror = false
+    /// The wall of twelve fictional faces that react to the delivery. Off, friendly or hostile.
+    var room: RoomMode = .off
 
     enum Key {
         static let oneTake = "stakesOneTake"
         static let surprise = "stakesSurprise"
         static let curveballs = "stakesCurveballs"
         static let mirror = "stakesMirror"
+        /// Holds a `RoomMode` raw value.
+        static let room = "stakesRoom"
     }
 
     /// Seconds counted down before a One Take starts.
@@ -24,7 +29,10 @@ struct Stakes: Equatable, Sendable {
     /// Seconds to prepare for a Surprise Topic.
     static let surpriseCountdown = 10
 
-    var anyOn: Bool { oneTake || surprise || curveballs || mirror }
+    var anyOn: Bool { oneTake || surprise || curveballs || mirror || room != .off }
+
+    /// The Mirror as it will really be used: The Room has the same place on screen and wins.
+    var showsMirror: Bool { mirror && room == .off }
 
     /// The settings as they are saved now.
     static func saved(_ defaults: UserDefaults = .standard) -> Stakes {
@@ -32,8 +40,15 @@ struct Stakes: Equatable, Sendable {
             oneTake: defaults.bool(forKey: Key.oneTake),
             surprise: defaults.bool(forKey: Key.surprise),
             curveballs: defaults.bool(forKey: Key.curveballs),
-            mirror: defaults.bool(forKey: Key.mirror)
+            mirror: defaults.bool(forKey: Key.mirror),
+            room: savedRoom(defaults)
         )
+    }
+
+    /// The room as saved, or off when this build carries no clips to show one with.
+    private static func savedRoom(_ defaults: UserDefaults) -> RoomMode {
+        guard RoomLibrary.isAvailable, let raw = defaults.string(forKey: Key.room) else { return .off }
+        return RoomMode(rawValue: raw) ?? .off
     }
 
     /// "One take · Curveballs", for a small label. Nil when nothing is on.
@@ -42,7 +57,8 @@ struct Stakes: Equatable, Sendable {
         if oneTake { parts.append("One take") }
         if surprise { parts.append("Surprise topic") }
         if curveballs { parts.append("Curveballs") }
-        if mirror { parts.append("Mirror") }
+        if showsMirror { parts.append("Mirror") }
+        if let roomPart = room.summary { parts.append(roomPart) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }

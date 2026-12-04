@@ -1,14 +1,16 @@
 import SwiftUI
 import UIKit
 
-/// "Raise the stakes" on the STAGE tab: four optional ways to add pressure to a take. Each has a
-/// one-line explanation, all are off until switched on, and any mix can be on at once.
+/// "Raise the stakes" on the STAGE tab: five optional ways to add pressure to a take. Each has a
+/// one-line explanation, all are off until switched on, and any mix can be on at once (The Room
+/// takes the Mirror's place on screen). The Room is only offered when its clips are in the build.
 @MainActor
 struct StakesSection: View {
     @AppStorage(Stakes.Key.oneTake) private var oneTake = false
     @AppStorage(Stakes.Key.surprise) private var surprise = false
     @AppStorage(Stakes.Key.curveballs) private var curveballs = false
     @AppStorage(Stakes.Key.mirror) private var mirror = false
+    @AppStorage(Stakes.Key.room) private var room: RoomMode = .off
     @State private var cameraRefused = false
     @Environment(\.openURL) private var openURL
 
@@ -27,8 +29,17 @@ struct StakesSection: View {
                 row("Curveballs", "Interruption cards appear mid-take. Keep going.", $curveballs)
                 Rule()
                 row("Mirror", "See yourself while you speak. The camera is never recorded.", $mirror)
+                if RoomLibrary.isAvailable {
+                    Rule()
+                    RoomStakeRow(mode: $room)
+                }
             }
             .themeCard()
+            if mirror && room != .off && RoomLibrary.isAvailable {
+                Text("The Room takes the Mirror's place while it is on.")
+                    .font(Theme.body(13, relativeTo: .footnote))
+                    .foregroundStyle(palette.muted)
+            }
             if mirror && cameraRefused {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Camera access is off for this app, so Mirror can't show you. Takes carry on without it. You can allow the camera in Settings.")

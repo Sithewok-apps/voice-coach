@@ -2,7 +2,9 @@ import SwiftUI
 import UIKit
 
 /// The recording desk: label lettering, the live ribbons (with the Mirror behind them when it is
-/// on), an optional text to read, a progress line and the round record/stop control.
+/// on, or The Room's wall in their place), an optional text to read, a progress line and the
+/// round record/stop control. `pinned` keeps the top panel and the control on screen while the
+/// text scrolls between them.
 /// Used by the take flow and by drills. The stakes (countdown, lock, curveballs, mirror) are all
 /// off unless the caller turns them on.
 @MainActor
@@ -28,9 +30,22 @@ struct RecordPanel: View {
     var curveballs: [CurveballMoment] = []
     /// Shows the front camera preview behind the ribbons while recording.
     var mirror = false
+    /// The Room: a wall of twelve fictional faces in place of the ribbons, reacting to the take.
+    /// Only in a pinned panel. While it is showing, the mirror is not.
+    var room: RoomMode = .off
+    /// True lays the panel out to fill the height it is given: the top panel pinned at the top,
+    /// the control and its caption pinned at the bottom, and the text scrolling between them.
+    var pinned = false
+    /// More to scroll under the script in a pinned panel (or instead of it).
+    var middle: AnyView? = nil
+    /// The text being read aloud when it is not given as `script`. Only used so The Room does
+    /// not count filler words that are printed in the text.
+    var readText: String? = nil
     /// Tells a One Take flow when the take is under way (true) and when it has fallen through
     /// without a recording (false), so the flow knows when leaving is allowed.
     var onLockChange: (Bool) -> Void = { _ in }
+    /// Told how The Room stood when the take ended, and nil when a new take starts.
+    var onRoomReport: (RoomReport?) -> Void = { _ in }
     let onRecording: (Recording) -> Void
 
     @StateObject private var recorder = Recorder()
@@ -42,6 +57,7 @@ struct RecordPanel: View {
     /// A One Take that ended without a recording (interrupted, or the app left the screen).
     @State private var lost = false
     @State private var camera = MirrorCamera()
+    @StateObject private var audience = RoomModel()
     @Environment(\.scenePhase) private var scenePhase
 
     private var palette: Palette { Theme.nerve }
@@ -51,9 +67,20 @@ struct RecordPanel: View {
     private var activeCard: CurveballMoment? {
         isRecording ? Curveballs.active(curveballs, at: recorder.elapsed) : nil
     }
+    /// The Room was asked for, in a layout that has a place for it.
+    private var roomOn: Bool { pinned && room != .off }
+    /// The wall is really on screen (the clips are in this build and a room was cast).
+    private var showsRoom: Bool { roomOn && audience.isOpen }
+    /// The mirror will be used for this take. The Room takes its place.
+    private var mirrorPlanned: Bool { mirror && !showsRoom && MirrorCamera.isAllowed }
     private var showsMirror: Bool {
-        mirror && MirrorCamera.isAllowed && (isRecording || recorder.phase == .starting)
+        mirrorPlanned && (isRecording || recorder.phase == .starting)
     }
+
+    /// The most of a pinned panel's height that the room's wall may take (under half the screen).
+    static let roomShare: CGFloat = 0.48
+    /// The most of a pinned panel's height that the mirror may take.
+    static let mirrorShare: CGFloat = 0.4
 
     private var remaining: Int {
         max(0, Int((recorder.maxSeconds - recorder.elapsed).rounded(.up)))
@@ -65,31 +92,11 @@ struct RecordPanel: View {
     }
 
     var body: some View {
-        VStack(spacing: 18) {
-            HStack {
-                Text(label).capsLabel(color: palette.muted)
-                Spacer()
-                Text(isRecording ? "● Live \(LabelText.clock(recorder.elapsed))" : "Ready")
-                    .capsLabel(bold: isRecording, color: isRecording ? palette.pink : palette.muted)
-                    .accessibilityHidden(true)
-            }
-            desk
-            if let script {
-                Text(script)
-                    .font(Theme.display(22, relativeTo: .title3, heavy: false))
-                    .lineSpacing(6)
-                    .foregroundStyle(isRecording ? palette.text : palette.soft)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            TakeProgressLine(fraction: fraction)
-            button
-            RecordStatusView(phase: recorder.phase, countdownLeft: countdownLeft, lost: lost, stopHint: stopHint, remaining: remaining, maxSeconds: maxSeconds)
-                .frame(maxWidth: .infinity)
-            if mirror && MirrorCamera.isRefused {
-                Text("Mirror is on, but camera access is off for this app in Settings. The take carries on without it.")
-                    .font(Theme.body(13, relativeTo: .footnote))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(palette.muted)
+        Group {
+            if pinned {
+                pinnedLayout
+            } else {
+                stackedLayout
             }
         }
         .padding(boxed ? 18 : 0)
@@ -100,7 +107,10 @@ struct RecordPanel: View {
                     .clipShape(RoundedRectangle(cornerRadius: ThemeCard.radius, style: .continuous))
             }
         }
-        .onAppear { recorder.onFinish = onRecording }
+        .onAppear {
+            recorder.onFinish = { recording in finished(recording) }
+            if roomOn { audience.open(mode: room, script: script ?? readText) }
+        }
         .task {
             if autoStart && !begun { begin() }
         }
@@ -108,6 +118,7 @@ struct RecordPanel: View {
             countdownTask?.cancel()
             recorder.cancel()
             camera.stop()
+            audience.close()
             UIApplication.shared.isIdleTimerDisabled = false
         }
         .onChange(of: scenePhase) {
@@ -120,7 +131,14 @@ struct RecordPanel: View {
             fallThrough()
         }
         .onChange(of: recorder.elapsed) {
-            if recorder.phase == .recording { levels.append(recorder.level) }
+            guard recorder.phase == .recording else { return }
+            levels.append(recorder.level)
+            if showsRoom {
+                audience.feed(level: recorder.level, at: recorder.elapsed)
+                if audience.isDue(at: recorder.elapsed) {
+                    audience.update(at: recorder.elapsed, words: recorder.liveWords)
+                }
+            }
         }
         .onChange(of: recorder.phase) { phaseChanged() }
         .onChange(of: activeCard?.time) {
@@ -130,17 +148,108 @@ struct RecordPanel: View {
         }
     }
 
-    /// The ribbons, with the mirror behind them, the countdown number and any curveball card on top.
-    private var desk: some View {
+    /// Everything in one column, for screens that scroll the panel with their other content.
+    private var stackedLayout: some View {
         let height = ribbonHeight ?? (boxed ? 150 : 200)
-        return ZStack {
-            if showsMirror { MirrorBackdrop(camera: camera) }
-            RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
-                .opacity(isRecording ? 1 : 0.35)
+        return VStack(spacing: 18) {
+            header
+            desk(height: showsMirror ? max(height, 230) : height)
+            if script != nil { scriptText }
+            TakeProgressLine(fraction: fraction)
+            button
+            status
+            mirrorNote
+        }
+    }
+
+    /// The top panel (ribbons, mirror or the room's wall) stays at the top, the control and its
+    /// caption stay at the bottom, and only the text scrolls between them.
+    private var pinnedLayout: some View {
+        GeometryReader { geometry in
+            VStack(spacing: 12) {
+                header
+                desk(height: pinnedDeskHeight(in: geometry.size))
+                if showsRoom { RoomChatStrip(messages: audience.messages) }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        if script != nil { scriptText }
+                        if let middle { middle }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom, 8)
+                }
+                .frame(maxHeight: .infinity)
+                TakeProgressLine(fraction: fraction)
+                button
+                status
+                mirrorNote
+            }
+            .frame(width: geometry.size.width, height: geometry.size.height)
+        }
+    }
+
+    /// How tall the top panel of a pinned layout is, for the space the panel has.
+    private func pinnedDeskHeight(in size: CGSize) -> CGFloat {
+        if showsRoom {
+            return max(0, min(RoomWall.height(forWidth: size.width), size.height * RecordPanel.roomShare))
+        }
+        if mirrorPlanned {
+            // Tall enough for a whole face. Kept at this height before the take too, so the
+            // text does not jump when the mirror comes on.
+            return max(0, min(size.width, size.height * RecordPanel.mirrorShare))
+        }
+        return max(0, min(ribbonHeight ?? 160, size.height * 0.3))
+    }
+
+    private var header: some View {
+        HStack {
+            Text(label).capsLabel(color: palette.muted)
+            Spacer()
+            Text(isRecording ? "● Live \(LabelText.clock(recorder.elapsed))" : "Ready")
+                .capsLabel(bold: isRecording, color: isRecording ? palette.pink : palette.muted)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var scriptText: some View {
+        Text(script ?? "")
+            .font(Theme.display(22, relativeTo: .title3, heavy: false))
+            .lineSpacing(6)
+            .foregroundStyle(isRecording ? palette.text : palette.soft)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var status: some View {
+        RecordStatusView(phase: recorder.phase, countdownLeft: countdownLeft, lost: lost, stopHint: stopHint, remaining: remaining, maxSeconds: maxSeconds)
+            .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var mirrorNote: some View {
+        if mirror && !roomOn && MirrorCamera.isRefused {
+            Text("Mirror is on, but camera access is off for this app in Settings. The take carries on without it.")
+                .font(Theme.body(13, relativeTo: .footnote))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(palette.muted)
+        }
+    }
+
+    /// The top panel: the room's wall, or the ribbons with the mirror behind them; the countdown
+    /// number and any curveball card on top.
+    private func desk(height: CGFloat) -> some View {
+        ZStack {
+            if showsRoom {
+                RoomWall(tiles: audience.tiles)
+            } else {
+                if showsMirror { MirrorBackdrop(camera: camera) }
+                RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
+                    .opacity(isRecording ? 1 : 0.35)
+            }
             if let countdownLeft {
                 Text("\(countdownLeft)")
                     .font(Theme.display(84, fixed: true))
                     .foregroundStyle(Theme.gradient)
+                    .shadow(color: Color.black.opacity(showsRoom ? 0.8 : 0), radius: 8)
                     .accessibilityLabel("Starting in \(countdownLeft)")
             }
             if let card = activeCard {
@@ -149,7 +258,7 @@ struct RecordPanel: View {
                     .transition(.opacity)
             }
         }
-        .frame(height: showsMirror ? max(height, 230) : height)
+        .frame(height: height)
         .animation(.easeOut(duration: 0.2), value: activeCard?.time)
     }
 
@@ -167,12 +276,13 @@ struct RecordPanel: View {
                 if isWorking {
                     ProgressView().tint(palette.text)
                 } else if isRecording {
-                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.pink).frame(width: 34, height: 34)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.pink).frame(width: pinned ? 28 : 34, height: pinned ? 28 : 34)
                 } else {
-                    Circle().fill(Theme.gradient).frame(width: 40, height: 40)
+                    Circle().fill(Theme.gradient).frame(width: pinned ? 34 : 40, height: pinned ? 34 : 40)
                 }
             }
-            .frame(width: 92, height: 92)
+            // A little smaller in a pinned panel, where the text needs the room.
+            .frame(width: pinned ? 76 : 92, height: pinned ? 76 : 92)
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -186,7 +296,7 @@ struct RecordPanel: View {
         guard !recorder.isBusy, countdownLeft == nil, !spent else { return }
         begun = true
         lost = false
-        recorder.onFinish = onRecording
+        recorder.onFinish = { recording in finished(recording) }
         recorder.allowsHaptics = !curveballs.isEmpty
         if locked { onLockChange(true) }
         // A take has no touches in it, so the screen must not dim or lock part-way through.
@@ -210,19 +320,37 @@ struct RecordPanel: View {
         case .starting:
             levels = []
             UIApplication.shared.isIdleTimerDisabled = true
-            if mirror { camera.start() }
+            if mirrorPlanned { camera.start() }
         case .recording:
             UIApplication.shared.isIdleTimerDisabled = true
+            if showsRoom {
+                onRoomReport(nil)
+                audience.takeStarted()
+            }
         case .failed, .microphoneDenied:
             camera.stop()
+            audience.takeDropped()
             UIApplication.shared.isIdleTimerDisabled = false
             fallThrough()
         case .idle:
             camera.stop()
+            audience.takeDropped()
             UIApplication.shared.isIdleTimerDisabled = false
         case .finishing:
             camera.stop()
+            audience.takeEnded()
         }
+    }
+
+    /// The recorder has a finished take. The Room's report goes first, so the flow has it when
+    /// the take arrives. (Done here and not on a change of phase: without speech recognition the
+    /// recorder finishes in one step, and this screen may be gone before a change is seen.)
+    private func finished(_ recording: Recording) {
+        if showsRoom {
+            audience.takeEnded()
+            onRoomReport(audience.report)
+        }
+        onRecording(recording)
     }
 
     /// A One Take that ended with nothing recorded: say so and let the flow offer the way out.

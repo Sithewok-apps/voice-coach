@@ -82,9 +82,11 @@ struct RoomStakeRow: View {
     private var palette: Palette { Theme.nerve }
 
     private var line: String {
+        let base = "Twelve fictional, AI-generated faces react to how you're speaking."
         switch mode {
-        case .off, .friendly: return "Twelve fictional, AI-generated faces react to how you're speaking."
-        case .hostile: return "Twelve fictional, AI-generated faces react to how you're speaking. Some of them want you to fail."
+        case .off: return base + " In a hostile room, some of them want you to fail."
+        case .friendly: return base
+        case .hostile: return base + " Some of them want you to fail."
         }
     }
 
