@@ -961,6 +961,30 @@
    "beaten": "beaten"
   },
   {
+   "id": "villain-18",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "clap",
+    "honk",
+    "idle",
+    "yawn"
+   ],
+   "name": "The Clown",
+   "trigger": [
+    "fillers",
+    "flat"
+   ],
+   "reverse": false,
+   "hostile": [
+    "clap",
+    "honk",
+    "yawn"
+   ],
+   "reason": "Honks at fillers and a flat voice.",
+   "beaten": "beaten"
+  },
+  {
    "id": "villain-19",
    "role": "villain",
    "reactions": [
