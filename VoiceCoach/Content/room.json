@@ -936,6 +936,31 @@
    "beaten": "beaten"
   },
   {
+   "id": "villain-17",
+   "role": "villain",
+   "reactions": [
+    "bark",
+    "beaten",
+    "growl",
+    "idle",
+    "stare"
+   ],
+   "name": "The Chihuahua",
+   "trigger": [
+    "fillers",
+    "slow",
+    "quiet"
+   ],
+   "reverse": false,
+   "hostile": [
+    "bark",
+    "growl",
+    "stare"
+   ],
+   "reason": "Growls at every stumble.",
+   "beaten": "beaten"
+  },
+  {
    "id": "villain-19",
    "role": "villain",
    "reactions": [
