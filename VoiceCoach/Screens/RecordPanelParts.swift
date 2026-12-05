@@ -71,3 +71,41 @@ struct RecordStatusView: View {
         }
     }
 }
+
+/// One sentence (or line of verse) of the text being read, with the number of words up to its end.
+struct ScriptChunk: Identifiable {
+    let id: Int
+    let text: String
+    let endWord: Int
+
+    /// The scroll anchor for a sentence.
+    static func anchor(_ id: Int) -> String { "script-\(id)" }
+
+    /// Cuts a script at line breaks and after sentence-ending punctuation that is followed by a space.
+    static func split(_ script: String) -> [ScriptChunk] {
+        var pieces: [String] = []
+        var current = ""
+        for character in script {
+            if character == "\n" {
+                pieces.append(current)
+                current = ""
+            } else if character == " ", let last = current.last, last == "." || last == "!" || last == "?" {
+                pieces.append(current)
+                current = ""
+            } else {
+                current.append(character)
+            }
+        }
+        pieces.append(current)
+
+        var chunks: [ScriptChunk] = []
+        var words = 0
+        for piece in pieces {
+            let trimmed = piece.trimmingCharacters(in: .whitespacesAndNewlines)
+            if trimmed.isEmpty { continue }
+            words += trimmed.split(separator: " ").count
+            chunks.append(ScriptChunk(id: chunks.count, text: trimmed, endWord: words))
+        }
+        return chunks
+    }
+}

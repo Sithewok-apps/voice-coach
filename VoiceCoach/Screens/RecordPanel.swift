@@ -46,11 +46,16 @@ struct RecordPanel: View {
     var onLockChange: (Bool) -> Void = { _ in }
     /// Told how The Room stood when the take ended, and nil when a new take starts.
     var onRoomReport: (RoomReport?) -> Void = { _ in }
+    /// Told when a take (or its countdown) starts and when the panel is idle again, so the screen
+    /// around it can put away anything that is not needed while speaking.
+    var onLiveChange: (Bool) -> Void = { _ in }
     let onRecording: (Recording) -> Void
 
     @StateObject private var recorder = Recorder()
     /// The live levels of this take so far (0...1), which the ribbons follow.
     @State private var levels: [Double] = []
+    /// How many words the phone has recognised so far in this take; the script follows it.
+    @State private var spokenCount = 0
     @State private var countdownLeft: Int?
     @State private var countdownTask: Task<Void, Never>?
     @State private var begun = false
@@ -83,7 +88,7 @@ struct RecordPanel: View {
     /// chat, the progress line, the control, the gaps and a few lines of text.
     static let roomChrome: CGFloat = 272
     /// The most of a pinned panel's height that the mirror may take.
-    static let mirrorShare: CGFloat = 0.4
+    static let mirrorShare: CGFloat = 0.3
 
     /// The width of the round control: full size among other content, a little smaller in a
     /// pinned panel and smaller again beside a room, where the text needs the space.
@@ -125,6 +130,7 @@ struct RecordPanel: View {
             if autoStart && !begun { begin() }
         }
         .onDisappear {
+            onLiveChange(false)
             countdownTask?.cancel()
             recorder.cancel()
             camera.stop()
@@ -143,6 +149,7 @@ struct RecordPanel: View {
         .onChange(of: recorder.elapsed) {
             guard recorder.phase == .recording else { return }
             levels.append(recorder.level)
+            if let words = recorder.liveWords, words.count > spokenCount { spokenCount = words.count }
             if showsRoom {
                 audience.feed(level: recorder.level, at: recorder.elapsed)
                 if audience.isDue(at: recorder.elapsed) {
@@ -187,13 +194,21 @@ struct RecordPanel: View {
                         RoomChatStrip(messages: audience.messages)
                     }
                 }
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        if script != nil { scriptText }
-                        if let middle { middle }
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 14) {
+                            if script != nil { scriptText }
+                            if let middle { middle }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.bottom, 8)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.bottom, 8)
+                    .onChange(of: currentChunk) {
+                        // The text follows the speaker: the sentence being read moves to the top.
+                        guard isRecording else { return }
+                        let target = ScriptChunk.anchor(currentChunk)
+                        withAnimation(.easeInOut(duration: 0.4)) { proxy.scrollTo(target, anchor: .top) }
+                    }
                 }
                 .frame(maxHeight: .infinity)
                 TakeProgressLine(fraction: fraction)
@@ -238,12 +253,29 @@ struct RecordPanel: View {
         }
     }
 
+    /// The script, one sentence (or line of verse) at a time, so it can follow the speaker.
+    private var scriptChunks: [ScriptChunk] { ScriptChunk.split(script ?? "") }
+
+    /// The sentence the speaker has reached, judged by how many words have been recognised.
+    private var currentChunk: Int {
+        let chunks = scriptChunks
+        return chunks.firstIndex(where: { $0.endWord > spokenCount }) ?? max(0, chunks.count - 1)
+    }
+
     private var scriptText: some View {
-        Text(script ?? "")
-            .font(Theme.display(22, relativeTo: .title3, heavy: false))
-            .lineSpacing(6)
-            .foregroundStyle(isRecording ? palette.text : palette.soft)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        let chunks = scriptChunks
+        let current = currentChunk
+        return VStack(alignment: .leading, spacing: 10) {
+            ForEach(chunks) { chunk in
+                Text(chunk.text)
+                    .font(Theme.display(22, relativeTo: .title3, heavy: false))
+                    .lineSpacing(6)
+                    .foregroundStyle(isRecording ? palette.text : palette.soft)
+                    .opacity(isRecording && chunk.id < current ? 0.35 : 1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .id(ScriptChunk.anchor(chunk.id))
+            }
+        }
     }
 
     private var status: some View {
@@ -268,9 +300,17 @@ struct RecordPanel: View {
             if showsRoom {
                 RoomWall(tiles: audience.tiles)
             } else {
-                if showsMirror { MirrorBackdrop(camera: camera) }
-                RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
-                    .opacity(isRecording ? 1 : 0.35)
+                if showsMirror {
+                    // The face stays clear: the ribbons keep to a strip along the bottom of the mirror.
+                    MirrorBackdrop(camera: camera)
+                    RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: false)
+                        .frame(height: height * 0.22)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                        .opacity(isRecording ? 0.9 : 0.35)
+                } else {
+                    RibbonsView(values: isRecording ? levels : [], progress: isRecording ? fraction : 1, showsCursor: isRecording)
+                        .opacity(isRecording ? 1 : 0.35)
+                }
             }
             if let countdownLeft {
                 Text("\(countdownLeft)")
@@ -325,6 +365,7 @@ struct RecordPanel: View {
         recorder.onFinish = { recording in finished(recording) }
         recorder.allowsHaptics = !curveballs.isEmpty
         if locked { onLockChange(true) }
+        onLiveChange(true)
         // A take has no touches in it, so the screen must not dim or lock part-way through.
         UIApplication.shared.isIdleTimerDisabled = true
         countdownTask = Task {
@@ -345,6 +386,8 @@ struct RecordPanel: View {
         switch recorder.phase {
         case .starting:
             levels = []
+            spokenCount = 0
+            onLiveChange(true)
             UIApplication.shared.isIdleTimerDisabled = true
             if mirrorPlanned { camera.start() }
         case .recording:
@@ -356,11 +399,13 @@ struct RecordPanel: View {
                 audience.takeStarted()
             }
         case .failed, .microphoneDenied:
+            onLiveChange(false)
             camera.stop()
             audience.takeDropped()
             UIApplication.shared.isIdleTimerDisabled = false
             fallThrough()
         case .idle:
+            onLiveChange(false)
             camera.stop()
             audience.takeDropped()
             UIApplication.shared.isIdleTimerDisabled = false

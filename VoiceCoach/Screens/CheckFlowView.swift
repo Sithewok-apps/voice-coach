@@ -39,6 +39,8 @@ struct CheckFlowView: View {
     @State private var extras: TakeExtras?
     /// One Take: the take is under way, so there is no way out until it ends.
     @State private var takeLocked = false
+    /// True while a take or its countdown is running on the record page.
+    @State private var takeLive = false
     /// Surprise Topic: recording starts by itself when the record page appears.
     @State private var autoStarts = false
     /// How The Room stood at the end of the take on screen. Not saved with the take.
@@ -164,12 +166,15 @@ struct CheckFlowView: View {
     /// The top panel and the stop control stay put; only the text to read scrolls between them.
     private var recordPage: some View {
         VStack(alignment: .leading, spacing: 12) {
-            PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("What to say")
-                .disabled(takeLocked)
-            Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")
-                .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
+            // Put away while speaking, so the text to read gets the space.
+            if !takeLive {
+                PillSwitch(options: Mode.allCases, title: { $0.rawValue }, selection: $mode)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("What to say")
+                    .disabled(takeLocked)
+                Text(mode == .read ? "Read this aloud in your normal voice" : "Talk about this for 20 to 30 seconds")
+                    .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
+            }
             if let summary = stakes.summary {
                 Text(summary).capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
             }
@@ -190,7 +195,8 @@ struct CheckFlowView: View {
                         .foregroundStyle(palette.muted)
                 ),
                 onLockChange: { takeLocked = $0 },
-                onRoomReport: { roomReport = $0 }
+                onRoomReport: { roomReport = $0 },
+                onLiveChange: { live in withAnimation(.easeOut(duration: 0.2)) { takeLive = live } }
             ) { recording in handle(recording) }
         }
         .padding(.horizontal, 20)
