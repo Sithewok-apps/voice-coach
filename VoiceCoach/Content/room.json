@@ -1014,7 +1014,6 @@
     "beaten",
     "eyebrow",
     "glance",
-    "headshake",
     "idle",
     "sigh"
    ],
@@ -1026,10 +1025,34 @@
    "hostile": [
     "eyebrow",
     "glance",
-    "headshake",
     "sigh"
    ],
    "reason": "Unimpressed when you rush.",
+   "beaten": "beaten"
+  },
+  {
+   "id": "villain-21",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "eyeroll",
+    "idle",
+    "smirk",
+    "squint"
+   ],
+   "name": "The Know-It-All",
+   "trigger": [
+    "flat",
+    "quiet",
+    "fillers"
+   ],
+   "reverse": false,
+   "hostile": [
+    "eyeroll",
+    "smirk",
+    "squint"
+   ],
+   "reason": "Sure he could say it better.",
    "beaten": "beaten"
   },
   {
