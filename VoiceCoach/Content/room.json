@@ -1008,6 +1008,29 @@
    "beaten": "beaten"
   },
   {
+   "id": "villain-20",
+   "role": "villain",
+   "reactions": [
+    "beaten",
+    "eyebrow",
+    "idle",
+    "pentap",
+    "watch"
+   ],
+   "name": "The Critic",
+   "trigger": [
+    "fast"
+   ],
+   "reverse": false,
+   "hostile": [
+    "eyebrow",
+    "pentap",
+    "watch"
+   ],
+   "reason": "Unimpressed when you rush.",
+   "beaten": "beaten"
+  },
+  {
    "id": "whisperer-1",
    "role": "whisperer",
    "reactions": [
