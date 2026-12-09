@@ -1013,9 +1013,10 @@
    "reactions": [
     "beaten",
     "eyebrow",
+    "glance",
+    "headshake",
     "idle",
-    "pentap",
-    "watch"
+    "sigh"
    ],
    "name": "The Critic",
    "trigger": [
@@ -1024,8 +1025,9 @@
    "reverse": false,
    "hostile": [
     "eyebrow",
-    "pentap",
-    "watch"
+    "glance",
+    "headshake",
+    "sigh"
    ],
    "reason": "Unimpressed when you rush.",
    "beaten": "beaten"
