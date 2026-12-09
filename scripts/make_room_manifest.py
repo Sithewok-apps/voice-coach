@@ -49,6 +49,7 @@ VILLAINS = {
     "villain-17": ("The Chihuahua", ["fillers", "slow", "quiet"], False, "Growls at every stumble."),
     "villain-18": ("The Clown", ["fillers", "flat"], False, "Honks at fillers and a flat voice."),
     "villain-20": ("The Critic", ["fast"], False, "Unimpressed when you rush."),
+    "villain-21": ("The Know-It-All", ["flat", "quiet", "fillers"], False, "Sure he could say it better."),
 }
 # Hostilia's clips have their own names.
 HOSTILIA_HOSTILE = ["smirk", "delight"]
