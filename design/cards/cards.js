@@ -53,8 +53,9 @@ function html(c){
   <div class="foot"><div class="brand"><img src="${d64(here+'/butterfly.png','image/png')}">Stage Fright</div><div class="cta">GET ROASTED<br>ON THE APP STORE</div></div>
   </div></body></html>`;
 }
-(async()=>{
+if(require.main===module)(async()=>{
   const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:1});
   for(const c of cards){ await p.setContent(html(c),{waitUntil:'load'}); await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(300); await p.screenshot({path:`${here}/card-${c.file}.png`}); }
   await b.close();
 })();
+module.exports={cards,css,html,d64,here,chromium};
