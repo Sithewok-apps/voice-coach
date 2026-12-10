@@ -1,6 +1,7 @@
-# Changes waiting (owner is still adding to this list — do not build yet)
+# Next build: changes the owner approved (handed to the Mac session 2026-12-10)
 
-Started 2026-12-10. The owner will say when to hand this to the Mac session.
+Build items 1, 2, 4 and 5. Item 3 is ON HOLD. NOT part of this build (owner still deciding): Game Center leaderboards/rankings, Daily Heckle, ranks, villain notifications, pricing and what is free.
+Achievements in item 4 are in-app for now (no Game Center yet). Cards and achievement art: mock-ups and the new clip are in the handover zip `stage-fright-room/handover/NextBuild-cards-achievements.zip`.
 
 1. **Hall of Shame cards** — see `design/hall-of-shame.md`.
 2. **Library: skip the detail screen for every piece** (speeches, poems and stories, prompts — owner showed it on "Loved or Feared" and "Hope Is the Thing with Feathers"). Tapping a piece in the Library should open the recording screen (with the picture) straight away. Today `PieceView` sits in between and mostly repeats the text. Move its extras:
@@ -13,5 +14,5 @@ Started 2026-12-10. The owner will say when to hand this to the Mac session.
    - *Voice print collecting:* **Rare shapes** — **Starburst** (very expressive take) and **Robot Mode** (near-perfect circle from a flat take).
    - *Moments:* **Plot Twist** (worst take ever, then best ever straight after); **3 a.m. Rehearsal** (take after midnight); **Method Actor** (same piece 10 times); **Full House** (seen every Room face at least once).
    - Not chosen yet: piece trophies (owner unsure).
-3. **Blinking Stage Fright sign — make it look more organic.** Waiting on a screenshot/recording from the owner (not found in pushed code).
+3. **Blinking Stage Fright sign — ON HOLD (owner, 2026-12-10).**
 5. **Results screen: scores at the top.** The score tiles (Score, Pace, Fillers, Expression, Steadiness, Clarity) should be visible straight away without scrolling; today they sit below the voice print and the description. Also worth fixing while there: the tiles are 0–100 marks, but "100 FILLERS" and "0 PACE" read like counts (100 ums? zero pace?) — label them so they read as marks (e.g. "Fillers 100/100", or plain words).

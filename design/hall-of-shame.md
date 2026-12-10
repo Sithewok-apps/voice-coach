@@ -1,6 +1,6 @@
 # Hall of Shame cards — ideas so far (2026-12-10)
 
-**Status: still being discussed. Do not build yet.** The owner wants more changes first.
+**Status: approved for the next build (2026-12-10).** Default to the tall shape; Tall | Wide switch at share time.
 
 ## What the owner has said yes to
 - **Hall of Shame cards.** When a take goes badly, a villain "rates" it in their own voice and the app makes a card. Shareable through the normal iOS share sheet only; never posted automatically.
