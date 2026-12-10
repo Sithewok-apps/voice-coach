@@ -14,3 +14,4 @@ Started 2026-12-10. The owner will say when to hand this to the Mac session.
    - *Moments:* **Plot Twist** (worst take ever, then best ever straight after); **3 a.m. Rehearsal** (take after midnight); **Method Actor** (same piece 10 times); **Full House** (seen every Room face at least once).
    - Not chosen yet: piece trophies (owner unsure).
 3. **Blinking Stage Fright sign — make it look more organic.** Waiting on a screenshot/recording from the owner (not found in pushed code).
+5. **Results screen: scores at the top.** The score tiles (Score, Pace, Fillers, Expression, Steadiness, Clarity) should be visible straight away without scrolling; today they sit below the voice print and the description. Also worth fixing while there: the tiles are 0–100 marks, but "100 FILLERS" and "0 PACE" read like counts (100 ums? zero pace?) — label them so they read as marks (e.g. "Fillers 100/100", or plain words).
