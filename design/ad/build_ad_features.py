@@ -1,11 +1,11 @@
 # Feature-based vertical ad (1080x1920). Media lives in design/room-trial (git-ignored) and the owner's Backblaze.
-# Usage: python3 build_ad_features.py NEON_CLIP [DARWIN_CLIP]
+# Usage: python3 build_ad_features.py NEON_CLIP [DARWIN_CLIP DARWIN_AUDIO]
 import subprocess, os, sys, random
 from PIL import Image, ImageDraw
 R="/home/user/voice-coach/design/room-trial/"; A=R+"ad/"; C="/home/user/voice-coach/design/cards/"
 W="/tmp/claude-0/-home-user-voice-coach/7265b2f3-46ae-58c2-8ad4-afdccc0cdce2/scratchpad/ad2/"; os.makedirs(W,exist_ok=True)
 F="/home/user/voice-coach/VoiceCoach/Fonts/"; PF=F+"PlayfairDisplay-Bold.ttf"; PFI=F+"PlayfairDisplay-BoldItalic.ttf"; JB=F+"JetBrainsMono-Bold.ttf"
-NEON=sys.argv[1]; DARWIN=sys.argv[2] if len(sys.argv)>2 else None
+NEON=sys.argv[1]; DARWIN=sys.argv[2] if len(sys.argv)>2 else None; DARWIN_AUDIO=sys.argv[3] if len(sys.argv)>3 else None
 BG="0x0d0726"; FPS=30
 def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{f}'",shell=True))
@@ -60,8 +60,9 @@ phone(f"-loop 1 -i {C}results-low-mock.png",d10,"s5",","+cap(txt("e1","Then tell
 # 6. Great speeches (Darwin)
 d11=dur(A+"malachi-11.mp3")+0.3; audio.append((A+"malachi-11.mp3",T+0.1))
 if DARWIN:
-    dd=dur(DARWIN); audio.append((DARWIN,T+d11,None))
-    seg("s6",d11+dd,f"-i '{DARWIN}'",f"color=c={BG}:s=1080x1920:d={d11+dd}[bg];[0:v]scale=-2:1920,setsar=1,setpts=PTS+{d11}/TB[p];[bg][p]overlay=(W-w)/2:0:eof_action=repeat,"+cap(txt("g1","Rehearse the greatest\nspeeches in history."),760,72,end=d11)+"[v]")
+    dd=max(dur(DARWIN),dur(DARWIN_AUDIO))+0.3 if DARWIN_AUDIO else dur(DARWIN)
+    if DARWIN_AUDIO: audio.append((DARWIN_AUDIO,T+d11))
+    seg("s6",d11+dd,f"-i '{DARWIN}'",f"color=c={BG}:s=1080x1920:d={d11+dd}[bg];[0:v]scale=-2:1920,setsar=1,tpad=start_mode=clone:start_duration={d11}:stop_mode=clone:stop_duration=2[p];[bg][p]overlay=(W-w)/2:0,"+cap(txt("g1","Rehearse the greatest\nspeeches in history."),1700,60,end=d11,box=True)+"[v]")
 else:
     seg("s6",d11+6,f"-loop 1 -i {W}stars.png",f"[0:v]scale=1080:1920,"+cap(txt("g1","Rehearse the greatest\nspeeches in history."),760,72)+","+cap(txt("g2","[ Darwin clip goes here ]"),1100,48,JB,d11,color="0xb9a6ff")+"[v]")
 # 7. Bored Hostilia
