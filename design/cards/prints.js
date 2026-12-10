@@ -52,7 +52,7 @@ function htmlB(c,i){const [a,b]=tint[c.file];let h=html(c).replace('</style>',ex
   const big=printSVG(1000+i*77,a,b,860);
   h=h.replace('<div class="photo">',`<div class="glow">${big}</div><div class="photo">`);
   return h.replace('</div>\n  <div class="stamp"',`</div><div class="whoB">${c.who}</div>\n  <div class="stamp"`);}
-(async()=>{
+if(require.main===module)(async()=>{
   const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1350}});
   const pick=cards.filter(c=>['hostilia','chihuahua','clown'].includes(c.file));
   for(const [i,c] of pick.entries())for(const [tag,fn] of [['A',htmlA],['B',htmlB]]){
@@ -60,3 +60,4 @@ function htmlB(c,i){const [a,b]=tint[c.file];let h=html(c).replace('</style>',ex
     await p.screenshot({path:`${here}/print${tag}-${c.file}.png`});}
   await br.close();
 })();
+module.exports={printSVG,tint};
