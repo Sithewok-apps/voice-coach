@@ -31,7 +31,7 @@ function printSVG(seed,col1,col2,size){
   }
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="filter:drop-shadow(0 0 ${Math.max(2,size/120)}px ${col2})">${paths}</svg>`;
 }
-const tint={hostilia:['#f9a8d4','#db2777'],chihuahua:['#fde68a','#f97316'],clown:['#fca5a5','#dc2626'],critic:['#f1f5f9','#94a3b8'],coach:['#86efac','#16a34a']};
+const tint={hostilia:['#f9a8d4','#db2777'],chihuahua:['#fde68a','#f97316'],clown:['#fca5a5','#dc2626'],critic:['#f1f5f9','#94a3b8'],coach:['#86efac','#16a34a'],grandmother:['#ddd6fe','#8b5cf6'],judge:['#fde68a','#ca8a04'],heckler:['#d9f99d','#65a30d'],knowitall:['#99f6e4','#0d9488']};
 const extra=`
 .whoB{position:absolute;left:0;right:0;top:640px;text-align:center;z-index:3;font-family:JB;font-size:26px;letter-spacing:6px;text-transform:uppercase}
 .seal{position:absolute;right:58px;top:40px;z-index:4;width:170px;height:170px;border-radius:50%;background:radial-gradient(#1a0d3d,#0d0726);

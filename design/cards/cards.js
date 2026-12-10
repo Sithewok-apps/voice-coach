@@ -11,6 +11,10 @@ const cards = [
   { file:'clown', who:'The Clown', stamp:'HONK<br>HONK', stampColor:'#ef4444', verdict:'Two honks. <i>Sadder than a popped balloon animal.</i>', sub:'Flat voice detected for 41 seconds.', stats:[['UMS','9'],['FLAT','41 s'],['FREEZES','1'],['SCORE','44']], n:'0063' },
   { file:'critic', who:'The Critic', stamp:'★½', stampColor:'#e5e7eb', verdict:'Half a star. <i>Would not attend again.</i>', sub:'“Rushed. Breathless. Forgettable.”', stats:[['PACE','212 wpm'],['UMS','6'],['PAUSES','0'],['SCORE','47']], n:'0071' },
   { file:'coach', who:'The Coach', stamp:'PENALTY', stampColor:'#22c55e', verdict:'Ten laps. <i>Practice is at 6 a.m.</i>', sub:'Longest pause: 9 seconds. He timed it.', stats:[['LONGEST PAUSE','9.0 s'],['FREEZES','4'],['UMS','12'],['SCORE','35']], n:'0088' },
+  { file:'grandmother', who:'The Grandmother', stamp:'BLESS<br>YOUR<br>HEART', stampColor:'#c4b5fd', verdict:'Oh, sweetheart. <i>Speak up.</i>', sub:'Quieter than her knitting needles.', stats:[['VOLUME','low'],['UMS','5'],['FREEZES','1'],['SCORE','52']], n:'0094' },
+  { file:'judge', who:'The Judge', stamp:'GUILTY', stampColor:'#eab308', verdict:'Guilty of <i>eleven ums.</i>', sub:'Sentenced to one more take.', stats:[['UMS','11'],['FREEZES','2'],['DIPS','6'],['SCORE','41']], n:'0101' },
+  { file:'heckler', who:'The Heckler', stamp:'HA!', stampColor:'#a3e635', verdict:'Laughed at the pause. <i>Then the next one.</i>', sub:'He laughed for longer than you spoke.', stats:[['PAUSES','7'],['LONGEST','5.2 s'],['UMS','14'],['SCORE','29']], n:'0117' },
+  { file:'knowitall', who:'The Know-It-All', stamp:'WELL,<br>ACTUALLY', stampColor:'#2dd4bf', verdict:'Actually, <i>he could say it better.</i>', sub:'He has notes. Seven pages of them.', stats:[['FLAT','28 s'],['UMS','9'],['VOLUME','low'],['SCORE','46']], n:'0123' },
 ];
 const css = `
 @font-face{font-family:PF;src:url(${d64(F+'/PlayfairDisplay-Bold.ttf','font/ttf')})}
