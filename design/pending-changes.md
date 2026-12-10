@@ -20,3 +20,12 @@ Achievements in item 4 are in-app for now (no Game Center yet). Cards and achiev
 **Pricing decision (owner, 2026-12-10):** launch at **$2.99**; if it doesn't work, restructure later. Still open: $2.99 unlock inside a free download (free to try) vs $2.99 to download. The price itself is set in App Store Connect, not in code.
 
 6. **Practise your own speech (owner said add it, 2026-12-10 — not yet approved to build; Mac session asked whether it exists already).** Let users paste or type their own text (wedding toast, work presentation) and rehearse it with any audience, including The Room and villains. Text stays on the phone. Ideas with it: an "I have a speech on Friday" plan (short sessions counting down to the day, villains getting tougher as it nears); longer takes for real speeches (today about 65 s max; real speeches are often 2–5 minutes). Reason: turns the app from a novelty into the thing people use before a real event, which is what brings them back.
+
+7. **"Best in the business" usefulness pack (owner said add all, 2026-12-10 — not yet approved to build).** Goal: a complete "get ready for my real speech" kit, all on the phone. Suggested first push: 6 + 7a + 7c + 7d together.
+   - **7a. Marked-up script after every take:** the user's text with problems marked where they happened (ums, rushed sentences, flat stretches, freezes) and good pauses praised.
+   - **7b. Hear yourself back:** tap a mark to play those few seconds of the take (recording stays on the phone).
+   - **7c. Learn it by heart:** practice mode where the script fades step by step (all words → some words hidden → first word of each line only).
+   - **7d. Hit your time:** user sets a target length; gentle pace guide during the take; result like "2:48, on target".
+   - **7e. Progress on the same speech:** take 1 vs take 8 (ums, steadiness, time).
+   - **7f. Answer questions:** a villain asks a follow-up question about the speech and the user answers on the spot. Uses Apple's on-device AI where the phone supports it (Apple Intelligence); a bonus feature, not core — older phones skip it.
+   - **7g. Calm-down warm-up:** 60-second breathing and voice warm-up before a take.
