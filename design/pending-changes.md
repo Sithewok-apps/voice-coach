@@ -16,3 +16,5 @@ Achievements in item 4 are in-app for now (no Game Center yet). Cards and achiev
    - Not chosen yet: piece trophies (owner unsure).
 3. **Blinking Stage Fright sign — ON HOLD (owner, 2026-12-10).**
 5. **Results screen: scores at the top.** The score tiles (Score, Pace, Fillers, Expression, Steadiness, Clarity) should be visible straight away without scrolling; today they sit below the voice print and the description. Also worth fixing while there: the tiles are 0–100 marks, but "100 FILLERS" and "0 PACE" read like counts (100 ums? zero pace?) — label them so they read as marks (e.g. "Fillers 100/100", or plain words).
+
+**Pricing decision (owner, 2026-12-10):** launch at **$2.99**; if it doesn't work, restructure later. Still open: $2.99 unlock inside a free download (free to try) vs $2.99 to download. The price itself is set in App Store Connect, not in code.
