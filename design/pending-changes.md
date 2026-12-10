@@ -7,4 +7,10 @@ Started 2026-12-10. The owner will say when to hand this to the Mac session.
    - author, source and year → small line under the title on the recording screen;
    - "Good practice for…" and "Taken N times · latest score" → on the speech's row in the Library list;
    - "How to answer" (prompts) → under the prompt on the recording screen.
+4. **Achievements (owner said yes to all of these, 2026-12-10)**, plus **secret achievements** (some hidden until earned):
+   - *Beating villains:* **Rogues' Gallery** (make a villain crack → their "beaten" face fills a slot; 20 villains have a `-beaten` clip, Hostilia's `sour` clip stands in for hers); **Redemption Arc** (villain gave you a Hall of Shame card, then you beat that same villain on the same piece); **Bored Hostilia** (a take so clean she gets bored — needs a new Hostilia clip; avoid hands, so a sigh and look away rather than checking nails; ask owner before spending); **Survived the Nightmare** (finish a take with 5+ villains without stopping); **Silence the Chihuahua** (whole take, no growl).
+   - *Proud of your shame:* **Um Avalanche** (30+ ums in one take); **The Statue** (freeze over 15 s); **The Auctioneer** (over 220 words a minute); **Whisper Mode** (quietest take on record).
+   - *Voice print collecting:* **Rare shapes** — **Starburst** (very expressive take) and **Robot Mode** (near-perfect circle from a flat take).
+   - *Moments:* **Plot Twist** (worst take ever, then best ever straight after); **3 a.m. Rehearsal** (take after midnight); **Method Actor** (same piece 10 times); **Full House** (seen every Room face at least once).
+   - Not chosen yet: piece trophies (owner unsure).
 3. **Blinking Stage Fright sign — make it look more organic.** Waiting on a screenshot/recording from the owner (not found in pushed code).
