@@ -1,6 +1,6 @@
 # Next build: changes the owner approved (handed to the Mac session 2026-12-10)
 
-Build items 1, 2, 4 and 5. Item 3 is ON HOLD. NOT part of this build (owner still deciding): Game Center leaderboards/rankings, Daily Heckle, ranks, villain notifications, pricing and what is free.
+Build items 1, 2, 4 and 5 first, then 6 and 7. Item 3 is ON HOLD. NOT part of this build (owner still deciding): Game Center leaderboards/rankings, Daily Heckle, ranks, villain notifications, pricing and what is free.
 Achievements in item 4 are in-app for now (no Game Center yet). Cards and achievement art: mock-ups and the new clip are in the handover zip `stage-fright-room/handover/NextBuild-cards-achievements.zip`.
 
 1. **Hall of Shame cards** — see `design/hall-of-shame.md`.
@@ -19,9 +19,9 @@ Achievements in item 4 are in-app for now (no Game Center yet). Cards and achiev
 
 **Pricing decision (owner, 2026-12-10):** launch at **$2.99**; if it doesn't work, restructure later. Still open: $2.99 unlock inside a free download (free to try) vs $2.99 to download. The price itself is set in App Store Connect, not in code.
 
-6. **Practise your own speech (owner said add it, 2026-12-10 — not yet approved to build; Mac session asked whether it exists already).** Let users paste or type their own text (wedding toast, work presentation) and rehearse it with any audience, including The Room and villains. Text stays on the phone. Ideas with it: an "I have a speech on Friday" plan (short sessions counting down to the day, villains getting tougher as it nears); longer takes for real speeches (today about 65 s max; real speeches are often 2–5 minutes). Reason: turns the app from a novelty into the thing people use before a real event, which is what brings them back.
+6. **Practise your own speech (APPROVED for building, handed to the Mac session 2026-12-10, after items 1, 2, 4, 5).** Let users paste or type their own text (wedding toast, work presentation) and rehearse it with any audience, including The Room and villains. Text stays on the phone. Ideas with it: an "I have a speech on Friday" plan (short sessions counting down to the day, villains getting tougher as it nears); longer takes for real speeches (today about 65 s max; real speeches are often 2–5 minutes). Reason: turns the app from a novelty into the thing people use before a real event, which is what brings them back.
 
-7. **"Best in the business" usefulness pack (owner said add all, 2026-12-10 — not yet approved to build).** Goal: a complete "get ready for my real speech" kit, all on the phone. Suggested first push: 6 + 7a + 7c + 7d together.
+7. **"Best in the business" usefulness pack (APPROVED for building, handed to the Mac session 2026-12-10, after item 6).** Goal: a complete "get ready for my real speech" kit, all on the phone. Suggested first push: 6 + 7a + 7c + 7d together.
    - **7a. Marked-up script after every take:** the user's text with problems marked where they happened (ums, rushed sentences, flat stretches, freezes) and good pauses praised.
    - **7b. Hear yourself back:** tap a mark to play those few seconds of the take (recording stays on the phone).
    - **7c. Learn it by heart:** practice mode where the script fades step by step (all words → some words hidden → first word of each line only).
