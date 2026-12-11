@@ -15,7 +15,7 @@ CUTS = {
    ("Fail here. Not at the wedding.", ("card","clown"), ("Fail here.\nNot at the wedding.",1640,70,"PFI","0xf9a8d4")),
    ("Stage Fright.", ("neon","short"), None)]),
  "supportive": dict(voice="Serene", tag="[warm, gentle, reassuring]", beats=[
-   ("Everyone gets nervous. Even the greats.", ("seg","s7",3.6), ("Everyone gets nervous.\nEven the greats.",1670,60,"PF","white")),
+   ("Everyone gets nervous. Even the greats.", ("seg","s7",3.6), ("Everyone gets nervous.\nEven the greats.",70,66,"PF","white")),
    ("Practise at your own pace, as many times as you like.", ("seg","s34",0.2), None),
    ("Your voice never leaves your phone.", ("seg","s56",6.4), ("Your voice never leaves your phone.",1470,58,"PF","white")),
    ("Watch yourself grow... one take at a time.", ("seg","s56",9.0), ("One take at a time.",1590,70,"PFI","0xfdba74")),
