@@ -22,6 +22,8 @@ def shot(kind,args,d,out,cap):
         off,_=args; inp=f"-i {V5}s34.mp4"; f=f"[0:v]trim=start={D9+off},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d}"
     elif kind=="sq":
         inp=f"-stream_loop -1 -i {R}{args[0]}"; f=f"color=c={BG}:s=1080x1920:d={d}[bg];[0:v]scale=1080:1080,setsar=1[c];[bg][c]overlay=0:330"
+    elif kind=="full":   # full-screen vertical crop of a square clip, slow push-in
+        inp=f"-i {R}{args[0]}"; f=f"[0:v]crop=ih*9/16:ih,scale=1080:1920,setsar=1,tpad=stop_mode=clone:stop_duration={d},scale=w='1080*(1+0.12*t/{d})':h='1920*(1+0.12*t/{d})':eval=frame,crop=1080:1920"
     elif kind=="card":
         inp=f"-loop 1 -i {CARDS}/{args[0]}.png"; f=f"color=c={BG}:s=1080x1920:d={d}[bg];[0:v]scale=900:-1,zoompan=z='1+0.0006*on':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=900x1260:fps={FPS}[c];[bg][c]overlay=90:250"
     elif kind=="neon":

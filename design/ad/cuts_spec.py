@@ -55,4 +55,12 @@ CUTS = {
    ("that dreaded wedding speech for somebody you don't even like...", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't even like…",1500,58,"PFI","0xf9a8d4")),
    ("for a fraction of the cost.", ("card","clown"), ("A fraction of the cost.",1640,66,"PFI","0xf9a8d4")),
    ("Stage Fright. ||| What do you have to lose?", ("neon","short"), ("What do you have to lose?",1180,76,"PFI","0xc4a1ff",4.1,"nobox"))]),
+ "hostilia3": dict(voice="Eleanor", tag="[silky, cruel, delighted villainess, purring and mocking]", beats=[
+   ("Oh, you're giving a speech? [delighted] Delicious.", ("full","ad/hostilia-ad/hostilia-secret.mp4"), ("Delicious.",1560,120,"PFI","0xf9a8d4",2.95)),
+   ("I'll be in the front row... counting every um.", ("seg","s34",0.2), ("Counting every um.",1500,84,"PFI","0xf9a8d4")),
+   (None, ("stumble",5.0,5.0), None),
+   ("Freeze, darling. [laughs softly] I love it when you freeze.", ("full","ad/hostilia-ad/hostilia-laugh.mp4"), ("I love it when you freeze.",1560,84,"PFI","0xf9a8d4",2.2)),
+   ("Practise all you like... I'll still be waiting.", ("card","hostilia"), None),
+   ("Unless you get good. Then I'm just... [bored sigh] bored.", ("full","ad/hostilia-ad/hostilia-eyeroll.mp4"), ("…bored.",1560,120,"PFI","0xf9a8d4",4.0)),
+   ("Stage Fright.", ("neon","short"), None)]),
 }
