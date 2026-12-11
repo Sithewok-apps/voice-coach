@@ -1,0 +1,18 @@
+# Stage Fright ad — current script (owner-approved wording, 2026-12-11)
+
+Narrator: deep epic-trailer voice (Runway preset "Malachi"). No price or subscription lines until pricing is final.
+
+| # | Picture | Narration |
+|---|---|---|
+| 1 | Stars, "PUBLIC SPEAKING · The REAL final frontier." | "Public speaking… The REAL final frontier." |
+| 2 | Wall of faces | "Most people would rather sit in a closet full of spiders… than speak in front of an audience." "The spiders are nicer." |
+| 3 | The Room recording screen (Hostile room, own speech) | "Stage Fright puts you in front of a room… that wants you to fail." |
+| 4 | Speaker stumbles; Room reacts (Chihuahua, Clown, Hostilia, Critic, Heckler…) | Stumbling speaker audio |
+| 5 | Results screen zoomed (no Close button); red teacher's circle scribbled round the score 23 | "Then tells you… exactly how badly it went." |
+| 6 | Glide to the voice print | "Every take draws a one-of-a-kind voice print. Like a fingerprint… of your panic." |
+| 7 | Darwin portrait speaking (owner's phone clip) | "Rehearse some of the greatest speeches in history." + Darwin passage |
+| 8 | Clown Hall of Shame card; collect / share / frame (card in a picture frame) | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
+| 9 | Bored Hostilia | "Practise until even Hostilia… is bored." |
+| 10 | Only the neon STAGE FRIGHT sign blinks on, with electric hum and fizzle; then "Turn butterflies into confidence." fades in | "Turn your butterflies… into confidence." |
+
+Logo is always last. Status: not built yet — owner still adjusting.
