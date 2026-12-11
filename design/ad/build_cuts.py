@@ -32,7 +32,8 @@ def shot(kind,args,d,out,cap):
 for name,c in CUTS.items():
     if ONLY and name not in ONLY: continue
     T=0.0; segs=[]; aud=[]
-    for i,(line,sh_,cap) in enumerate(c["beats"]):
+    for i,beat in enumerate(c["beats"]):
+        line,sh_,cap=beat[:3]; gap=beat[3] if len(beat)>3 else GAP; lead=0.02 if i>0 and len(c["beats"][i-1])>3 else 0.15
         kind,args=sh_[0],sh_[1:]
         if kind=="neon":
             parts=[N+f"{name}-{i}-{j}.mp3" for j in range(len(line.split("|||")))]
@@ -41,7 +42,7 @@ for name,c in CUTS.items():
             d=max(d+0.9, 3.95 if args[0]=="short" else 0)
             aud.append((NEON_SOUND,T,d))
         elif line:
-            p=N+f"{name}-{i}-0.mp3"; aud.append((p,T+0.15)); d=dur(p)+GAP
+            p=N+f"{name}-{i}-0.mp3"; aud.append((p,T+lead)); d=dur(p)+gap+(lead-0.15 if lead<0.15 else 0)
         else:
             off,ln=args; d=ln; aud.append((A+"stumble-1.mp3",T,ln,off))
         out=W+f"{name}-{i}.mp4"; shot(kind,args,d,out,cap); segs.append(out); T+=d
