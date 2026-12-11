@@ -1,11 +1,11 @@
 # Stage Fright ad v4 (1080x1920, ~65 s). Script: design/ad/script.md. Media in design/room-trial (git-ignored) + owner's Backblaze.
-# Usage: python3 build_ad_v4.py NEON_CLIP DARWIN_CLIP DARWIN_AUDIO NEON_SOUND
+# Usage: python3 build_ad_v4.py NEON_CLIP DARWIN_CLIP DARWIN_AUDIO NEON_SOUND TOPBAND_PNG
 import subprocess, os, sys, random, math, wave, struct
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 R="/home/user/voice-coach/design/room-trial/"; A=R+"ad/"; C="/home/user/voice-coach/design/cards/"
 W="/tmp/claude-0/-home-user-voice-coach/7265b2f3-46ae-58c2-8ad4-afdccc0cdce2/scratchpad/ad4/"; os.makedirs(W,exist_ok=True)
 F="/home/user/voice-coach/VoiceCoach/Fonts/"; PF=F+"PlayfairDisplay-Bold.ttf"; PFI=F+"PlayfairDisplay-BoldItalic.ttf"; JB=F+"JetBrainsMono-Bold.ttf"
-NEON,DARWIN,DARWIN_AUDIO,NEON_SOUND=sys.argv[1:5]
+NEON,DARWIN,DARWIN_AUDIO,NEON_SOUND,TOPBAND=sys.argv[1:6]
 BG="0x0d0726"; FPS=30; SR=44100
 def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{f}'",shell=True))
@@ -127,11 +127,11 @@ sh(f"ffmpeg -loglevel error -y -i '{NEON}' -vf fps=60 -an -c:v libx264 -crf 16 -
 lum=subprocess.check_output(f"ffmpeg -loglevel error -i {W}neon60.mp4 -vf \"crop=1206:180:0:1150,scale=120:18,format=gray,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-\" -f null - | grep -o 'YAVG=[0-9.]*'",shell=True).decode().split()
 on=[float(x.split('=')[1])>50 for x in lum]
 lit=next(i for i in range(len(on)) if all(on[i:i+30]))/60
-d12=dur(A+"malachi-12.mp3"); tT=lit+0.9; d9s=tT+d12+1.6
-audio.append((A+"malachi-12.mp3",T+tT+0.1))
-lf=f"[0:v]crop=1206:985:0:380,scale=1080:-2,setsar=1,trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s},format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(Y,H-Y)/55)*min(1,min(X,W-X)/40)'[s];color=c=0x150c34:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:330,"
-lf+=cap(txt("i1","Turn butterflies"),1260,96,PF,start=tT,fade=0.8)+","+cap(txt("i2","into confidence."),1390,96,PFI,start=tT,color="0xc4a1ff",fade=0.8)+"[v]"
-seg("s9",d9s,f"-i {W}neon60.mp4",lf)
+d15=dur(A+"malachi-15.mp3"); d12=dur(A+"malachi-12.mp3"); tSF=lit+0.35; tT=tSF+d15+0.5; d9s=tT+d12+1.6
+audio.append((A+"malachi-15.mp3",T+tSF)); audio.append((A+"malachi-12.mp3",T+tT+0.1))
+lf=f"[0:v]trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s}[nv];[nv][1:v]overlay=0:160,crop=1206:1205:0:160,scale=1080:-2,setsar=1,format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,(H-Y)/80)'[s];color=c=0x1b1140:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:0,"
+lf+=cap(txt("i1","Turn butterflies"),1160,96,PF,start=tT,fade=0.8)+","+cap(txt("i2","into confidence."),1290,96,PFI,start=tT,color="0xc4a1ff",fade=0.8)+"[v]"
+seg("s9",d9s,f"-i {W}neon60.mp4 -loop 1 -i {TOPBAND}",lf)
 sh(f"ffmpeg -loglevel error -y -i '{NEON_SOUND}' -t {d9s:.3f} -af afade=t=out:st={d9s-1.8:.3f}:d=1.8,volume=0.8 {W}neon-cut.wav")
 audio.append((W+"neon-cut.wav",T-d9s))
 TOTAL=T
