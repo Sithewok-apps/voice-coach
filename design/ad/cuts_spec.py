@@ -50,10 +50,9 @@ CUTS = {
    ("Stage Fright.", ("neon","short"), None)]),
  "coach": dict(voice="Vincent", tag="[dry, deadpan, wry documentary narrator]", beats=[
    ("Voice coaches are expensive.", ("seg","s2",0.5), ("Voice coaches are expensive.",1640,66,"PFI","0xf9a8d4")),
-   ("You'll still need one... when you get elected into office.", ("seg","s7",3.6), None),
+   ("You'll still need one if you ever get elected into office.", ("seg","s7",3.6), None),
    ("But until then, Stage Fright will get you through your work presentation,", ("seg","s34",0.2), ("Your work presentation…",1500,74,"PFI","0xf9a8d4")),
-   ("that dreaded wedding speech... for somebody you don't like,", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't like…",1500,58,"PFI","0xf9a8d4")),
-   ("and your acceptance speech... for an award you'll never win...", ("seg","s56",1.6), ("…an award you'll never win…",445,62,"PFI","0xfda4af")),
-   ("for a tiny fraction of the price.", ("card","clown"), ("A tiny fraction of the price.",1640,62,"PFI","0xf9a8d4")),
-   ("What do you have to lose? ||| Stage Fright.", ("neon","short"), None)]),
+   ("that dreaded wedding speech for somebody you don't even like...", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't even like…",1500,58,"PFI","0xf9a8d4")),
+   ("for a fraction of the cost.", ("card","clown"), ("A fraction of the cost.",1640,66,"PFI","0xf9a8d4")),
+   ("Stage Fright. ||| What do you have to lose?", ("neon","short"), None)]),
 }
