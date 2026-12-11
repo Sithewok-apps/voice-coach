@@ -66,7 +66,7 @@ for j in range(260):
     rr=1+0.035*math.sin(3*a+0.7)
     pts.append((cx+rx*grow*rr*math.cos(a), cy+ry*grow*rr*math.sin(a)+6*math.sin(a*0.5)))
 def win(t):
-    zA=(964,1714,58,262); zB=(831,1477,125,392)
+    zA=(1080,1920,0,255); zB=(900,1600,90,330)
     e=ease((t-d10)/1.3)
     return tuple(zA[i]+(zB[i]-zA[i])*e for i in range(4))
 def draw56(t):
@@ -124,7 +124,7 @@ on=[float(x.split('=')[1])>50 for x in lum]
 lit=next(i for i in range(len(on)) if all(on[i:i+30]))/60
 d12=dur(A+"malachi-12.mp3"); tT=lit+0.9; d9s=tT+d12+1.6
 audio.append((A+"malachi-12.mp3",T+tT+0.1))
-lf=f"[0:v]crop=1206:300:0:1050,scale=1080:-2,setsar=1,trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s}[s];color=c=0x150c34:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:700,"
+lf=f"[0:v]crop=1206:300:0:1050,scale=1080:-2,setsar=1,trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s},format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(Y,H-Y)/90)*min(1,min(X,W-X)/40)'[s];color=c=0x150c34:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:700,"
 lf+=cap(txt("i1","Turn butterflies"),1080,96,PF,start=tT,fade=0.8)+","+cap(txt("i2","into confidence."),1210,96,PFI,start=tT,color="0xc4a1ff",fade=0.8)+"[v]"
 seg("s9",d9s,f"-i {W}neon60.mp4",lf)
 # neon sound: hum while lit, crackle on each switch-on
