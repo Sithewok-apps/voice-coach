@@ -126,7 +126,7 @@ def draw8(t):
         cy2=-700+(875+700)*drop+ (18*math.sin(min(1,(t-tF-0.5)/0.25)*math.pi) if t>tF+0.5 else 0)
         put(im,card(clo,640),540,cy2)
         if drop>=1:
-            d=ImageDraw.Draw(im); d.rounded_rectangle((330,1490,750,1560),radius=8,fill=(214,170,70)); d.text((540,1525),"“Two Honks”, 2026",font=plaque_font,fill=(40,24,8),anchor="mm")
+            d=ImageDraw.Draw(im); d.rounded_rectangle((330,1490,750,1560),radius=8,fill=(214,170,70)); d.text((540,1525),"“Well, Actually”, 2026",font=plaque_font,fill=(40,24,8),anchor="mm")
     return im
 capc=cap(txt("h2","Collect them."),1720,62,start=tC,end=tS-0.05)+","+cap(txt("h3","Share them."),1720,62,start=tS,end=tF-0.05)+","+cap(txt("h4","Frame them."),1690,84,PFI,start=tF,color="0xf9a8d4")
 frames_seg("s8",d13,draw8,capc)
