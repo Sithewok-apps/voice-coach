@@ -52,9 +52,9 @@ CUTS = {
    ("Voice coaches are expensive.", ("seg","s2",0.5), ("Voice coaches are expensive.",1640,66,"PFI","0xf9a8d4")),
    ("You'll still need one if you ever get elected into office.", ("seg","s7",3.6), None),
    ("But until then, Stage Fright will get you through your work presentation,", ("seg","s34",0.2), ("Your work presentation…",1500,74,"PFI","0xf9a8d4")),
-   ("that dreaded wedding speech for somebody you don't even like...", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't even like…",1500,58,"PFI","0xf9a8d4")),
+   ("and that dreaded wedding speech for somebody you don't even like...", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't even like…",1500,58,"PFI","0xf9a8d4")),
    ("for a fraction of the cost.", ("card","clown"), ("A fraction of the cost.",1640,66,"PFI","0xf9a8d4")),
-   ("Stage Fright. ||| What do you have to lose?", ("neon","short"), ("What do you have to lose?",1180,76,"PFI","0xc4a1ff",4.1,"nobox"))]),
+   ("Stage Fright. ||| What do you have to lose?", ("neon","full"), None)]),
  "hostilia3": dict(voice="Eleanor", tag="[silky, cruel, delighted villainess, purring and mocking]", beats=[
    ("Oh, you're giving a speech? [delighted] Delicious.", ("full","ad/hostilia-ad/hostilia-secret.mp4"), ("Delicious.",1560,120,"PFI","0xf9a8d4",2.95)),
    ("I'll be in the front row... counting every um.", ("seg","s34",0.2), ("Counting every um.",1500,84,"PFI","0xf9a8d4")),
