@@ -85,7 +85,7 @@ def draw56(t):
         r_=455+10*pulse; rd.ellipse((540-r_,875-r_,540+r_,875+r_),outline=(253,186,116,int(150*k*(0.6+0.4*pulse))),width=6)
         fr.paste(ring.filter(ImageFilter.GaussianBlur(2)),(0,0),ring.filter(ImageFilter.GaussianBlur(2)))
     return fr
-frames_seg("s56",d10+d14,draw56,cap(txt("e0","Exactly how badly it went."),1440,70,PFI,1.9,d10,color="0xfda4af",fade=0.4,box=True)+","+cap(txt("e3","A one-of-a-kind voice print…"),1440,66,PF,d10+0.3,fade=0.5)+","+cap(txt("e4","…a fingerprint of your panic."),1540,70,PFI,d10+3.0,color="0xfdba74",fade=0.5)) if True else cap(txt("e1","Then tells you… exactly how badly it went."),1820,44,start=0.2,end=d10,box=True)+","+cap(txt("e2","Every take draws a one-of-a-kind voice print.\nLike a fingerprint… of your panic."),1740,44,start=d10,box=True))
+frames_seg("s56",d10+d14,draw56,cap(txt("e0","Exactly how badly it went."),1440,70,PFI,1.9,d10,color="0xfda4af",fade=0.4,box=True)+","+cap(txt("e3","A one-of-a-kind voice print…"),1440,66,PF,d10+0.3,fade=0.5)+","+cap(txt("e4","…a fingerprint of your panic."),1540,70,PFI,d10+3.0,color="0xfdba74",fade=0.5))
 # 7. Darwin
 d11=dur(A+"malachi-11b.mp3")+0.3; audio.append((A+"malachi-11b.mp3",T+0.1))
 dd=max(dur(DARWIN),dur(DARWIN_AUDIO))+0.3; audio.append((DARWIN_AUDIO,T+d11))
