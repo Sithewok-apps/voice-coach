@@ -11,8 +11,7 @@ Narrator: deep epic-trailer voice (Runway preset "Malachi"). No price or subscri
 | 5 | Results screen zoomed (no Close button); red teacher's circle scribbled round the score 23 | "Then tells you… exactly how badly it went." |
 | 6 | Glide to the voice print | "Every take draws a one-of-a-kind voice print. Like a fingerprint… of your panic." |
 | 7 | Darwin portrait speaking (owner's phone clip) | "Rehearse some of the greatest speeches in history." + Darwin passage |
-| 8 | Clown Hall of Shame card; collect / share / frame (card in a picture frame) | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
-| 9 | Bored Hostilia | "Practise until even Hostilia… is bored." |
-| 10 | Only the neon STAGE FRIGHT sign blinks on, with electric hum and fizzle; then "Turn butterflies into confidence." fades in | "Turn your butterflies… into confidence." |
+| 8 | Clown Hall of Shame card on "badge of honor"; Hostilia's card ("Hostilia's Favourite") slides in on "Collect them"; both fly off as a share on "Share them"; Hostilia's card lands in a picture frame on "Frame them" | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
+| 9 | Only the neon STAGE FRIGHT sign blinks on, with electric hum and fizzle; then "Turn butterflies into confidence." fades in | "Turn your butterflies… into confidence." |
 
 Logo is always last. Status: not built yet — owner still adjusting.
