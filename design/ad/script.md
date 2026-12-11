@@ -4,14 +4,14 @@ Narrator: deep epic-trailer voice (Runway preset "Malachi"). No price or subscri
 
 | # | Picture | Narration |
 |---|---|---|
-| 1 | Stars, "PUBLIC SPEAKING · The REAL final frontier." | "Public speaking… The REAL final frontier." |
+| 1 | Stars drifting noticeably faster (flying through space), "PUBLIC SPEAKING · The REAL final frontier." | "Public speaking… The REAL final frontier." |
 | 2 | Wall of faces | "Most people would rather sit in a closet full of spiders… than speak in front of an audience." "The spiders are nicer." |
 | 3 | The Room recording screen (Hostile room, own speech) | "Stage Fright puts you in front of a room… that wants you to fail." |
 | 4 | Speaker stumbles; Room reacts (Chihuahua, Clown, Hostilia, Critic, Heckler…) | Stumbling speaker audio |
 | 5 | Results screen zoomed (no Close button); red teacher's circle scribbled round the score 23 | "Then tells you… exactly how badly it went." |
 | 6 | Glide to the voice print | "Every take draws a one-of-a-kind voice print. Like a fingerprint… of your panic." |
 | 7 | Darwin portrait speaking (owner's phone clip) | "Rehearse some of the greatest speeches in history." + Darwin passage |
-| 8 | Clown Hall of Shame card on "badge of honor"; Hostilia's card ("Hostilia's Favourite") slides in on "Collect them"; both fly off as a share on "Share them"; the Clown's card lands in an ornate picture frame on "Frame them" | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
+| 8 | Hostilia's card ("Hostilia's Favourite") on "badge of honor"; the Clown's card slides in on "Collect them"; both whoosh off as a share on "Share them"; the Clown's card lands in an ornate picture frame on "Frame them" | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
 | 9 | Only the neon STAGE FRIGHT sign blinks on, with electric hum and fizzle; then "Turn butterflies into confidence." fades in | "Turn your butterflies… into confidence." |
 
 Logo is always last. Status: not built yet — owner still adjusting.
