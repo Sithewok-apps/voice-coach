@@ -3,7 +3,7 @@
 import subprocess, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cuts_spec import CUTS
 R="/home/user/voice-coach/design/room-trial/"; A=R+"ad/"; N=A+"cuts/"; C="/home/user/voice-coach/design/cards/"
-V5="/tmp/claude-0/-home-user-voice-coach/7265b2f3-46ae-58c2-8ad4-afdccc0cdce2/scratchpad/ad5/"
+V5="/tmp/claude-0/-home-user-voice-coach/7265b2f3-46ae-58c2-8ad4-afdccc0cdce2/scratchpad/clean/"  # caption-free copies of the v4/v5 parts
 W="/tmp/claude-0/-home-user-voice-coach/7265b2f3-46ae-58c2-8ad4-afdccc0cdce2/scratchpad/cuts/"; os.makedirs(W,exist_ok=True)
 F="/home/user/voice-coach/VoiceCoach/Fonts/"; FONTS={"PF":F+"PlayfairDisplay-Bold.ttf","PFI":F+"PlayfairDisplay-BoldItalic.ttf"}
 CARDS,NEON_SOUND=sys.argv[1],sys.argv[2]; ONLY=sys.argv[3:]
