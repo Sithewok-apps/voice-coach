@@ -39,7 +39,7 @@ for name,c in CUTS.items():
             parts=[N+f"{name}-{i}-{j}.mp3" for j in range(len(line.split("|||")))]
             starts=[1.6,4.1]; d=0
             for j,p in enumerate(parts): aud.append((p,T+starts[j])); d=max(d,starts[j]+dur(p))
-            d=max(d+0.9, 3.95 if args[0]=="short" else 0)
+            d=max(d+0.9, 3.95 if args[0]=="short" else 6.6)
             aud.append((NEON_SOUND,T,d))
         elif line:
             p=N+f"{name}-{i}-0.mp3"; aud.append((p,T+lead)); d=dur(p)+gap+(lead-0.15 if lead<0.15 else 0)

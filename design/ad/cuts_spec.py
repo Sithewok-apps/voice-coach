@@ -62,5 +62,5 @@ CUTS = {
    ("Freeze, darling. [laughs softly] I love it when you freeze.", ("full","ad/hostilia-ad/hostilia-laugh.mp4"), ("I love it when you freeze.",1560,84,"PFI","0xf9a8d4",2.2)),
    ("Practise all you like... I'll still be waiting.", ("card","hostilia"), None),
    ("Unless you get good. Then I'm just... [bored sigh] bored.", ("full","ad/hostilia-ad/hostilia-eyeroll.mp4"), ("…bored.",1560,120,"PFI","0xf9a8d4",4.0)),
-   ("Stage Fright.", ("neon","short"), None)]),
+   ("Stage Fright.", ("neon","full"), None)]),
 }
