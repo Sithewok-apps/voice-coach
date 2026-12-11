@@ -11,7 +11,7 @@ def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{f}'",shell=True))
 def txt(n,s): open(W+n,"w").write(s); return W+n
 def cap(path,y,size=60,font=PF,start=0,end=999,color="white",box=False,fade=0,solid=False):
-    b=(":box=1:boxcolor=0x0d0726@"+("0.94" if solid else "0.72")+":boxborderw=28") if box else ""
+    b=(":box=1:boxcolor=0x0d0726@0.94:boxborderw=28" if solid else ":borderw=5:bordercolor=0x0d0726@0.55:shadowcolor=0x000000@0.75:shadowx=0:shadowy=6") if box else ""
     a=f":alpha='if(lt(t,{start}),0,min(1,(t-{start})/{fade}))'" if fade else ""
     return f"drawtext=fontfile={font}:textfile={path}:fontcolor={color}:fontsize={size}:x=(w-text_w)/2:y={y}:line_spacing=12{b}{a}:enable='between(t,{start},{end})'"
 segs=[]; audio=[]; T=0.0

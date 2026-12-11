@@ -12,7 +12,7 @@ def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{f}'",shell=True))
 def capf(cap,i,name):
     if not cap: return ""
-    t,y,size,font,col=cap[:5]; st=cap[5] if len(cap)>5 else 0; box=":box=1:boxcolor=0x0d0726@0.6:boxborderw=26" if len(cap)<7 else (":borderw=5:bordercolor=0x0d0726@0.55:shadowcolor=0x000000@0.75:shadowx=0:shadowy=6" if cap[6]=="shadow" else "")
+    t,y,size,font,col=cap[:5]; st=cap[5] if len(cap)>5 else 0; box=":borderw=5:bordercolor=0x0d0726@0.55:shadowcolor=0x000000@0.75:shadowx=0:shadowy=6" if len(cap)<7 or cap[6]=="shadow" else ""
     p=W+f"{name}-cap{i}.txt"; open(p,"w").write(t)
     return f",drawtext=fontfile={FONTS[font]}:textfile={p}:fontcolor={col}:fontsize={size}:x=(w-text_w)/2:y={y}:line_spacing=12{box}:alpha='if(lt(t,{st}),0,min(1,(t-{st})/0.5))'"
 def shot(kind,args,d,out,cap):
