@@ -14,4 +14,6 @@ Narrator: deep epic-trailer voice (Runway preset "Malachi"). No price or subscri
 | 8 | Hostilia's card ("Hostilia's Favourite") on "badge of honor"; the Clown's card slides in on "Collect them"; both whoosh off as a share on "Share them"; the Clown's card lands in an ornate picture frame on "Frame them" | "Wear your fails like a badge of honor. Collect them. Share them. *Frame them.*" |
 | 9 | Only the neon STAGE FRIGHT sign blinks on, with electric hum and fizzle; then "Turn butterflies into confidence." fades in | "Turn your butterflies… into confidence." |
 
+Sound at the start (owner, 2026-12-11): an original, ominous deep-space ambience in the spirit of late-1970s sci-fi trailers — filtered white-noise wind, a low rumble and a thin eerie whine slowly rising — made from scratch (never copied from any real trailer), fading under the narration. Neon sign: electric hum and fizzle as it blinks on.
+
 Logo is always last. Status: not built yet — owner still adjusting.
