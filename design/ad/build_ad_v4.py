@@ -22,7 +22,9 @@ def seg(name,d,inputs,filt):
     segs.append(out); T+=d
 def frames_seg(name,d,draw,caps=""):
     fd=W+name+"_f/"; os.makedirs(fd,exist_ok=True)
-    for i in range(int(round(d*FPS))): draw(i/FPS).save(fd+f"{i:05d}.png")
+    nf=int(round(d*FPS))
+    if len(os.listdir(fd))!=nf or os.environ.get('REDRAW'):
+        for i in range(nf): draw(i/FPS).save(fd+f"{i:05d}.png")
     seg(name,d,f"-framerate {FPS} -i {fd}%05d.png",f"[0:v]format=yuv420p{(','+caps) if caps else ''}[v]")
 def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
 # ---------- stars
@@ -127,8 +129,8 @@ on=[float(x.split('=')[1])>50 for x in lum]
 lit=next(i for i in range(len(on)) if all(on[i:i+30]))/60
 d12=dur(A+"malachi-12.mp3"); tT=lit+0.9; d9s=tT+d12+1.6
 audio.append((A+"malachi-12.mp3",T+tT+0.1))
-lf=f"[0:v]crop=1206:780:0:560,scale=1080:-2,setsar=1,trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s},format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(Y,H-Y)/90)*min(1,min(X,W-X)/40)'[s];color=c=0x150c34:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:430,"
-lf+=cap(txt("i1","Turn butterflies"),1200,96,PF,start=tT,fade=0.8)+","+cap(txt("i2","into confidence."),1330,96,PFI,start=tT,color="0xc4a1ff",fade=0.8)+"[v]"
+lf=f"[0:v]crop=1206:985:0:380,scale=1080:-2,setsar=1,trim=duration={lit+0.5},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration={d9s},format=yuva444p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*min(1,min(Y,H-Y)/55)*min(1,min(X,W-X)/40)'[s];color=c=0x150c34:s=1080x1920:d={d9s}[bg];[bg][s]overlay=0:330,"
+lf+=cap(txt("i1","Turn butterflies"),1260,96,PF,start=tT,fade=0.8)+","+cap(txt("i2","into confidence."),1390,96,PFI,start=tT,color="0xc4a1ff",fade=0.8)+"[v]"
 seg("s9",d9s,f"-i {W}neon60.mp4",lf)
 sh(f"ffmpeg -loglevel error -y -i '{NEON_SOUND}' -t {d9s:.3f} -af afade=t=out:st={d9s-1.8:.3f}:d=1.8,volume=0.8 {W}neon-cut.wav")
 audio.append((W+"neon-cut.wav",T-d9s))
@@ -144,6 +146,6 @@ nA=len(audio)
 mix+=f"aevalsrc='0.25*sin(2*PI*55*t)+0.18*sin(2*PI*82.41*t)+0.12*sin(2*PI*110*t)*(0.6+0.4*sin(2*PI*0.15*t))':s=44100:d={TOTAL},lowpass=f=400,volume='if(lt(t,14),0,min(1,(t-14)/3))':eval=frame,afade=t=out:st={TOTAL-d9s}:d=2,volume=0.18,aformat=channel_layouts=stereo[dr];"
 mix+="".join(f"[a{i}]" for i in range(nA))+f"[dr]amix=inputs={nA+1}:normalize=0,loudnorm=I=-15:TP=-1.5[a]"
 sh(f"ffmpeg -loglevel error -y {ins} -filter_complex \"{mix}\" -map '[a]' -t {TOTAL} -c:a aac -b:a 192k {W}audio.m4a")
-out=C+"stage-fright-ad-v3.mp4"
+out=C+"stage-fright-ad-v4.mp4"
 sh(f"ffmpeg -loglevel error -y -i {W}video.mp4 -i {W}audio.m4a -c:v copy -c:a copy -shortest -movflags +faststart {out}")
 print("total",round(dur(out),1),"lit at",round(lit,2))
