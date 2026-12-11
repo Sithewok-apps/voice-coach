@@ -40,4 +40,20 @@ CUTS = {
    ("So I rehearsed in front of a crowd that hates me.", ("sq","clips/hostilia-smirk.mp4"), ("A crowd that hates me.",1500,80,"PFI","0xf9a8d4")),
    ("The real crowd? Easy.", ("sq","clips/hostilia-bored.mp4"), None),
    ("Stage Fright.", ("neon","short"), None)]),
+ "hostilia2": dict(voice="Eleanor", tag="[silky, cruel, delighted villainess, purring and mocking]", beats=[
+   ("Oh, you're giving a speech? [delighted] Delicious.", ("sq","clips/hostilia-smirk.mp4"), ("Delicious.",1500,96,"PFI","0xf9a8d4")),
+   ("I'll be in the front row... counting every um.", ("seg","s34",0.2), ("Counting every um.",1500,84,"PFI","0xf9a8d4")),
+   (None, ("stumble",5.0,5.0), None),
+   ("Freeze, darling. [laughs softly] I love it when you freeze.", ("sq","clips/hostilia-delight.mp4"), ("I love it when you freeze.",1500,74,"PFI","0xf9a8d4")),
+   ("Practise all you like... I'll still be waiting.", ("card","hostilia"), None),
+   ("Unless you get good. Then I'm just... [bored sigh] bored.", ("sq","clips/hostilia-bored.mp4"), ("…bored.",1500,96,"PFI","0xf9a8d4")),
+   ("Stage Fright.", ("neon","short"), None)]),
+ "coach": dict(voice="Vincent", tag="[dry, deadpan, wry documentary narrator]", beats=[
+   ("Voice coaches are expensive.", ("seg","s2",0.5), ("Voice coaches are expensive.",1640,66,"PFI","0xf9a8d4")),
+   ("You'll still need one... when you get elected into office.", ("seg","s7",3.6), None),
+   ("But until then, Stage Fright will get you through your work presentation,", ("seg","s34",0.2), ("Your work presentation…",1500,74,"PFI","0xf9a8d4")),
+   ("that dreaded wedding speech... for somebody you don't like,", ("sq","clips/hostilia-smirk.mp4"), ("…a wedding speech for somebody\nyou don't like…",1500,58,"PFI","0xf9a8d4")),
+   ("and your acceptance speech... for an award you'll never win...", ("seg","s56",1.6), ("…an award you'll never win…",445,62,"PFI","0xfda4af")),
+   ("for a tiny fraction of the price.", ("card","clown"), ("A tiny fraction of the price.",1640,62,"PFI","0xf9a8d4")),
+   ("What do you have to lose? ||| Stage Fright.", ("neon","short"), None)]),
 }
