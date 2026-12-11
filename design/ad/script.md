@@ -17,3 +17,14 @@ Narrator: deep epic-trailer voice (Runway preset "Malachi"). No price or subscri
 Sound at the start (owner, 2026-12-11): an original, ominous deep-space ambience in the spirit of late-1970s sci-fi trailers — filtered white-noise wind, a low rumble and a thin eerie whine slowly rising — made from scratch (never copied from any real trailer), fading under the narration. Neon sign: electric hum and fizzle as it blinks on.
 
 Logo is always last. Status: not built yet — owner still adjusting.
+
+## Owner changes for v4 (2026-12-11) — pending owner's choice of neon sound and opening take
+- Opening line re-recorded (3 takes) — the v3 take had an awful pause between "The" and "REAL".
+- Darwin: zoom so the Close button is hidden and it fills the screen.
+- The Room: zoom so it fills the screen.
+- Cards: "Share them" screen must not be blank — add the Chihuahua's card there.
+- Remove all narration captions EXCEPT "Collect them. / Share them. / Frame them." (keep the logo tagline).
+- Logo: include the butterfly with the neon sign (app logo lockup), then the tagline fades in.
+- Neon sound: use a real recording (owner picks from 5 free-to-use Freesound samples, all CC0) instead of the synthesised crackle.
+- Remove the space ambience completely.
+- Use the NEW Hall of Shame cards exported by the Mac session when they arrive.
