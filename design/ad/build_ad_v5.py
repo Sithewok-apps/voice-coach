@@ -10,8 +10,8 @@ BG="0x0d0726"; FPS=30; SR=44100
 def sh(c): subprocess.run(c,shell=True,check=True)
 def dur(f): return float(subprocess.check_output(f"ffprobe -v error -show_entries format=duration -of csv=p=0 '{f}'",shell=True))
 def txt(n,s): open(W+n,"w").write(s); return W+n
-def cap(path,y,size=60,font=PF,start=0,end=999,color="white",box=False,fade=0):
-    b=":box=1:boxcolor=0x0d0726@0.72:boxborderw=24" if box else ""
+def cap(path,y,size=60,font=PF,start=0,end=999,color="white",box=False,fade=0,solid=False):
+    b=(":box=1:boxcolor=0x0d0726@"+("0.94" if solid else "0.72")+":boxborderw=28") if box else ""
     a=f":alpha='if(lt(t,{start}),0,min(1,(t-{start})/{fade}))'" if fade else ""
     return f"drawtext=fontfile={font}:textfile={path}:fontcolor={color}:fontsize={size}:x=(w-text_w)/2:y={y}:line_spacing=12{b}{a}:enable='between(t,{start},{end})'"
 segs=[]; audio=[]; T=0.0
@@ -85,7 +85,7 @@ def draw56(t):
         r_=455+10*pulse; rd.ellipse((540-r_,875-r_,540+r_,875+r_),outline=(253,186,116,int(150*k*(0.6+0.4*pulse))),width=6)
         fr.paste(ring.filter(ImageFilter.GaussianBlur(2)),(0,0),ring.filter(ImageFilter.GaussianBlur(2)))
     return fr
-frames_seg("s56",d10+d14,draw56,cap(txt("e0","Exactly how badly it went."),1440,70,PFI,1.9,d10,color="0xfda4af",fade=0.4,box=True)+","+cap(txt("e3","A one-of-a-kind voice print…"),1440,66,PF,d10+0.3,fade=0.5)+","+cap(txt("e4","…a fingerprint of your panic."),1540,70,PFI,d10+3.0,color="0xfdba74",fade=0.5))
+frames_seg("s56",d10+d14,draw56,cap(txt("e0","Exactly how badly it went."),445,66,PFI,1.9,d10,color="0xfda4af",fade=0.4,box=True,solid=True)+","+cap(txt("e3","A one-of-a-kind voice print…"),1470,64,PF,d10+0.3,fade=0.5,box=True,solid=True)+","+cap(txt("e4","…a fingerprint of your panic."),1590,68,PFI,d10+3.0,color="0xfdba74",fade=0.5,box=True,solid=True))
 # 7. Darwin
 d11=dur(A+"malachi-11b.mp3")+0.3; audio.append((A+"malachi-11b.mp3",T+0.1))
 dd=max(dur(DARWIN),dur(DARWIN_AUDIO))+0.3; audio.append((DARWIN_AUDIO,T+d11))
