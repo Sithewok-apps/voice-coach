@@ -89,7 +89,7 @@ frames_seg("s56",d10+d14,draw56,cap(txt("e0","Exactly how badly it went."),445,6
 # 7. Darwin
 d11=dur(A+"malachi-11b.mp3")+0.3; audio.append((A+"malachi-11b.mp3",T+0.1))
 dd=max(dur(DARWIN),dur(DARWIN_AUDIO))+0.3; audio.append((DARWIN_AUDIO,T+d11))
-seg("s7",d11+dd,f"-i '{DARWIN}'",f"[0:v]crop=1264:2248:28:420,scale=1080:1920,setsar=1,tpad=start_mode=clone:start_duration={d11}:stop_mode=clone:stop_duration=2,"+cap(txt("g1","Rehearse some of the\ngreatest speeches in history."),70,62,start=0.2,end=d11+2.5,box=True,fade=0.4)+"[v]")
+seg("s7",d11+dd,f"-i '{DARWIN}'",f"[0:v]crop=1264:2248:28:420,scale=1080:1920,setsar=1,tpad=start_mode=clone:start_duration={d11}:stop_mode=clone:stop_duration=2[v]")
 # 8. Cards: Hostilia, then the Clown, both share away, the Clown framed
 d13=dur(A+"malachi-16.mp3")+2.0; O=0.2; audio.append((A+"malachi-16.mp3",T+O))
 tC,tS,tF=O+0.45,O+1.45,O+3.7
