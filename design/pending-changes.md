@@ -29,3 +29,5 @@ Achievements in item 4 are in-app for now (no Game Center yet). Cards and achiev
    - **7e. Progress on the same speech:** take 1 vs take 8 (ums, steadiness, time).
    - **7f. Answer questions:** a villain asks a follow-up question about the speech and the user answers on the spot. Uses Apple's on-device AI where the phone supports it (Apple Intelligence); a bonus feature, not core — older phones skip it.
    - **7g. Calm-down warm-up:** 60-second breathing and voice warm-up before a take.
+
+**To do when the Mac is back on (owner, 2026-12-17):** the owner says the Hall of Shame cards are still in the old format (likely in the app build). Ask the Mac session to check every card screen uses the new design (neon "STAGE 🦋 FRIGHT" footer, voice print in a coloured ring — as in the exported ad cards). Also still waiting on its item-by-item status of build 36 and on saving build 36 to GitHub.
