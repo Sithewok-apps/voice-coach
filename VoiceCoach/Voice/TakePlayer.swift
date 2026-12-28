@@ -12,6 +12,8 @@ final class TakePlayer: ObservableObject {
     @Published var problem: String?
 
     private var player: AVAudioPlayer?
+    /// Where a clip (see `playClip`) stops, in seconds into the take. Nil for a whole take.
+    private var clipEnd: Double?
     /// Goes up each time playback starts or stops, so an old watcher loop can tell it is stale.
     private var run = 0
     private var cancellables = Set<AnyCancellable>()
@@ -33,6 +35,16 @@ final class TakePlayer: ObservableObject {
             stop()
             return
         }
+        start(id, from: 0, to: nil)
+    }
+
+    /// Plays a few seconds of a take, from `from` to `to` seconds in. Starting one stops whatever
+    /// was playing; the end is cut to the recording's length.
+    func playClip(_ id: UUID, from: Double, to: Double) {
+        start(id, from: from, to: to)
+    }
+
+    private func start(_ id: UUID, from: Double, to: Double?) {
         stop()
         problem = nil
         guard TakeAudio.exists(id), let url = TakeAudio.url(for: id) else {
@@ -45,7 +57,9 @@ final class TakePlayer: ObservableObject {
             try session.setActive(true)
             let player = try AVAudioPlayer(contentsOf: url)
             player.prepareToPlay()
+            if from > 0 { player.currentTime = min(from, max(0, player.duration - 0.1)) }
             self.player = player
+            clipEnd = to
             guard player.play() else {
                 stop()
                 problem = "That recording couldn't be played."
@@ -63,6 +77,7 @@ final class TakePlayer: ObservableObject {
     func stop() {
         run += 1
         playing = nil
+        clipEnd = nil
         guard let player else { return }
         player.stop()
         self.player = nil
@@ -73,9 +88,9 @@ final class TakePlayer: ObservableObject {
     private func watch(_ thisRun: Int) {
         Task { [weak self] in
             while true {
-                try? await Task.sleep(nanoseconds: 200_000_000)
+                try? await Task.sleep(nanoseconds: 50_000_000)
                 guard let self, self.run == thisRun, let player = self.player else { return }
-                if !player.isPlaying {
+                if !player.isPlaying || (self.clipEnd.map { player.currentTime >= $0 } ?? false) {
                     self.stop()
                     return
                 }

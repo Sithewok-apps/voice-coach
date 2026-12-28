@@ -64,21 +64,3 @@ struct SessionCard: View {
         .accessibilityValue(done ? "Done" : "")
     }
 }
-
-/// A card for something the purchase unlocks: what it is, and the way to the unlock page.
-struct LockedCard: View {
-    let label: String
-    let title: String
-    let text: String
-    let onUnlock: () -> Void
-
-    var body: some View {
-        PracticeCard {
-            Text(label).capsLabel()
-            Text(title).displayFont(.title3)
-            Text(text).fixedSize(horizontal: false, vertical: true)
-            Button("Unlock everything", action: onUnlock)
-                .buttonStyle(.voiceQuiet)
-        }
-    }
-}

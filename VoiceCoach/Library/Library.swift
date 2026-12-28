@@ -17,8 +17,6 @@ enum BundledFile {
 /// The Library: collections of pieces to record a take of, read once from `collections.json`.
 /// Empty when the file is missing or invalid.
 enum Library {
-    /// The first pieces of every collection are free; the rest open with the purchase.
-    static let freePerCollection = 3
 
     static let collections: [PieceCollection] = BundledFile.decode(LibraryFile.self, named: "collections")?.collections ?? []
 
@@ -51,12 +49,6 @@ enum Library {
     static func collection(of piece: Piece) -> PieceCollection? {
         guard let place = places[piece.id] else { return nil }
         return collections[place.shelf]
-    }
-
-    /// True for the first few pieces of each collection, which need no purchase.
-    static func isFree(_ piece: Piece) -> Bool {
-        guard let place = places[piece.id] else { return false }
-        return place.index < freePerCollection
     }
 
     /// How many of a collection's pieces are among the ids given (the pieces that already have a take).

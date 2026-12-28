@@ -41,6 +41,8 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: NO
+        # Apple's on-device model (7f) is iOS 26+; weak-linked so the app still opens on iOS 17-25.
+        OTHER_LDFLAGS: "$(inherited) -weak_framework FoundationModels"
     info:
       path: VoiceCoach/Info.plist
       properties:
@@ -61,8 +63,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         # The app is dark only ("The Nerve" theme).
         UIUserInterfaceStyle: Dark
-        NSCameraUsageDescription: Mirror shows you the front camera while you record a take, so you can watch yourself speak. It is a live preview only. Nothing from the camera is recorded, saved or sent anywhere. Mirror is off unless you turn it on.
-        NSMicrophoneUsageDescription: Stage Fright records you speaking for up to 30 seconds so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
+        NSCameraUsageDescription: "Mirror shows you the front camera while you record a take, so you can watch yourself speak, and Talking Portrait puts your eyes and mouth on the portrait of a famous speaker. Both work live on this iPhone only: nothing from the camera is recorded, saved or sent anywhere. Both are off unless you turn them on."
+        NSMicrophoneUsageDescription: Stage Fright records you speaking for up to about a minute so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
         NSSpeechRecognitionUsageDescription: Stage Fright turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
 schemes:
   VoiceCoach:

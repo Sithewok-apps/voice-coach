@@ -1,15 +1,10 @@
 import SwiftUI
 
 /// "Composure" on a result: what happened around each curveball card, in plain words.
-/// Without the purchase only the first card's result is shown; the rest are part of the unlock.
 struct ComposurePanel: View {
     let results: [ComposureResult]
-    let unlocked: Bool
-    let onUnlock: () -> Void
 
     private var palette: Palette { Theme.nerve }
-    private var shown: [ComposureResult] { unlocked ? results : Array(results.prefix(1)) }
-    private var hiddenCount: Int { results.count - shown.count }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -20,18 +15,8 @@ struct ComposurePanel: View {
             Text("The 4 seconds before each curveball against the 4 seconds after it.")
                 .font(Theme.body(14, relativeTo: .footnote))
                 .foregroundStyle(palette.muted)
-            ForEach(shown) { result in
+            ForEach(results) { result in
                 card(result)
-            }
-            if hiddenCount > 0 {
-                Button(action: onUnlock) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "lock.fill")
-                        Text(hiddenCount == 1 ? "1 more card · Locked" : "\(hiddenCount) more cards · Locked")
-                    }
-                }
-                .buttonStyle(.voiceQuiet)
-                .accessibilityHint("Opens the unlock page")
             }
         }
     }

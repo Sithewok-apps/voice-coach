@@ -1,46 +1,14 @@
 import Foundation
 
-/// Everything specific to this app that the generic chassis needs: product IDs, links and copy.
+/// Everything specific to this app that the generic chassis needs: links and copy.
 enum AppConfig {
     static let appName = "Stage Fright"
     static let tagline = "Turn nerves into confidence."
-    /// The one purchase, set up in App Store Connect as a NON-CONSUMABLE (Family Sharing turned on).
-    /// It is bought once and unlocks everything for good.
-    static let unlockProductID = "com.sithewok.voicecoach.unlock"
-
     static let links = LegalLinks(
         privacy: url("https://github.com/Sithewok-apps/voice-coach/blob/main/PRIVACY.md"),
         terms: url("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"),
         support: url("https://github.com/Sithewok-apps/voice-coach/issues")
     )
-
-    static let paywall = PaywallConfig(
-        title: "Unlock everything",
-        benefits: [
-            "All five sub-scores on every take, with a plain tip for each weak spot",
-            "Your words, marked up: fillers, rushed stretches and pauses",
-            libraryLine,
-            practiceLine,
-            "Before and after: your first take against your latest, to see and to hear",
-            "Your wall of prints: every take you have recorded",
-            "Composure: what happened around every curveball card, not only the first"
-        ],
-        links: links
-    )
-
-    /// Counts the pieces that are really in this build, so the line can't overstate them.
-    private static var libraryLine: String {
-        let pieces = Library.pieceCount
-        let shelves = Library.collections.count
-        guard pieces > 0, shelves > 1 else { return "The whole Library of pieces to read aloud and to answer" }
-        return "The whole Library: all \(pieces) pieces in \(shelves) collections"
-    }
-
-    /// Lessons are only promised when this build carries more of them than the free ones.
-    private static var practiceLine: String {
-        let rest = "ractice that follows your last take, and the 21-day Foundations plan"
-        return Lessons.all.count > Lessons.freeCount ? "Every lesson, p" + rest : "P" + rest
-    }
 
     static let onboarding = OnboardingConfig(
         welcomeTitle: "Turn nerves into confidence.",

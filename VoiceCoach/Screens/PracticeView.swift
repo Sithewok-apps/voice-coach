@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The practice tab: the streak, today's session and the lessons. "For you" follows the latest
-/// take (unlocked by the purchase); "Foundations" is the 21-day plan. Settings is behind the link
+/// take; "Foundations" is the 21-day plan. Settings is behind the link
 /// at the top.
 @MainActor
 struct PracticeView: View {
@@ -11,19 +11,21 @@ struct PracticeView: View {
         var id: String { rawValue }
     }
 
-    @EnvironmentObject private var entitlements: Entitlements
     @EnvironmentObject private var streak: Streak
     @EnvironmentObject private var progress: PlanProgress
     @EnvironmentObject private var history: HistoryStore
-    @State private var showPaywall = false
+    @AppStorage("onboardingFocus") private var onboardingFocus = ""
     @State private var activeDrill: Drill?
-    /// Nil until the user chooses: unlocked starts on "For you", free on "Foundations".
+    /// Nil until the user chooses, which starts on "For you".
     @State private var picked: Mode?
 
-    private var mode: Mode { picked ?? (entitlements.isPro ? .forYou : .foundations) }
+    private var mode: Mode { picked ?? .forYou }
     private var foundationsDay: PlanDay? { Plan.day(progress.todayNumber()) }
     /// Today's session built on the latest take. Nil when there is no take yet.
-    private var adaptive: AdaptiveSession? { AdaptivePlan.session(entries: history.entries) }
+    /// Follows the latest take; before the first take, the goal picked in onboarding.
+    private var adaptive: AdaptiveSession? {
+        AdaptivePlan.session(entries: history.entries) ?? (history.entries.isEmpty ? AdaptivePlan.session(goal: onboardingFocus) : nil)
+    }
 
     var body: some View {
         NavigationStack {
@@ -38,8 +40,8 @@ struct PracticeView: View {
                     case .forYou: forYou
                     case .foundations: foundations
                     }
-                    // With the purchase, the lessons point at one about the latest take's weakest score.
-                    LessonsSection(focus: entitlements.isPro ? adaptive?.focus : nil) { showPaywall = true }
+                    // The lessons point at one about the latest take's weakest score.
+                    LessonsSection(focus: adaptive?.focus)
                 }
                 .padding(20)
             }
@@ -47,7 +49,6 @@ struct PracticeView: View {
             // The header below stands in for the system title bar.
             .toolbar(.hidden, for: .navigationBar)
         }
-        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(item: $activeDrill) { drill in
             DrillPlayerView(drill: drill) { finish(drill) }
         }
@@ -63,23 +64,13 @@ struct PracticeView: View {
         streak.markToday()
     }
 
-    /// The date and a link to Settings in label lettering, over a wide, heavy "Practice".
+    /// The date and the Settings gear, over a wide, heavy "Practice".
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(LabelText.longDate(Date())).capsLabel()
                 Spacer()
-                NavigationLink {
-                    SettingsView(paywall: AppConfig.paywall, extra: AnyView(RecordingsSettings()))
-                        .navigationTitle("Settings")
-                        .toolbar(.visible, for: .navigationBar)
-                } label: {
-                    Text("Settings")
-                        .capsLabel(bold: true, color: Theme.ink)
-                        .underline()
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                }
+                SettingsGear(color: Theme.muted)
             }
             Text("Practice")
                 .displayFont(.largeTitle)
@@ -93,7 +84,7 @@ struct PracticeView: View {
     private var streakCard: some View {
         let days = streak.current()
         let title: String = days == 1 ? "1 day streak" : "\(days) day streak"
-        let note: String = streak.doneToday() ? "You've practised today. See you tomorrow." : "Record a take or finish a drill to keep your streak going."
+        let note: String = streak.doneToday() ? "You've practised today. See you tomorrow." : "Record or finish a drill to keep your streak going."
         return PracticeCard {
             Text("Streak").capsLabel()
             Text(title).displayFont(.title3)
@@ -108,19 +99,13 @@ struct PracticeView: View {
     /// Practice that follows the latest take. Without a take it falls back to Foundations and says so.
     @ViewBuilder
     private var forYou: some View {
-        if !entitlements.isPro {
-            LockedCard(
-                label: "For you · locked",
-                title: "Practice that follows your last take",
-                text: "Each day's session is chosen from the drill library to work on the weakest score of your latest take, and says why. Foundations day 1 is free."
-            ) { showPaywall = true }
-        } else if let session = adaptive {
+        if let session = adaptive {
             let done = session.day.drills.allSatisfy { progress.isDone($0) }
             SessionCard(
                 label: "For you · today",
                 day: session.day,
                 reason: session.reason,
-                footnote: done ? "Done for today. Tomorrow's session follows your latest take." : nil,
+                footnote: done ? (session.score == nil ? "Done for today. After your first take, practice follows your voice." : "Done for today. Tomorrow's session follows your latest take.") : nil,
                 isDone: { progress.isDone($0) },
                 onOpen: { activeDrill = $0 }
             )
@@ -128,7 +113,7 @@ struct PracticeView: View {
             SessionCard(
                 label: "Foundations · day \(day.number) of \(Plan.days.count)",
                 day: day,
-                reason: "No take to go on yet, so today follows Foundations. Record a take on the Stage and practice will follow it.",
+                reason: "No take to go on yet, so today follows Foundations. Record on the Stage and practice will follow it.",
                 footnote: foundationsNote(day),
                 isDone: { progress.isDone($0) },
                 onOpen: { activeDrill = $0 }
@@ -136,25 +121,17 @@ struct PracticeView: View {
         }
     }
 
-    /// The 21-day plan, one day at a time. Day 1 is free.
+    /// The 21-day plan, one day at a time.
     @ViewBuilder
     private var foundations: some View {
         if let day = foundationsDay {
-            if day.number > Plan.freeDays && !entitlements.isPro {
-                LockedCard(
-                    label: "Foundations · day \(day.number) of \(Plan.days.count)",
-                    title: day.title,
-                    text: "Day 1 is free. The rest of the 21-day Foundations plan opens with the one-time unlock."
-                ) { showPaywall = true }
-            } else {
-                SessionCard(
-                    label: "Foundations · day \(day.number) of \(Plan.days.count)",
-                    day: day,
-                    footnote: foundationsNote(day),
-                    isDone: { progress.isDone($0) },
-                    onOpen: { activeDrill = $0 }
-                )
-            }
+            SessionCard(
+                label: "Foundations · day \(day.number) of \(Plan.days.count)",
+                day: day,
+                footnote: foundationsNote(day),
+                isDone: { progress.isDone($0) },
+                onOpen: { activeDrill = $0 }
+            )
         }
     }
 

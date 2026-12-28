@@ -34,21 +34,21 @@ enum Tips {
         switch metric {
         case .pace:
             let wpm = Int((measures.wordsPerMinute ?? 0).rounded())
-            if wpm > 170 {
-                return "You spoke at about \(wpm) words a minute, which is quick. Aim for 130 to 170: finish each sentence, breathe, then start the next."
+            if wpm > 175 {
+                return "You spoke at about \(wpm) words a minute, which is quick. Aim for about 110 to 175: finish each sentence, breathe, then start the next."
             }
-            return "You spoke at about \(wpm) words a minute, which is on the slow side. Aim for 130 to 170: keep your pauses, but move through each phrase without stopping mid-thought."
+            return "You spoke at about \(wpm) words a minute, which is on the slow side. Aim for about 110 to 175: keep your pauses, but move through each phrase without stopping mid-thought."
         case .fillers:
             let count = measures.fillerCount ?? 0
             return "We counted \(count) filler \(count == 1 ? "word" : "words"). When you feel one coming, close your mouth and pause instead. A short silence sounds more confident than \"um\"."
         case .expression:
             return "Your pitch stayed fairly flat. Pick one important word in each sentence and lift your voice on it, then let the end of the sentence come down."
         case .steadiness:
-            if measures.longPauseCount > 0 {
+            if measures.longPauseCount > Scoring.freeLongPauses {
                 let seconds = Int(measures.longestPause.rounded())
-                return "There was a pause of about \(seconds) seconds. Long gaps are fine for effect, but try to keep most pauses under two seconds. Knowing your next point helps."
+                return "There were \(measures.longPauseCount) long pauses, the longest about \(seconds) seconds. One or two are fine for effect, but try to keep most pauses under two seconds. Knowing your next point helps."
             }
-            if measures.pauseShare > 0.25 {
+            if measures.pauseShare > 0.30 {
                 return "Pauses took up a lot of this take. Try linking a few more words together before each stop."
             }
             if measures.pauseShare < 0.08, (measures.loudnessSD ?? 0) <= 5 {
@@ -56,7 +56,7 @@ enum Tips {
             }
             return "Your loudness rose and fell quite a bit. Take a full breath before each sentence and keep the same energy through to its last word."
         case .clarity:
-            return "Some words were hard to make out. Open your mouth a little more, finish the ends of words, and hold the phone about a hand's length away."
+            return "The phone had trouble with some words. That can be the room, the microphone or names it doesn't know, so it isn't part of your score. If you want crisper words, open your mouth a little more and finish the ends of words."
         }
     }
 }

@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 struct LibraryView: View {
     @EnvironmentObject private var history: HistoryStore
-    @EnvironmentObject private var entitlements: Entitlements
+    @EnvironmentObject private var speeches: OwnSpeechStore
 
     private var palette: Palette { Theme.nerve }
 
@@ -19,20 +19,23 @@ struct LibraryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
-                    if Library.collections.isEmpty {
+                    // Great Speeches leads the page (owner: "an amazing feature"), then the
+                    // user's own speeches, then the other collections.
+                    let ordered = Self.ordered(Library.collections)
+                    ForEach(Array(ordered.prefix(1).enumerated()), id: \.element.id) { index, collection in
+                        collectionLink(collection, number: index + 1, taken: taken)
+                    }
+                    NavigationLink {
+                        OwnSpeechesView()
+                    } label: {
+                        OwnSpeechesCard(count: speeches.speeches.count, palette: palette)
+                    }
+                    .buttonStyle(.plain)
+                    if ordered.isEmpty {
                         empty
                     } else {
-                        ForEach(Array(Library.collections.enumerated()), id: \.element.id) { index, collection in
-                            NavigationLink {
-                                CollectionView(collection: collection)
-                            } label: {
-                                CollectionCard(number: index + 1, collection: collection, taken: Library.count(of: taken, in: collection), palette: palette)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        if !entitlements.isPro {
-                            Text("The first \(Library.freePerCollection) pieces of every collection are free.")
-                                .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
+                        ForEach(Array(ordered.enumerated()).dropFirst(), id: \.element.id) { index, collection in
+                            collectionLink(collection, number: index + 1, taken: taken)
                         }
                     }
                 }
@@ -45,14 +48,30 @@ struct LibraryView: View {
         }
     }
 
+    /// The collections in the order the Library shows them: Great Speeches first, the rest as
+    /// `collections.json` lists them.
+    static func ordered(_ collections: [PieceCollection]) -> [PieceCollection] {
+        collections.filter { $0.id == "speeches" } + collections.filter { $0.id != "speeches" }
+    }
+
+    private func collectionLink(_ collection: PieceCollection, number: Int, taken: Set<String>) -> some View {
+        NavigationLink {
+            CollectionView(collection: collection)
+        } label: {
+            CollectionCard(number: number, collection: collection, taken: Library.count(of: taken, in: collection), palette: palette)
+        }
+        .buttonStyle(.plain)
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
+            HStack(spacing: 8) {
                 Text("The library").capsLabel(color: palette.muted)
                 Spacer()
                 if !Library.collections.isEmpty { Text(countLine).capsLabel(color: palette.muted) }
+                SettingsGear()
             }
-            .padding(.top, 18)
+            .padding(.top, 6)
             Text("Library")
                 .displayFont(.largeTitle)
                 .foregroundStyle(palette.text)

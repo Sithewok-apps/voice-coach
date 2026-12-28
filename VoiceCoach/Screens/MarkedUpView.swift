@@ -1,17 +1,28 @@
 import SwiftUI
 
 /// "Your words, marked up": what was said in one take, with filler words highlighted, rushed
-/// stretches underlined and pauses shown where they fell. Unlocked, all of it shows; free users see the
-/// first two lines. Works for a fresh take and for one opened from the wall (old takes have no words).
+/// stretches underlined and pauses shown where they fell. Works for a fresh take and for one opened from the wall (old takes have no words).
 @MainActor
 struct MarkedUpView: View {
     let spoken: TakeWords?
     let number: Int
     let date: Date
+    /// The text that was read aloud. With it, the marks can be shown over the script itself.
+    var script: String? = nil
+    /// The take's id, to play a few seconds of its recording when a mark is tapped. Nil, or a take
+    /// whose recording is gone, and the marks are plain.
+    var takeID: UUID? = nil
 
-    @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.dismiss) private var dismiss
-    @State private var showPaywall = false
+    @State private var view: Layer = .script
+    @StateObject private var player = TakePlayer()
+    /// The recording is on this iPhone. A fresh take's audio is still being saved for a moment.
+    @State private var hasAudio = false
+
+    enum Layer: String, CaseIterable {
+        case script = "Your script"
+        case heard = "What was heard"
+    }
 
     private var palette: Palette { Theme.nerve }
 
@@ -46,8 +57,28 @@ struct MarkedUpView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
             }
+            .environment(\.openURL, OpenURLAction { url in
+                guard let span = MarkClip.span(of: url) else { return .discarded }
+                if let takeID { player.playClip(takeID, from: span.from, to: span.to) }
+                return .handled
+            })
+            .task { await lookForAudio() }
+            .onDisappear { player.stop() }
         }
-        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
+    }
+
+    /// Waits up to a few seconds for a fresh take's recording to finish saving.
+    private func lookForAudio() async {
+        guard let takeID else { return }
+        for _ in 0..<20 {
+            if TakeAudio.exists(takeID) { hasAudio = true; return }
+            try? await Task.sleep(nanoseconds: 250_000_000)
+        }
+    }
+
+    /// Marks can be tapped to play when the take has timing and its recording is here.
+    private func playable(_ take: MarkedTake) -> Bool {
+        hasAudio && take.hasTiming
     }
 
     /// Why there is nothing to mark up.
@@ -63,16 +94,41 @@ struct MarkedUpView: View {
 
     @ViewBuilder
     private func marked(_ take: MarkedTake) -> some View {
-        let isPro = entitlements.isPro
-        MarkupCounts(take: take, locked: !isPro, palette: palette)
+        MarkupCounts(take: take, palette: palette)
         MarkupLegend(palette: palette, showsTiming: take.hasTiming)
+        if playable(take) {
+            // Both lines are about the same length, so the words below don't jump under the finger.
+            Label(player.playing == nil ? "Tap a mark to hear those few seconds of your take." : "Playing those few seconds. Tap another mark to hear it.",
+                  systemImage: player.playing == nil ? "speaker.wave.2" : "speaker.wave.3.fill")
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(palette.soft)
+        }
+        if let problem = player.problem {
+            Text(problem)
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(Theme.warning)
+        }
+        if let script, !script.isEmpty {
+            PillSwitch(options: Layer.allCases, title: { $0.rawValue }, selection: $view)
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Show the marks on")
+        }
         Rule(color: palette.hairline, thickness: 1)
-        Text(MarkupText.build(take, palette: palette))
-            .font(Theme.body(MarkupText.size))
-            .lineSpacing(9)
-            .lineLimit(isPro ? nil : 2)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        if !isPro { lockedPanel }
+        if let script, !script.isEmpty, view == .script {
+            let laid = ScriptMarks.align(script: script, take: take)
+            Text("\(laid.heard) of \(laid.total) words heard. Crossed-out words were not heard: skipped, or missed by the phone. Green pauses are good ones.")
+                .font(Theme.body(14, relativeTo: .footnote))
+                .foregroundStyle(palette.soft)
+            Text(laid.text(palette: palette, playable: playable(take)))
+                .font(Theme.body(MarkupText.size))
+                .lineSpacing(9)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Text(MarkupText.build(take, palette: palette, playable: playable(take)))
+                .font(Theme.body(MarkupText.size))
+                .lineSpacing(9)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
         if !take.hasTiming {
             Text("This iPhone gave no word timing for this take, so rushed stretches and pauses can't be marked. Filler words are.")
                 .font(Theme.body(14, relativeTo: .footnote))
@@ -82,18 +138,5 @@ struct MarkedUpView: View {
             .font(Theme.body(14, relativeTo: .footnote))
             .lineSpacing(2)
             .foregroundStyle(palette.muted)
-    }
-
-    /// Free users stop after two lines.
-    private var lockedPanel: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Locked").capsLabel(bold: true, color: palette.pink)
-            Text("These are the first two lines. The rest of the take, marked up, and the three counts open with the one-time unlock.")
-                .font(Theme.body(17))
-                .foregroundStyle(palette.text)
-            Button("Unlock everything") { showPaywall = true }
-                .buttonStyle(.voiceQuiet)
-        }
-        .themeCard()
     }
 }

@@ -1,86 +1,128 @@
 import SwiftUI
 import UIKit
 
-/// "Raise the stakes" on the STAGE tab: five optional ways to add pressure to a take. Each has a
-/// one-line explanation, all are off until switched on, and any mix can be on at once (The Room
-/// takes the Mirror's place on screen). The Room is only offered when its clips are in the build.
+/// The top of the recording screen: who is watching (the audience) and the Options (One Take,
+/// Curveballs). Chosen here, for this take, so nothing set on another tab changes a take unseen.
 @MainActor
-struct StakesSection: View {
-    @AppStorage(Stakes.Key.oneTake) private var oneTake = false
-    @AppStorage(Stakes.Key.surprise) private var surprise = false
-    @AppStorage(Stakes.Key.curveballs) private var curveballs = false
-    @AppStorage(Stakes.Key.mirror) private var mirror = false
-    @AppStorage(Stakes.Key.room) private var room: RoomMode = .off
-    @State private var cameraRefused = false
+struct AudienceBar: View {
+    let piece: Piece?
+    @Binding var stakes: Stakes
+    /// Told whether the camera may be used, after asking.
+    var onCameraChange: (Bool) -> Void = { _ in }
+
+    @State private var cameraAllowed = MirrorCamera.isAllowed
+    @State private var cameraRefused = MirrorCamera.isRefused
     @Environment(\.openURL) private var openURL
 
     private var palette: Palette { Theme.nerve }
 
+    private var audience: Binding<Audience> {
+        Binding(get: { stakes.audience }, set: { chosen in
+            stakes = stakes.with(chosen)
+            Audience.remember(chosen, for: piece)
+            if chosen.usesCamera { askForCamera() }
+        })
+    }
+
+    private var oneTake: Binding<Bool> {
+        Binding(get: { stakes.oneTake }, set: {
+            stakes.oneTake = $0
+            UserDefaults.standard.set($0, forKey: Stakes.Key.oneTake)
+        })
+    }
+
+    private var curveballs: Binding<Bool> {
+        Binding(get: { stakes.curveballs }, set: {
+            stakes.curveballs = $0
+            UserDefaults.standard.set($0, forKey: Stakes.Key.curveballs)
+        })
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Raise the stakes")
-                .capsLabel(color: palette.pink)
-                .accessibilityAddTraits(.isHeader)
-            VStack(spacing: 0) {
-                row("One Take", "A 3-2-1 countdown, then no cancel and no retake.", $oneTake)
-                Rule()
-                row("Surprise Topic", "A random prompt, 10 seconds to prepare, then it starts.", $surprise)
-                Rule()
-                row("Curveballs", "Interruption cards appear mid-take. Keep going.", $curveballs)
-                Rule()
-                row("Mirror", "See yourself while you speak. The camera is never recorded.", $mirror)
-                if RoomLibrary.isAvailable {
-                    Rule()
-                    RoomStakeRow(mode: $room)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Menu {
+                    Picker("Audience", selection: audience) {
+                        ForEach(Audience.choices(for: piece)) { choice in
+                            Text(choice.title).tag(choice)
+                        }
+                    }
+                } label: {
+                    chip("Audience", stakes.audience.title)
                 }
+                .accessibilityLabel("Audience: \(stakes.audience.title)")
+                Menu {
+                    Toggle("One Take: a 3-2-1, then no cancel or retake", isOn: oneTake)
+                    Toggle(stakes.room == .off ? "Curveballs: cards interrupt you mid-take" : "Curveballs: off while a room is watching", isOn: curveballs)
+                        .disabled(stakes.room != .off)
+                } label: {
+                    chip("Options", stakes.optionsSummary ?? "None")
+                }
+                .accessibilityLabel("Options: \(stakes.optionsSummary ?? "none")")
             }
-            .themeCard()
-            if mirror && room != .off && RoomLibrary.isAvailable {
-                Text("The Room takes the Mirror's place while it is on.")
-                    .font(Theme.body(13, relativeTo: .footnote))
+            cameraNote
+        }
+        .onAppear {
+            cameraAllowed = MirrorCamera.isAllowed
+            cameraRefused = MirrorCamera.isRefused
+        }
+    }
+
+    private func chip(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title).capsLabel(size: 10, tracking: 1.5, color: palette.muted)
+            HStack(spacing: 6) {
+                Text(value)
+                    .font(Theme.body(15, relativeTo: .subheadline, semibold: true))
+                    .foregroundStyle(palette.text)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.down")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(palette.muted)
             }
-            if mirror && cameraRefused {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Camera access is off for this app, so Mirror can't show you. Takes carry on without it. You can allow the camera in Settings.")
-                        .font(Theme.body(14, relativeTo: .footnote))
-                        .foregroundStyle(palette.soft)
-                    Button("Open Settings") {
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 7)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(palette.hairline, lineWidth: 1))
+        .contentShape(Rectangle())
+    }
+
+    /// The camera, only when the audience needs it: a way to allow it, or where to switch it on.
+    @ViewBuilder
+    private var cameraNote: some View {
+        if stakes.audience.usesCamera && !cameraAllowed {
+            if cameraRefused {
+                HStack(spacing: 8) {
+                    Text(stakes.audience == .portrait ? "The camera is off for this app, so the portrait stays still." : "The camera is off for this app, so the Mirror can't show you.")
+                        .foregroundStyle(palette.muted)
+                    Button("Open iPhone Settings") {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
-                    .font(Theme.body(14, relativeTo: .footnote, semibold: true))
                     .foregroundStyle(palette.pink)
                 }
-            }
-            Text("All optional, all off until you switch them on. They also apply to takes of Library pieces, except Surprise Topic.")
                 .font(Theme.body(13, relativeTo: .footnote))
-                .foregroundStyle(palette.muted)
-        }
-        .onAppear { cameraRefused = MirrorCamera.isRefused }
-        .onChange(of: mirror) {
-            guard mirror else { return }
-            // Ask here, when Mirror is switched on, so no permission prompt lands in the middle of a take.
-            Task {
-                let allowed = await MirrorCamera.requestAccess()
-                cameraRefused = !allowed
+            } else {
+                Button {
+                    askForCamera()
+                } label: {
+                    Text(stakes.audience == .portrait ? "Allow the camera so the portrait moves with your face. Nothing is recorded." : "Allow the camera to see yourself. Nothing is recorded.")
+                        .multilineTextAlignment(.leading)
+                }
+                .font(Theme.body(13, relativeTo: .footnote, semibold: true))
+                .foregroundStyle(palette.pink)
             }
         }
     }
 
-    private func row(_ title: String, _ line: String, _ isOn: Binding<Bool>) -> some View {
-        Toggle(isOn: isOn) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(Theme.body(17, semibold: true))
-                    .foregroundStyle(palette.text)
-                Text(line)
-                    .font(Theme.body(14, relativeTo: .footnote))
-                    .foregroundStyle(palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+    private func askForCamera() {
+        Task {
+            cameraAllowed = await MirrorCamera.requestAccess()
+            cameraRefused = MirrorCamera.isRefused
+            onCameraChange(cameraAllowed)
         }
-        .tint(palette.accent)
-        .padding(.vertical, 10)
     }
 }
 
@@ -111,6 +153,8 @@ struct PrepCountdownPage: View {
     var seconds = Stakes.surpriseCountdown
     /// True adds the reminder that this is also a One Take.
     var oneTake = false
+    /// The audience and Curveballs it will be taken with, when any: "Hostile room · Curveballs".
+    var setup: String? = nil
     let onDone: () -> Void
 
     @State private var left = Stakes.surpriseCountdown
@@ -141,6 +185,9 @@ struct PrepCountdownPage: View {
                     if oneTake {
                         Text("One take · no cancel, no retake").capsLabel(size: 11, tracking: 2, bold: true, color: palette.text)
                     }
+                    if let setup {
+                        Text(setup).capsLabel(size: 11, tracking: 2, bold: true, color: palette.text)
+                    }
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.top, 12)
@@ -159,6 +206,50 @@ struct PrepCountdownPage: View {
                 left -= 1
             }
             onDone()
+        }
+    }
+}
+
+/// The end of a One Take that could not be measured. That take has no second go, so it says why
+/// there is no print, then offers a new take (not on a Surprise Topic) or Close.
+@MainActor
+struct OneTakeEndedPage: View {
+    let reason: String
+    /// Nil hides "Record again".
+    let onAgain: (() -> Void)?
+    let onClose: () -> Void
+
+    private var palette: Palette { Theme.nerve }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("One Take").capsLabel(color: palette.pink)
+                Text("That's the take")
+                    .font(Theme.display(34, relativeTo: .largeTitle))
+                    .foregroundStyle(palette.text)
+                    .accessibilityAddTraits(.isHeader)
+                Text("A One Take has no second go, and this one couldn't be measured, so there is no print to keep.")
+                    .font(Theme.body(17))
+                    .lineSpacing(4)
+                    .foregroundStyle(palette.soft)
+                if !reason.isEmpty {
+                    Text(reason)
+                        .font(Theme.body(15, relativeTo: .callout))
+                        .lineSpacing(3)
+                        .foregroundStyle(palette.muted)
+                }
+                if let onAgain {
+                    Button("Record again", action: onAgain)
+                        .buttonStyle(.voicePrimary)
+                        .padding(.top, 10)
+                        .accessibilityHint("Starts a new take")
+                }
+                Button("Close", action: onClose)
+                    .buttonStyle(.voiceQuiet)
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
         }
     }
 }

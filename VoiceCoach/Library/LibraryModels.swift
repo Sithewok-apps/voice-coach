@@ -62,6 +62,10 @@ struct Piece: Identifiable, Hashable, Sendable {
     let focus: String?
     /// 1 (easy) to 3 (hard).
     let level: Int
+    /// The longest a take of it may run: the Library's hard limit, longer for the user's own speeches.
+    var longest: Double = Recorder.hardLimit
+    /// The user's own speech: how long they want it to last, in seconds.
+    var target: Double? = nil
 
     /// The question or task of a `respond` piece.
     var prompt: String {
@@ -72,6 +76,19 @@ struct Piece: Identifiable, Hashable, Sendable {
     var guidance: String? {
         let lines = text.split(separator: "\n", omittingEmptySubsequences: true).dropFirst().map { String($0) }
         return lines.isEmpty ? nil : lines.joined(separator: "\n")
+    }
+
+    /// How long a take of this piece may last. A text to read gets time to read all of it at an
+    /// easy pace (130 words a minute) with a little to spare, in steps of five seconds, from the
+    /// Stage's 30 seconds up to the hard limit. A prompt to answer is a 20-to-30-second answer.
+    var takeSeconds: Double {
+        guard kind == .read else { return Recorder.stageLimit }
+        let words = text.split(whereSeparator: { $0.isWhitespace }).count
+        let needed = Double(words) / 130 * 60 + 8
+        // With a target, room for running a little over it.
+        let wanted = max(needed, (target ?? 0) * 1.25)
+        let stepped = (wanted / 5).rounded(.up) * 5
+        return min(max(stepped, Recorder.stageLimit), longest)
     }
 
     /// "Abraham Lincoln · 1863", or whichever of the two the file gives.

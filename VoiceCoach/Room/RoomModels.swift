@@ -2,7 +2,7 @@ import Foundation
 
 /// The Room: an opt-in stake. A wall of twelve fictional, AI-generated audience members who react
 /// to how the user is speaking. Off unless the user chooses a room.
-enum RoomMode: String, CaseIterable, Identifiable, Sendable {
+enum RoomMode: String, CaseIterable, Identifiable, Codable, Sendable {
     case off
     /// Ordinary people only.
     case friendly
@@ -69,6 +69,8 @@ struct RoomPerson: Decodable, Equatable, Identifiable, Sendable {
 
     static let villainRole = "villain"
     static let idle = "idle"
+    /// Hostilia's "bored" clip: a take so clean she gives up waiting for a slip.
+    static let bored = "bored"
 
     var isVillain: Bool { role == RoomPerson.villainRole }
 
@@ -94,11 +96,16 @@ enum RoomLibrary {
         let people: [RoomPerson]
     }
 
-    /// Everyone in the manifest whose idle clip is really in the bundle. Empty when the manifest
-    /// or the clips folder is missing.
+    /// People kept out of the Room for now, for example while a waiting clip that nods (and so
+    /// looks like a reaction before the user has said anything) is being remade. Empty since
+    /// the 11 nodders' idle clips were remade (Dec 9, 2026).
+    static let benched: Set<String> = []
+
+    /// Everyone in the manifest whose idle clip is really in the bundle, less the benched.
+    /// Empty when the manifest or the clips folder is missing.
     static let people: [RoomPerson] = {
         let listed = BundledFile.decode(File.self, named: "room")?.people ?? []
-        return listed.filter { clipURL(person: $0.id, reaction: RoomPerson.idle) != nil }
+        return listed.filter { !benched.contains($0.id) && clipURL(person: $0.id, reaction: RoomPerson.idle) != nil }
     }()
 
     /// False when this build can't fill a wall (no clips, or too few). The Room then behaves as
@@ -117,7 +124,7 @@ enum RoomLibrary {
 }
 
 /// One villain's part in a take, for the card on the result.
-struct RoomVillainResult: Equatable, Identifiable, Sendable {
+struct RoomVillainResult: Codable, Equatable, Identifiable, Sendable {
     let id: String
     let name: String
     let reason: String
@@ -125,10 +132,23 @@ struct RoomVillainResult: Equatable, Identifiable, Sendable {
     let reacted: Bool
     /// The "beaten" clip played and nothing set the villain off after it.
     let wonOver: Bool
+    /// Every clip other than idle the villain played in the take. Nil in takes saved before
+    /// this was kept.
+    var clips: [String]? = nil
+    /// The problems that set the villain off (`RoomProblem` raw values). Nil in older takes.
+    var setOffBy: [String]? = nil
+
+    /// The villain cracked at least once in the take: their "beaten" clip played.
+    func cracked(beaten: String?) -> Bool {
+        if wonOver { return true }
+        guard let beaten, let clips else { return false }
+        return clips.contains(beaten)
+    }
 }
 
-/// How a room ended, for the card on the result. Only kept for the take on screen; not saved.
-struct RoomReport: Equatable, Sendable {
+/// How a room ended, for the card on the result. Saved with the take (`TakeExtras.room`), so the
+/// card is still there when the take is opened again from Prints.
+struct RoomReport: Codable, Equatable, Sendable {
     let mode: RoomMode
     /// Ordinary people whose last reaction was a pleased one.
     let pleased: Int
@@ -139,4 +159,6 @@ struct RoomReport: Equatable, Sendable {
     let villains: [RoomVillainResult]
     /// False when no words could be heard live, so pace and fillers played no part.
     let heardWords: Bool
+    /// Everyone on the wall (ids), for Full House. Nil in takes saved before this was kept.
+    var people: [String]? = nil
 }

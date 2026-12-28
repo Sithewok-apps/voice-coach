@@ -4,8 +4,8 @@ import Foundation
 struct AdaptiveSession {
     /// The sub-score the session works on: the weakest one in the latest take.
     let focus: Metric
-    /// That sub-score in the latest take.
-    let score: Int
+    /// That sub-score in the latest take. Nil when the session follows the onboarding goal instead.
+    let score: Int?
     /// One line that says why this session was chosen.
     let reason: String
     let day: PlanDay
@@ -26,12 +26,37 @@ enum AdaptivePlan {
     /// Nil when there is no take yet (or its sub-scores were all skipped): use Foundations then.
     static func session(entries: [HistoryEntry], date: Date = Date(), calendar: Calendar = .autoupdatingCurrent) -> AdaptiveSession? {
         guard let latest = entries.last, let weakest = weakest(of: latest) else { return nil }
-        let focus = weakest.metric
+        let focusTarget = min(max(((weakest.score + 10) / 5) * 5, targetRange.lowerBound), targetRange.upperBound)
+        return make(focus: weakest.metric, score: weakest.score, target: focusTarget,
+                    reason: reason(weakest.metric, score: weakest.score), date: date, calendar: calendar)
+    }
+
+    /// Before the first take: a session on the goal picked in onboarding ("What would you most like
+    /// to work on?"). Nil when no goal was picked.
+    static func session(goal answer: String?, date: Date = Date(), calendar: Calendar = .autoupdatingCurrent) -> AdaptiveSession? {
+        guard let focus = goal(from: answer) else { return nil }
+        let line = "You said you'd like to work on \(focus.title.lowercased()), so your first session is about \(subject(for: focus)). After your first take, practice follows your voice."
+        return make(focus: focus, score: nil, target: targetRange.lowerBound, reason: line, date: date, calendar: calendar)
+    }
+
+    /// The first goal picked in onboarding, as the sub-score it is about. The answer holds the
+    /// option texts from `AppConfig.onboarding`; they are matched on a word each.
+    static func goal(from answer: String?) -> Metric? {
+        for choice in QuizQuestion.choices(in: answer) {
+            let text = choice.lowercased()
+            if text.contains("pace") { return .pace }
+            if text.contains("um") { return .fillers }
+            if text.contains("lively") { return .expression }
+            if text.contains("clearly") { return .clarity }
+        }
+        return nil
+    }
+
+    private static func make(focus: Metric, score: Int?, target focusTarget: Int, reason: String, date: Date, calendar: Calendar) -> AdaptiveSession {
         // A different text each day, the same all day.
         let seed = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         let stamp = (parts.year ?? 0) * 10_000 + (parts.month ?? 0) * 100 + (parts.day ?? 0)
-        let focusTarget = min(max(((weakest.score + 10) / 5) * 5, targetRange.lowerBound), targetRange.upperBound)
 
         var drills: [Drill] = []
         for (index, drill) in library(for: focus, seed: seed).enumerated() {
@@ -39,13 +64,14 @@ enum AdaptivePlan {
             drills.append(drill.with(id: "foryou-\(stamp)-\(focus.rawValue)-\(index)", target: target))
         }
         let day = PlanDay(number: dayNumber, title: title(for: focus), drills: drills)
-        return AdaptiveSession(focus: focus, score: weakest.score, reason: reason(focus, score: weakest.score), day: day)
+        return AdaptiveSession(focus: focus, score: score, reason: reason, day: day)
     }
 
-    /// The lowest measured sub-score of a take. Ties go to the first in the fixed order of `Metric`.
+    /// The lowest measured sub-score of a take that counts toward the total (so never Clarity, which is
+    /// shown but not scored). Ties go to the first in the fixed order of `Metric`.
     static func weakest(of entry: HistoryEntry) -> (metric: Metric, score: Int)? {
         var found: (metric: Metric, score: Int)?
-        for metric in Metric.allCases {
+        for metric in Metric.allCases where Scoring.weight(metric) > 0 {
             guard let score = entry.score(metric) else { continue }
             if let current = found, current.score <= score { continue }
             found = (metric: metric, score: score)

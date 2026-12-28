@@ -1,0 +1,43 @@
+# Talking Portrait pictures
+
+Every picture is public domain or CC0, from Wikimedia Commons (licence checked on each file page, 2026-12-05). Cropped to a square head-and-shoulders by the Mac session; eyes and mouth found with Apple Vision (Elizabeth I marked by hand).
+
+- **Abraham Lincoln** (`portrait-lincoln.jpg`): George P. A. Healy, 1869. Source: https://commons.wikimedia.org/wiki/File:George_P.A._Healy_-_Abraham_Lincoln_-_Google_Art_Project.jpg
+- **George Washington** (`portrait-washington.jpg`): Gilbert Stuart, 1796. Source: https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_-_George_Washington_(The_Athenaeum_Portrait)_-_Google_Art_Project.jpg
+- **Thomas Jefferson** (`portrait-jefferson.jpg`): Gilbert Stuart, about 1821. National Gallery of Art. Source: https://commons.wikimedia.org/wiki/File:Gilbert_Stuart,_Thomas_Jefferson,_c._1821,_NGA_69391.jpg
+- **Elizabeth I** (`portrait-elizabeth.jpg`): The Armada Portrait, about 1588. Source: https://commons.wikimedia.org/wiki/File:Elizabeth_I_(Armada_Portrait).jpg
+- **Patrick Henry** (`portrait-henry.jpg`): George Bagby Matthews after Thomas Sully, about 1891. Source: https://commons.wikimedia.org/wiki/File:Patrick_henry.JPG
+- **Edmund Burke** (`portrait-burke.jpg`): Joshua Reynolds, 1774. Source: https://commons.wikimedia.org/wiki/File:Joshua_Reynolds_(1723-1792)_-_Edmund_Burke_(1729%E2%80%931797),_Statesman,_Orator_and_Author_-_PG_2362_-_National_Galleries_of_Scotland.jpg
+- **Daniel Webster** (`portrait-webster.jpg`): George P. A. Healy, 1846. Source: https://commons.wikimedia.org/wiki/File:George_Peter_Alexander_Healy_-_Daniel_Webster_-_NPG.65.51_-_National_Portrait_Gallery.jpg
+- **Frederick Douglass** (`portrait-douglass.jpg`): Oil portrait, about 1844. Source: https://commons.wikimedia.org/wiki/File:Frederick_Douglass.png
+- **Theodore Roosevelt** (`portrait-troosevelt.jpg`): John Singer Sargent, 1903. Source: https://commons.wikimedia.org/wiki/File:John_Singer_Sargent_-_Theodore_Roosevelt_-_Google_Art_Project.jpg
+- **Woodrow Wilson** (`portrait-wilson.jpg`): William Orpen, 1919. Source: https://commons.wikimedia.org/wiki/File:William_Orpen_Woodrow_Wilson_1919.jpg
+- **Socrates** (`portrait-socrates.jpg`): Marble bust, Roman copy. Louvre. Source: https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg
+- **Pericles** (`portrait-pericles.jpg`): Marble bust, Roman copy after Kresilas. Vatican Museums. Source: https://commons.wikimedia.org/wiki/File:Pericles_Pio-Clementino_Inv269.jpg
+- **Ralph Waldo Emerson** (`portrait-emerson.jpg`): Southworth & Hawes, photograph, about 1857. Source: https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_ca1857.jpg
+- **Swami Vivekananda** (`portrait-vivekananda.jpg`): Thomas Harrison, photograph, 1893. Source: https://commons.wikimedia.org/wiki/File:Swami_Vivekananda_1893_Scanned_Image.jpg
+- **Susan B. Anthony** (`portrait-anthony.jpg`): Frances Benjamin Johnston, photograph, 1900 to 1906. Library of Congress. Source: https://commons.wikimedia.org/wiki/File:Susan_B._(Susan_Brownell)_Anthony,_1820-1906.jpg
+- **Booker T. Washington** (`portrait-bookertwashington.jpg`): Cheynes Studio, photograph, 1903. Library of Congress. Source: https://commons.wikimedia.org/wiki/File:BookerTWashington-Cheynes.LOC.jpg
+- **Mark Twain** (`portrait-twain.jpg`): A. F. Bradley, photograph, 1907. Source: https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley.jpg
+- **Frances Ellen Watkins Harper** (`portrait-harper.jpg`): Engraving, 1872. Source: https://commons.wikimedia.org/wiki/File:Frances_Ellen_Watkins_Harper.jpg
+- **Sojourner Truth** (`portrait-truth.jpg`): Photograph, 1864. National Gallery of Art. Source: https://commons.wikimedia.org/wiki/File:American_19th_Century,_Sojourner_Truth,_1864,_NGA_164108.jpg
+- **Lucy Stone** (`portrait-stone.jpg`): Photograph, 1840s or 1850s. Library of Congress. Source: https://commons.wikimedia.org/wiki/File:Lucy_Stone,_head-and-shoulders_portrait,_facing_right_LCCN97500092.jpg
+- **Elizabeth Cady Stanton** (`portrait-stanton.jpg`): Anna Elizabeth Klumpke, 1889. Source: https://commons.wikimedia.org/wiki/File:Anna_Elizabeth_Klumpke_-_Elizabeth_Cady_Stanton_-_NPG.71.30_-_National_Portrait_Gallery.jpg
+- **Rabindranath Tagore** (`portrait-tagore.jpg`): Photograph, 1916. Library of Congress. Source: https://commons.wikimedia.org/wiki/File:Detail,_Rabindranath_Tagore,_full-length_portrait,_seated,_facing_front_LCCN99403031_(cropped).jpg
+- **Marcus Aurelius** (`portrait-marcus.jpg`): Marble bust, about 170 AD. Glyptothek, Munich. Photograph released into the public domain. Source: https://commons.wikimedia.org/wiki/File:Marcus_Aurelius_Glyptothek_M%C3%BCnchen.jpg
+- **Cicero** (`portrait-cicero.jpg`): Marble bust, 1st century BC. Capitoline Museums, Rome. Photograph by Wilfredo Rodríguez, CC0. Source: https://commons.wikimedia.org/wiki/File:M._Tullius_Cicero,_Capitoline_Museum,_Rome.jpg
+- **Seneca** (`portrait-seneca.jpg`): Peter Paul Rubens, drawing of the "Pseudo-Seneca" bust, about 1600–1626. Metropolitan Museum of Art, CC0. Eyes and mouth marked by hand (Vision found no face in the drawing). Source: https://commons.wikimedia.org/wiki/File:Bust_of_Pseudo-Seneca_MET_DT730.jpg
+- **Chief Joseph** (`portrait-joseph.jpg`): Edward S. Curtis, photograph, 1903. Source: https://commons.wikimedia.org/wiki/File:Chief_Joseph_by_Edward_Sheriff_Curtis.jpg
+- **Napoleon Bonaparte** (`portrait-napoleon.jpg`): Jacques-Louis David, The Emperor Napoleon in His Study at the Tuileries, 1812. National Gallery of Art. Source: https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg
+- **Benjamin Franklin** (`portrait-franklin.jpg`): Joseph-Siffred Duplessis, about 1785. Source: https://commons.wikimedia.org/wiki/File:Joseph_Siffrein_Duplessis_-_Benjamin_Franklin_-_Google_Art_Project.jpg
+- **Nikola Tesla** (`portrait-tesla.jpg`): Napoleon Sarony, photograph, about 1893. Source: https://commons.wikimedia.org/wiki/File:Nikola_Tesla_by_Sarony_c1893.jpg
+- **Thomas Edison** (`portrait-edison.jpg`): Bachrach Studios, photograph, about 1922. Source: https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg
+- **Alexander the Great** (`portrait-alexander.jpg`): The Azara herm, Roman copy after Lysippos. Louvre. Photograph by Shonagon, CC0. Source: https://commons.wikimedia.org/wiki/File:Alexandre_Azara_-_Mus%C3%A9e_du_Louvre_AGER_Ma_436_;_MR_405.jpg
+- **Charles Darwin** (`portrait-darwin.jpg`): Elliott & Fry, photograph, 1881. Source: https://commons.wikimedia.org/wiki/File:Charles_Darwin_1880.jpg
+- **Michael Faraday** (`portrait-faraday.jpg`): Thomas Phillips, 1842. Source: https://commons.wikimedia.org/wiki/File:M_Faraday_Th_Phillips_oil_1842.jpg
+- **Marie Curie** (`portrait-curie.jpg`): Henri Manuel, photograph, about 1920. Source: https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg
+- **Isaac Newton** (`portrait-newton.jpg`): Godfrey Kneller, 1689. Source: https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg
+- **Galileo Galilei** (`portrait-galileo.jpg`): Justus Sustermans, 1636. Uffizi. Source: https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei_(Uffizi).jpg
+- **William Shakespeare** (`portrait-shakespeare.jpg`): The Chandos portrait, attributed to John Taylor. National Portrait Gallery. Source: https://commons.wikimedia.org/wiki/File:Shakespeare.jpg
+- **Sun Tzu** (`portrait-suntzu.jpg`): Unknown artist, Qing dynasty; an imagined likeness (no portrait from life exists). Small original, enlarged. Eyes and mouth marked by hand. Source: https://commons.wikimedia.org/wiki/File:%E5%90%B4%E5%8F%B8%E9%A9%AC%E5%AD%99%E6%AD%A6.jpg
+- **Niccolò Machiavelli** (`portrait-machiavelli.jpg`): Santi di Tito, 16th century (after Machiavelli's death). Source: https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg

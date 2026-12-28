@@ -20,10 +20,10 @@ enum Metric: String, CaseIterable, Codable, Identifiable, Sendable {
     var blurb: String {
         switch self {
         case .pace: return "How fast you speak, in words per minute."
-        case .fillers: return "How often words like \"um\" and \"you know\" slip in."
+        case .fillers: return "How often \"um\" and \"uh\" slip in."
         case .expression: return "How much your pitch moves, so you don't sound flat."
         case .steadiness: return "Your pauses and how even your loudness is."
-        case .clarity: return "How easily your words were recognised."
+        case .clarity: return "How easily the phone recognised your words. Shown for interest; it isn't part of the score."
         }
     }
 
@@ -123,6 +123,12 @@ struct Analysis: Sendable, Equatable {
 enum AnalysisFailure: Error, Equatable, Sendable {
     case tooShort
     case noSpeech
+    /// Too few recognised words for a fair total. Carries the recogniser's own reason, when there is one.
+    case fewWords(String?)
+    /// The classifier heard music, humming, singing or machine noise more than speech.
+    case notSpeech
+    /// Words were heard, but a part of the total (usually Expression) couldn't be measured.
+    case cantFollowVoice
 
     var message: String {
         switch self {
@@ -130,6 +136,13 @@ enum AnalysisFailure: Error, Equatable, Sendable {
             return "That was a bit short. Please keep talking for at least \(Int(Analyzer.minimumSeconds)) seconds so there's enough to measure."
         case .noSpeech:
             return "We couldn't hear enough speech. Hold the phone a little closer, find a quieter spot and try again."
+        case .fewWords(let reason):
+            if let reason { return "We couldn't score this take. \(reason)" }
+            return "We couldn't make out enough words to give a fair score. Speak a little closer to the phone, keep going for the whole take and try again."
+        case .notSpeech:
+            return "That sounded more like music, humming or background noise than speech, so there's no score this time. Find a quieter spot and talk to the phone."
+        case .cantFollowVoice:
+            return "We heard your words but couldn't follow your voice clearly enough to score every part. A quieter room and holding the phone a little closer usually helps."
         }
     }
 }

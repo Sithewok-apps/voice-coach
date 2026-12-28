@@ -10,7 +10,7 @@ struct Drill: Identifiable, Hashable {
     let kind: Kind
     let title: String
     let instruction: String
-    /// Length in seconds. Recorded drills never run past the recorder's 30-second limit.
+    /// Length in seconds. Recorded drills are kept to 30 seconds or less, like a take on the Stage.
     let seconds: Int
     /// The sub-score this drill is scored on. Nil for drills that are not recorded (breathing).
     let metric: Metric?
@@ -40,8 +40,6 @@ struct PlanDay: Identifiable {
 
 enum Plan {
     static let days: [PlanDay] = PlanData.build()
-    /// Days 1...freeDays are free. The purchase unlocks the rest.
-    static let freeDays = 1
 
     static func day(_ number: Int) -> PlanDay? {
         days.first { $0.number == number }

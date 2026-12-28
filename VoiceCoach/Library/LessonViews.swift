@@ -1,15 +1,13 @@
 import SwiftUI
 
 /// The Lessons section of the Practice tab: every lesson with its skill, reading time and a mark
-/// once read. The first few are free; the rest show a lock and open the purchase page.
+/// once read.
 /// It must sit inside a `NavigationStack`: an open lesson is pushed onto it.
 @MainActor
 struct LessonsSection: View {
     /// The weakest sub-score of the latest take, when practice may point at a lesson about it.
     var focus: Metric? = nil
-    let onLocked: () -> Void
 
-    @EnvironmentObject private var entitlements: Entitlements
     @EnvironmentObject private var marks: LessonMarks
 
     private var suggestion: Lesson? {
@@ -45,23 +43,13 @@ struct LessonsSection: View {
         }
     }
 
-    @ViewBuilder
     private func row(_ lesson: Lesson) -> some View {
-        let locked = !entitlements.isPro && !Lessons.isFree(lesson)
-        if locked {
-            Button(action: onLocked) {
-                LessonRow(lesson: lesson, read: marks.isRead(lesson), locked: true)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint("Locked. Opens the unlock page")
-        } else {
-            NavigationLink {
-                LessonView(lesson: lesson)
-            } label: {
-                LessonRow(lesson: lesson, read: marks.isRead(lesson), locked: false)
-            }
-            .buttonStyle(.plain)
+        NavigationLink {
+            LessonView(lesson: lesson)
+        } label: {
+            LessonRow(lesson: lesson, read: marks.isRead(lesson))
         }
+        .buttonStyle(.plain)
     }
 }
 
@@ -69,7 +57,6 @@ struct LessonsSection: View {
 struct LessonRow: View {
     let lesson: Lesson
     let read: Bool
-    let locked: Bool
 
     var body: some View {
         HStack(spacing: 12) {
@@ -79,15 +66,15 @@ struct LessonRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(lesson.title)
                     .font(Theme.body(17, semibold: true))
-                    .foregroundStyle(locked ? Theme.soft : Theme.ink)
+                    .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                 Text(lesson.detailLine).capsLabel(size: 11, tracking: 1.5)
             }
             Spacer(minLength: 8)
-            Image(systemName: locked ? "lock.fill" : "arrow.right")
+            Image(systemName: "arrow.right")
                 .font(.footnote)
                 .foregroundStyle(Theme.muted)
-                .accessibilityLabel(locked ? "Locked" : "")
+                .accessibilityHidden(true)
         }
         .frame(minHeight: 44)
         .contentShape(Rectangle())
@@ -97,14 +84,13 @@ struct LessonRow: View {
 }
 
 /// A lesson to read: title, summary, the paragraphs, a "Try it" panel and, when the lesson names
-/// one, the way to its piece in the Library. Reaching the end marks the lesson as read.
+/// one, a button that records a take of its piece. Reaching the end marks the lesson as read.
 @MainActor
 struct LessonView: View {
     let lesson: Lesson
 
-    @EnvironmentObject private var entitlements: Entitlements
     @EnvironmentObject private var marks: LessonMarks
-    @State private var showPaywall = false
+    @State private var launch: TakeLaunch?
 
     var body: some View {
         ScrollView {
@@ -142,7 +128,9 @@ struct LessonView: View {
         .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
+        .fullScreenCover(item: $launch) { launch in
+            CheckFlowView(piece: launch.piece, surprise: launch.surprise)
+        }
     }
 
     private var tryPanel: some View {
@@ -157,31 +145,19 @@ struct LessonView: View {
         .themeCard(selected: true)
     }
 
-    /// Opens the lesson's piece, which follows the Library's own rule on what is free.
-    @ViewBuilder
+    /// Opens the recording screen for the lesson's piece.
     private func pieceLink(_ piece: Piece) -> some View {
-        let locked = !entitlements.isPro && !Library.isFree(piece)
-        if locked {
-            Button {
-                showPaywall = true
-            } label: {
-                pieceLabel(piece, symbol: "lock.fill")
-            }
-            .buttonStyle(.voiceQuiet)
-            .accessibilityHint("Locked. Opens the unlock page")
-        } else {
-            NavigationLink {
-                PieceView(piece: piece)
-            } label: {
-                pieceLabel(piece, symbol: "arrow.right")
-            }
-            .buttonStyle(.voiceQuiet)
+        Button {
+            launch = TakeLaunch(piece: piece)
+        } label: {
+            pieceLabel(piece, symbol: "mic.fill")
         }
+        .buttonStyle(.voiceQuiet)
     }
 
     private func pieceLabel(_ piece: Piece, symbol: String) -> some View {
         HStack(spacing: 8) {
-            Text("Open “\(piece.title)” in the Library")
+            Text("Record “\(piece.title)”")
             Image(systemName: symbol)
         }
     }

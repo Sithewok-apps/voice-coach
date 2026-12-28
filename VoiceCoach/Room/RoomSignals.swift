@@ -42,6 +42,8 @@ enum RoomTuning {
     static let wellSeconds = 5.0
     /// Seconds without a problem before a villain gives in.
     static let beatenSeconds = 8.0
+    /// Clean seconds after which a villain who has given in and has a "bored" clip plays it.
+    static let boredSeconds = 16.0
     /// How often the signals are worked out again.
     static let updateEvery = 1.0
 }

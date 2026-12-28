@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// One collection: its pieces as a list. Free pieces and, once unlocked, all the
-/// others open the piece; locked ones show a small lock and open the purchase page.
+/// One collection: its pieces as a list. Tapping a piece opens its recording screen.
 @MainActor
 struct CollectionView: View {
     let collection: PieceCollection
 
     @EnvironmentObject private var history: HistoryStore
-    @EnvironmentObject private var entitlements: Entitlements
-    @State private var showPaywall = false
+    /// The piece being recorded: tapping a piece goes straight to its recording screen.
+    @State private var launch: TakeLaunch?
 
     private var palette: Palette { Theme.nerve }
 
@@ -30,7 +29,17 @@ struct CollectionView: View {
         .stageBackground()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
-        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
+        .fullScreenCover(item: $launch) { launch in
+            CheckFlowView(piece: launch.piece, surprise: launch.surprise)
+        }
+    }
+
+    /// "Taken 2 times · latest score 74". Nil before the first take of this piece.
+    private func takenLine(_ piece: Piece) -> String? {
+        let takes = history.entries.filter { $0.piece == piece.id }
+        guard let latest = takes.last else { return nil }
+        let times = takes.count == 1 ? "once" : "\(takes.count) times"
+        return "Taken \(times) · latest score \(latest.total)"
     }
 
     private func header(takenCount: Int) -> some View {
@@ -47,45 +56,30 @@ struct CollectionView: View {
                     .font(Theme.body(17))
                     .foregroundStyle(palette.soft)
             }
-            if !entitlements.isPro && count > Library.freePerCollection {
-                Text("The first \(Library.freePerCollection) are free")
-                    .capsLabel(size: 11, tracking: 1.5, bold: true, color: palette.pink)
-            }
         }
         .padding(.top, 12)
     }
 
-    /// A free or unlocked piece opens; a locked one opens the purchase page.
-    @ViewBuilder
     private func row(_ piece: Piece, number: Int, taken: Bool) -> some View {
-        let locked = !entitlements.isPro && !Library.isFree(piece)
-        if locked {
-            Button {
-                showPaywall = true
-            } label: {
-                PieceRow(piece: piece, number: number, taken: taken, locked: true, palette: palette)
-            }
-            .buttonStyle(.plain)
-            .accessibilityHint("Locked. Opens the unlock page")
-        } else {
-            NavigationLink {
-                PieceView(piece: piece)
-            } label: {
-                PieceRow(piece: piece, number: number, taken: taken, locked: false, palette: palette)
-            }
-            .buttonStyle(.plain)
+        Button {
+            launch = TakeLaunch(piece: piece)
+        } label: {
+            PieceRow(piece: piece, number: number, taken: taken, palette: palette, takenLine: takenLine(piece))
         }
+        .buttonStyle(.plain)
+        .accessibilityHint("Opens the recording screen")
     }
 }
 
 /// One line of the list: number, title, the author and year where the piece has them, its
-/// level, and a mark: taken, locked, or an arrow.
+/// level, and a mark: taken or an arrow.
 struct PieceRow: View {
     let piece: Piece
     let number: Int
     let taken: Bool
-    let locked: Bool
     let palette: Palette
+    /// "Taken 2 times · latest score 74", once the piece has been taken.
+    var takenLine: String? = nil
 
     private var numberText: String { (number < 10 ? "0" : "") + String(number) }
 
@@ -97,9 +91,15 @@ struct PieceRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(piece.title)
                     .font(Theme.body(17, semibold: true))
-                    .foregroundStyle(locked ? palette.soft : palette.text)
+                    .foregroundStyle(palette.text)
                     .multilineTextAlignment(.leading)
                 Text(piece.detailLine).capsLabel(size: 10.5, tracking: 1.2, color: palette.muted)
+                if let focus = piece.focus {
+                    Text("Good practice for · \(focus)").capsLabel(size: 10.5, tracking: 1.2, color: palette.muted)
+                }
+                if let takenLine {
+                    Text(takenLine).capsLabel(size: 10.5, tracking: 1.2, bold: true, color: palette.pink)
+                }
             }
             Spacer(minLength: 8)
             mark
@@ -113,12 +113,7 @@ struct PieceRow: View {
 
     @ViewBuilder
     private var mark: some View {
-        if locked {
-            Image(systemName: "lock.fill")
-                .font(.footnote)
-                .foregroundStyle(palette.muted)
-                .accessibilityLabel("Locked")
-        } else if taken {
+        if taken {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(Theme.good)
                 .accessibilityHidden(true)

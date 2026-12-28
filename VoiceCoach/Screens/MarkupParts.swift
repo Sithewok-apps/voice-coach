@@ -5,14 +5,21 @@ import SwiftUI
 enum MarkupText {
     static let size: CGFloat = 19
 
-    static func build(_ take: MarkedTake, palette: Palette) -> AttributedString {
+    /// `playable` adds a link to every mark (filler, rushed word, pause) that plays those few
+    /// seconds of the take; see `MarkClip`.
+    static func build(_ take: MarkedTake, palette: Palette, playable: Bool = false) -> AttributedString {
         var out = AttributedString()
-        for piece in take.pieces {
+        for (index, piece) in take.pieces.enumerated() {
+            let time = playable && index < take.times.count ? take.times[index] : nil
             switch piece {
             case .word(let text, let filler, let rushed):
-                out.append(word(text, filler: filler, rushed: rushed, palette: palette))
+                var part = word(text, filler: filler, rushed: rushed, palette: palette)
+                if filler || rushed { MarkClip.attach(to: &part, at: time, length: 0) }
+                out.append(part)
             case .pause(let seconds, let kind):
-                out.append(pause(seconds, kind: kind, palette: palette))
+                var part = pause(seconds, kind: kind, palette: palette)
+                MarkClip.attach(to: &part, at: time, length: seconds)
+                out.append(part)
             }
             out.append(AttributedString(" "))
         }
@@ -44,15 +51,36 @@ enum MarkupText {
     }
 }
 
+/// The few seconds of a take around one mark, carried in the mark's link so a tap can play them.
+enum MarkClip {
+    static let scheme = "stagefright-clip"
+    /// Seconds played before the mark, and after its end.
+    static let before = 1.5
+    static let after = 2.0
+
+    static func attach(to part: inout AttributedString, at time: Double?, length: Double) {
+        guard let time, time.isFinite, length.isFinite else { return }
+        let from = max(0, time - before)
+        let to = time + max(0, length) + after
+        part.link = URL(string: "\(scheme)://play?from=\(String(format: "%.2f", from))&to=\(String(format: "%.2f", to))")
+    }
+
+    /// The span a mark's link asks for, or nil for any other link.
+    static func span(of url: URL) -> (from: Double, to: Double)? {
+        guard url.scheme == scheme, let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+              let from = items.first(where: { $0.name == "from" })?.value.flatMap(Double.init),
+              let to = items.first(where: { $0.name == "to" })?.value.flatMap(Double.init), to > from else { return nil }
+        return (from, to)
+    }
+}
+
 /// The three counts over the marked-up words, as a ruled row in label lettering.
 struct MarkupCounts: View {
     let take: MarkedTake
-    /// Free: the counts are locked and show as "—".
-    let locked: Bool
     let palette: Palette
 
     private func shown(_ count: Int, needsTiming: Bool) -> String {
-        if locked || (needsTiming && !take.hasTiming) { return "—" }
+        if needsTiming && !take.hasTiming { return "—" }
         return String(count)
     }
 
@@ -64,7 +92,7 @@ struct MarkupCounts: View {
                 cell("Pauses", shown(take.pauseCount, needsTiming: true))
             }
             .fixedSize(horizontal: false, vertical: true)
-            if !locked, take.hasTiming, take.pauseCount > 0 {
+            if take.hasTiming, take.pauseCount > 0 {
                 Text("\(take.usefulPauses) useful · \(take.freezes) long \(take.freezes == 1 ? "freeze" : "freezes")")
                     .capsLabel(size: 11, tracking: 1.5, color: palette.muted)
             }

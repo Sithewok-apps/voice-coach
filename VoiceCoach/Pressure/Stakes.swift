@@ -1,12 +1,12 @@
 import Foundation
 
-/// The five opt-in ways to raise the stakes of a take. All off by default; any mix can be on,
-/// except that The Room takes the Mirror's place on screen.
-/// Chosen on the STAGE tab and remembered in `UserDefaults` under the keys in `Stakes.Key`.
+/// The ways to raise the stakes of one take, chosen on the recording screen itself (the audience
+/// row and the Options menu), never on another tab. The Room takes the place of the Mirror and the
+/// portrait on screen and of Curveball cards.
 struct Stakes: Equatable, Sendable {
     /// A 3-2-1 countdown, then no cancel and no retake.
     var oneTake = false
-    /// A random "respond" prompt from the Library with 10 seconds to prepare.
+    /// A random "respond" prompt from the Library with 10 seconds to prepare. Set by "Surprise me".
     var surprise = false
     /// Short interruption cards during the take.
     var curveballs = false
@@ -14,14 +14,18 @@ struct Stakes: Equatable, Sendable {
     var mirror = false
     /// The wall of twelve fictional faces that react to the delivery. Off, friendly or hostile.
     var room: RoomMode = .off
+    /// On a Library piece whose author has a portrait: the portrait, with the speaker's live eyes
+    /// and mouth from the front camera. Nothing from the camera is recorded.
+    var portrait = false
 
     enum Key {
         static let oneTake = "stakesOneTake"
-        static let surprise = "stakesSurprise"
         static let curveballs = "stakesCurveballs"
-        static let mirror = "stakesMirror"
-        /// Holds a `RoomMode` raw value.
-        static let room = "stakesRoom"
+        /// Holds an `Audience` raw value: the last audience picked for a take without a portrait.
+        static let audience = "audience"
+        // Before build 21 these were switches on the Stage; read once to carry the choice over.
+        static let oldMirror = "stakesMirror"
+        static let oldRoom = "stakesRoom"
     }
 
     /// Seconds counted down before a One Take starts.
@@ -29,46 +33,129 @@ struct Stakes: Equatable, Sendable {
     /// Seconds to prepare for a Surprise Topic.
     static let surpriseCountdown = 10
 
-    var anyOn: Bool { oneTake || surprise || curveballs || mirror || room != .off }
-
     /// The Mirror as it will really be used: The Room has the same place on screen and wins.
     var showsMirror: Bool { mirror && room == .off }
+    /// The portrait to show for a take of `piece`: the portrait is the audience and the piece's
+    /// author has one.
+    func portrait(for piece: Piece?) -> Portrait? {
+        guard portrait, room == .off else { return nil }
+        return Portraits.portrait(for: piece)
+    }
+    /// Curveball cards are text read over the script; with The Room on they are left out (the
+    /// room is the interruption), and so is the Composure panel that measures them.
+    var showsCurveballs: Bool { curveballs && room == .off }
 
-    /// The settings as they are saved now.
-    static func saved(_ defaults: UserDefaults = .standard) -> Stakes {
-        Stakes(
+    /// The audience on screen, as the stakes describe it.
+    var audience: Audience {
+        switch room {
+        case .friendly: return .friendlyRoom
+        case .hostile: return .hostileRoom
+        case .off: return portrait ? .portrait : (mirror ? .mirror : .none)
+        }
+    }
+
+    /// The same stakes with `audience` in front of the speaker.
+    func with(_ audience: Audience) -> Stakes {
+        var out = self
+        out.mirror = audience == .mirror
+        out.portrait = audience == .portrait
+        switch audience {
+        case .friendlyRoom: out.room = .friendly
+        case .hostileRoom: out.room = .hostile
+        default: out.room = .off
+        }
+        return out
+    }
+
+    /// The stakes a take of `piece` starts with: the saved options and the audience that suits it.
+    static func starting(for piece: Piece?, surprise: Bool = false, _ defaults: UserDefaults = .standard) -> Stakes {
+        var out = Stakes(
             oneTake: defaults.bool(forKey: Key.oneTake),
-            surprise: defaults.bool(forKey: Key.surprise),
-            curveballs: defaults.bool(forKey: Key.curveballs),
-            mirror: defaults.bool(forKey: Key.mirror),
-            room: savedRoom(defaults)
+            surprise: surprise,
+            curveballs: defaults.bool(forKey: Key.curveballs)
         )
+        out = out.with(Audience.starting(for: piece, defaults))
+        return out
     }
 
-    /// The room as saved, or off when this build carries no clips to show one with.
-    private static func savedRoom(_ defaults: UserDefaults) -> RoomMode {
-        guard RoomLibrary.isAvailable, let raw = defaults.string(forKey: Key.room) else { return .off }
-        return RoomMode(rawValue: raw) ?? .off
-    }
-
-    /// "One take · Curveballs", for a small label. Nil when nothing is on.
-    var summary: String? {
+    /// "One take · Curveballs", for the Options button. Nil when neither is on.
+    var optionsSummary: String? {
         var parts: [String] = []
         if oneTake { parts.append("One take") }
-        if surprise { parts.append("Surprise topic") }
-        if curveballs { parts.append("Curveballs") }
-        if showsMirror { parts.append("Mirror") }
-        if let roomPart = room.summary { parts.append(roomPart) }
+        if showsCurveballs { parts.append("Curveballs") }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 }
 
-/// One opening of the take flow: what to say (nil lets the flow choose) and the stakes, fixed at
-/// the moment the user stepped up.
+/// Who or what is in front of the speaker during a take. One at a time.
+enum Audience: String, CaseIterable, Identifiable, Sendable {
+    case none
+    case mirror
+    case portrait
+    case friendlyRoom
+    case hostileRoom
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .none: return "No audience"
+        case .mirror: return "Mirror"
+        case .portrait: return "Portrait"
+        case .friendlyRoom: return "Friendly room"
+        case .hostileRoom: return "Hostile room"
+        }
+    }
+
+    var usesCamera: Bool { self == .mirror || self == .portrait }
+
+    /// What can be picked for a take of `piece`: the portrait only when its author has one, the
+    /// rooms only when this build carries their clips.
+    static func choices(for piece: Piece?) -> [Audience] {
+        allCases.filter { $0.isOffered(for: piece) }
+    }
+
+    func isOffered(for piece: Piece?) -> Bool {
+        switch self {
+        case .none, .mirror: return true
+        case .portrait: return Portraits.portrait(for: piece).flatMap { Portraits.image(for: $0) } != nil
+        case .friendlyRoom, .hostileRoom: return RoomLibrary.isAvailable
+        }
+    }
+
+    /// A speech with a portrait always opens on its portrait. Anything else opens on the last
+    /// audience picked, when it can be used here.
+    static func starting(for piece: Piece?, _ defaults: UserDefaults = .standard) -> Audience {
+        if Audience.portrait.isOffered(for: piece) { return .portrait }
+        let last = saved(defaults)
+        return last.isOffered(for: piece) ? last : .none
+    }
+
+    /// Remembers `audience` as the last choice, except on a speech with a portrait: there the
+    /// pick is for that take only.
+    static func remember(_ audience: Audience, for piece: Piece?, _ defaults: UserDefaults = .standard) {
+        guard !Audience.portrait.isOffered(for: piece), audience != .portrait else { return }
+        defaults.set(audience.rawValue, forKey: Stakes.Key.audience)
+    }
+
+    /// The last choice. Before build 21 the Room and the Mirror were Stage switches; their old
+    /// setting is carried over the first time.
+    private static func saved(_ defaults: UserDefaults) -> Audience {
+        if let raw = defaults.string(forKey: Stakes.Key.audience) { return Audience(rawValue: raw) ?? .none }
+        switch defaults.string(forKey: Stakes.Key.oldRoom).flatMap(RoomMode.init(rawValue:)) {
+        case .friendly: return .friendlyRoom
+        case .hostile: return .hostileRoom
+        default: return defaults.bool(forKey: Stakes.Key.oldMirror) ? .mirror : .none
+        }
+    }
+}
+
+/// One opening of the take flow: what to say (nil lets the flow choose), and whether it is a
+/// Surprise Topic.
 struct TakeLaunch: Identifiable {
     let id = UUID()
     let piece: Piece?
-    let stakes: Stakes
+    var surprise = false
 }
 
 /// One curveball card and when it appeared, in seconds from the start of the take.
@@ -93,28 +180,30 @@ struct TakeExtras: Codable, Equatable, Sendable {
     var curveballs: [CurveballMoment] = []
     /// What happened around each card (see `Composure.assess`), in the same order.
     var composure: [ComposureResult] = []
+    /// How The Room reacted, when a room was watching. Absent on takes saved before it was kept.
+    var room: RoomReport?
+    /// The user's own speech: the length they were aiming for, in seconds.
+    var target: Double?
+    /// The user's own speech: how much of the script showed (`ScriptFade` raw value), when not all of it.
+    var fade: String?
+    /// A check of the script the take was read from (`ScriptCheck`), so an old take is never laid
+    /// over a speech that was edited since.
+    var script: String?
 
-    var isEmpty: Bool { !oneTake && curveballs.isEmpty }
+    var isEmpty: Bool { !oneTake && curveballs.isEmpty && room == nil && target == nil && fade == nil && script == nil }
 }
 
 /// Picks the prompt for a Surprise Topic.
 enum SurpriseTopic {
-    /// Every "respond" piece the user may draw from: all of them with the purchase, otherwise
-    /// only the free pieces of each collection.
-    static func pool(unlocked: Bool) -> [Piece] {
-        var pool: [Piece] = []
-        for collection in Library.collections {
-            for piece in collection.pieces where piece.kind == .respond {
-                if unlocked || Library.isFree(piece) { pool.append(piece) }
-            }
-        }
-        return pool
+    /// Every "respond" piece in the Library.
+    static var pool: [Piece] {
+        Library.collections.flatMap { $0.pieces.filter { $0.kind == .respond } }
     }
 
     /// A random prompt, different from `last` when there is a choice. Nil if the Library carries
-    /// no prompt this user may draw.
-    static func draw(unlocked: Bool, avoiding last: String? = nil) -> Piece? {
-        let all = SurpriseTopic.pool(unlocked: unlocked)
+    /// no prompt.
+    static func draw(avoiding last: String? = nil) -> Piece? {
+        let all = SurpriseTopic.pool
         let fresh = all.filter { $0.id != last }
         return (fresh.isEmpty ? all : fresh).randomElement()
     }

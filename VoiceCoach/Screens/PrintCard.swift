@@ -8,8 +8,8 @@ struct PrintCard: View {
     let number: Int
 
     private var palette: Palette { Theme.nerve }
-    /// The title of the Library piece this take was of. Nil for any other take.
-    private var pieceTitle: String? { Library.piece(entry.piece)?.title }
+    /// The title of the Library piece or own speech this take was of. Nil for any other take.
+    private var pieceTitle: String? { Pieces.find(entry.piece)?.title }
     private var isOneTake: Bool { entry.extras?.oneTake == true }
 
     var body: some View {

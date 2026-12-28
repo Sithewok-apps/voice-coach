@@ -2,7 +2,7 @@ import AVFoundation
 import Combine
 import Foundation
 
-/// Records one take of up to 30 seconds. Collects samples for analysis and, when the iPhone can do it
+/// Records one take, of up to `speechLimit` seconds. Collects samples for analysis and, when the iPhone can do it
 /// on the device, a transcript. Publishes a live level and elapsed time for the record screen.
 @MainActor
 final class Recorder: ObservableObject {
@@ -15,8 +15,12 @@ final class Recorder: ObservableObject {
         case failed(String)
     }
 
-    /// No take is ever longer than this.
-    static let hardLimit = 30.0
+    /// No Library take is longer than this (the longest Library texts; see `Piece.takeSeconds`).
+    static let hardLimit = 75.0
+    /// The user's own speeches may run this long: no take is ever longer.
+    nonisolated static let speechLimit = 180.0
+    /// A take on the Stage, and the shortest take a Library piece is given.
+    static let stageLimit = 30.0
     /// Speech recognition, the filler list and the pace targets are English-only in version 1.
     static let locale = Locale(identifier: "en-US")
 
@@ -24,7 +28,7 @@ final class Recorder: ObservableObject {
     /// 0...1, for the level meter.
     @Published private(set) var level: Double = 0
     @Published private(set) var elapsed: Double = 0
-    @Published private(set) var maxSeconds: Double = Recorder.hardLimit
+    @Published private(set) var maxSeconds: Double = Recorder.stageLimit
 
     /// Set before `start` to let the phone tap during the take (curveball cards). Off by default.
     var allowsHaptics = false
@@ -56,14 +60,15 @@ final class Recorder: ObservableObject {
         return speech.latestWords
     }
 
-    /// Asks for permissions if needed, then starts recording. Speech recognition is optional:
-    /// without it the take is still recorded and the transcript scores are skipped.
-    func start(maxSeconds requested: Double = Recorder.hardLimit) async {
+    /// Asks for permissions if needed, then starts recording. Speech recognition is optional for recording,
+    /// but a full take's Voice Score needs its words: without them the take gets no total, and the
+    /// recogniser's reason (for example, permission turned off) is shown instead.
+    func start(maxSeconds requested: Double = Recorder.stageLimit) async {
         guard !isBusy else { return }
         phase = .starting
         run += 1
         let thisRun = run
-        maxSeconds = min(max(requested, 5), Self.hardLimit)
+        maxSeconds = min(max(requested, 5), Self.speechLimit)
         elapsed = 0
         level = 0
 

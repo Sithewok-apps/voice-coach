@@ -96,6 +96,7 @@ struct BeforeAfterView: View {
                 .font(Theme.body(14, relativeTo: .footnote))
                 .lineSpacing(2)
                 .foregroundStyle(palette.muted)
+            OpenSettingsLink()
         }
     }
 

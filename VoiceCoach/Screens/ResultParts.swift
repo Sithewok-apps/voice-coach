@@ -1,29 +1,22 @@
 import SwiftUI
 
 /// The scores as rounded cards: SCORE first, then each measured sub-score, three to a row.
-/// A locked sub-score shows "—" and opens the paywall.
 struct ScoreTable: View {
     let total: Int
     let scores: [Metric: Int]
     let visible: [Metric]
-    let locked: [Metric]
     let palette: Palette
-    let onLocked: () -> Void
 
     private struct Cell: Identifiable {
         let id: String
         let title: String
         let score: Int?
-        let isLocked: Bool
     }
 
     private var rows: [[Cell]] {
-        var cells = [Cell(id: "total", title: "Score", score: total, isLocked: false)]
+        var cells = [Cell(id: "total", title: "Score", score: total)]
         for metric in visible {
-            cells.append(Cell(id: metric.rawValue, title: metric.title, score: scores[metric], isLocked: false))
-        }
-        for metric in locked {
-            cells.append(Cell(id: metric.rawValue, title: metric.title, score: nil, isLocked: true))
+            cells.append(Cell(id: metric.rawValue, title: metric.title, score: scores[metric]))
         }
         var out: [[Cell]] = []
         var index = 0
@@ -52,29 +45,27 @@ struct ScoreTable: View {
         }
     }
 
-    @ViewBuilder
     private func cell(_ cell: Cell) -> some View {
-        if cell.isLocked {
-            Button(action: onLocked) {
-                face(cell)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("\(cell.title), locked")
-            .accessibilityHint("Opens the unlock page")
-        } else {
-            face(cell)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(cell.score.map { "\(cell.title) \($0) out of 100" } ?? cell.title)
-        }
+        face(cell)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(cell.score.map { "\(cell.title) \($0) out of 100" } ?? cell.title)
     }
 
-    /// One rounded card: the number in the headline serif over its label. The total is in pink.
+    /// One rounded card: the mark out of 100 in the headline serif over its label, so "100" under
+    /// FILLERS reads as a mark and not as a hundred ums. The total is in pink.
     private func face(_ cell: Cell) -> some View {
         let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+        let color = cell.id == "total" ? palette.pink : palette.text
         return VStack(spacing: 4) {
-            Text(cell.score.map { String($0) } ?? "—")
-                .font(Theme.display(28, relativeTo: .title2))
-                .foregroundStyle(cell.isLocked ? palette.muted : (cell.id == "total" ? palette.pink : palette.text))
+            Group {
+                if let score = cell.score {
+                    Text("\(score)").font(Theme.display(28, relativeTo: .title2))
+                        + Text("/100").font(Theme.display(13, relativeTo: .caption)).foregroundColor(palette.muted)
+                } else {
+                    Text("—").font(Theme.display(28, relativeTo: .title2))
+                }
+            }
+                .foregroundStyle(color)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             Text(cell.title)
@@ -91,25 +82,17 @@ struct ScoreTable: View {
     }
 }
 
-/// Everything under the buttons on the result: the way to the unlock page, what each visible score means,
-/// any note about skipped scores, and the tips.
+/// Everything under the buttons on the result: what each score means, any note about skipped
+/// scores, and the tips.
 struct ResultNotes: View {
     let analysis: Analysis
     let voiceType: VoiceType
     let visible: [Metric]
-    let locked: [Metric]
     let tips: [CoachTip]
-    /// The type's own tip opens with the purchase.
-    let showsGrowthTip: Bool
     let palette: Palette
-    let onUnlock: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            if !locked.isEmpty {
-                Button("Unlock every score and tip", action: onUnlock)
-                    .buttonStyle(.voiceQuiet)
-            }
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(visible) { metric in
                     Text("\(metric.title): \(metric.blurb)")
@@ -123,17 +106,13 @@ struct ResultNotes: View {
                     .foregroundStyle(palette.muted)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            if !tips.isEmpty || showsGrowthTip {
-                Text("Tips")
-                    .displayFont(.title3)
-                    .foregroundStyle(palette.text)
-                    .accessibilityAddTraits(.isHeader)
-                if showsGrowthTip {
-                    tip(title: "For \(voiceType.name)", text: voiceType.growthTip)
-                }
-                ForEach(tips) { item in
-                    tip(title: item.metric.title, text: item.text)
-                }
+            Text("Tips")
+                .displayFont(.title3)
+                .foregroundStyle(palette.text)
+                .accessibilityAddTraits(.isHeader)
+            tip(title: "For \(voiceType.name)", text: voiceType.growthTip)
+            ForEach(tips) { item in
+                tip(title: item.metric.title, text: item.text)
             }
         }
     }

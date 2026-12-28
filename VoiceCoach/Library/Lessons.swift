@@ -81,8 +81,6 @@ struct LessonsFile: Decodable {
 
 /// The lessons, read once from `lessons.json`. Empty when the file is missing or invalid.
 enum Lessons {
-    /// The first lessons are free; the rest open with the purchase.
-    static let freeCount = 4
 
     static let all: [Lesson] = {
         var seen = Set<String>()
@@ -90,11 +88,6 @@ enum Lessons {
         // The first use of an id wins, so read marks can't be shared by two lessons.
         return loaded.filter { seen.insert($0.id).inserted }
     }()
-
-    static func isFree(_ lesson: Lesson) -> Bool {
-        guard let index = all.firstIndex(where: { $0.id == lesson.id }) else { return false }
-        return index < freeCount
-    }
 
     /// A lesson about the given sub-score: the first one not yet read, or the first one of all
     /// when every one has been read. Nil when no lesson is about that sub-score.

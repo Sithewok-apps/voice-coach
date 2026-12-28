@@ -27,38 +27,50 @@ struct RecordStatusView: View {
     let stopHint: String
     let remaining: Int
     let maxSeconds: Double
+    /// One small line for the short messages, beside a small control under The Room.
+    var compact = false
 
     @Environment(\.openURL) private var openURL
 
     private var palette: Palette { Theme.nerve }
+
+    /// A short status in small capitals: on one line, shrunk to fit, when compact.
+    @ViewBuilder
+    private func short(_ text: String, _ color: Color) -> some View {
+        if compact {
+            Text(text).capsLabel(size: 11, tracking: 1.5, color: color).lineLimit(1).minimumScaleFactor(0.7)
+        } else {
+            Text(text).capsLabel(color: color)
+        }
+    }
 
     @ViewBuilder
     var body: some View {
         switch phase {
         case .idle:
             if let countdownLeft {
-                Text("Starting in \(countdownLeft)").capsLabel(color: palette.text)
+                short("Starting in \(countdownLeft)", palette.text)
             } else if lost {
-                Text("The take was interrupted, so there is nothing to keep. Close and step up again when you are ready.")
+                Text("The take was interrupted, so there is nothing to keep. Close, then record again when you are ready.")
                     .font(Theme.body(16, relativeTo: .callout))
-                    .multilineTextAlignment(.center)
+                    .multilineTextAlignment(compact ? .leading : .center)
                     .foregroundStyle(Theme.warning)
             } else {
-                Text("Tap to record · up to \(Int(maxSeconds)) seconds").capsLabel(color: palette.muted)
+                short("Tap to record · up to \(Int(maxSeconds)) seconds", palette.muted)
             }
         case .starting:
-            Text("Getting ready…").capsLabel(color: palette.muted)
+            short("Getting ready…", palette.muted)
         case .recording:
-            Text("\(stopHint) · \(remaining) seconds left").capsLabel(color: palette.text)
+            short("\(stopHint) · \(remaining) seconds left", palette.text)
         case .finishing:
-            Text("Finishing…").capsLabel(color: palette.muted)
+            short("Finishing…", palette.muted)
         case .microphoneDenied:
-            VStack(spacing: 10) {
-                Text("\(AppConfig.appName) needs the microphone to hear you. Turn it on in Settings, then come back.")
+            VStack(alignment: compact ? .leading : .center, spacing: 10) {
+                Text("\(AppConfig.appName) needs the microphone to hear you. Turn it on in iPhone Settings, then come back.")
                     .font(Theme.body(16, relativeTo: .callout))
-                    .multilineTextAlignment(.center)
+                    .multilineTextAlignment(compact ? .leading : .center)
                     .foregroundStyle(palette.text)
-                Button("Open Settings") {
+                Button("Open iPhone Settings") {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 }
                 .buttonStyle(.voiceQuiet)
@@ -66,7 +78,7 @@ struct RecordStatusView: View {
         case .failed(let message):
             Text(message)
                 .font(Theme.body(16, relativeTo: .callout))
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(compact ? .leading : .center)
                 .foregroundStyle(Theme.warning)
         }
     }

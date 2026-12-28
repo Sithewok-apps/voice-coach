@@ -25,6 +25,12 @@ struct RoomDirector {
         var reacted = false
         /// Villains: the "beaten" clip has played and nothing has set them off since.
         var wonOver = false
+        /// Villains: every clip other than idle played so far in this take (for achievements, such
+        /// as a take the Chihuahua never growled at, and the Rogues' Gallery).
+        var clips: Set<String> = []
+        /// Villains: the problems that set them off in this take (`RoomProblem` raw values), so a
+        /// Hall of Shame card can name the slip.
+        var setOffBy: Set<String> = []
     }
 
     let mode: RoomMode
@@ -49,6 +55,10 @@ struct RoomDirector {
     /// These roles show their signature habit now and then for no reason.
     static let idleSignatureRoles: Set<String> = ["snacker", "note-taker"]
     static let idleSignatureChance = 0.15
+    /// While the room waits for the speaker, these roles get on with something (phone, notes, a
+    /// snack) now and then, and stop once a take is under way.
+    static let waitingBusyRoles: Set<String> = ["phone-checker", "note-taker", "snacker"]
+    static let waitingBusyChance = 0.3
     static let boredSignatureChance = 0.4
     /// The latecomer's entrance only happens this early in a take.
     static let latecomerSeconds = 10.0
@@ -145,10 +155,11 @@ struct RoomDirector {
     // MARK: Reactions
 
     /// The reaction the seat plays next. `live` is false before and after the take, when
-    /// everyone simply waits. Updates what the seat remembers.
+    /// everyone waits and a few get on with something of their own. Updates what the seat
+    /// remembers.
     mutating func next<G: RandomNumberGenerator>(seat index: Int, signals: RoomSignals, live: Bool, using generator: inout G) -> String {
         guard seats.indices.contains(index) else { return RoomPerson.idle }
-        guard live else { return RoomPerson.idle }
+        guard live else { return RoomDirector.waitingReaction(seats[index], using: &generator) }
         var seat = seats[index]
         let reaction: String
         if seat.person.isVillain {
@@ -159,6 +170,14 @@ struct RoomDirector {
         seats[index] = seat
         // A reaction with no clip in the manifest is never asked for.
         return seat.person.has(reaction) ? reaction : RoomPerson.idle
+    }
+
+    /// Between takes: mostly the waiting clip, now and then a busy seat's habit.
+    private static func waitingReaction<G: RandomNumberGenerator>(_ seat: Seat, using generator: inout G) -> String {
+        let person = seat.person
+        guard !person.isVillain, waitingBusyRoles.contains(person.role), person.has("signature"),
+              chance(waitingBusyChance, using: &generator) else { return RoomPerson.idle }
+        return "signature"
     }
 
     private static func ordinaryReaction<G: RandomNumberGenerator>(_ seat: inout Seat, signals: RoomSignals, using generator: inout G) -> String {
@@ -206,6 +225,8 @@ struct RoomDirector {
         if !triggers.isEmpty, signals.longest(of: triggers) >= seat.delay, let clip = hostile.randomElement(using: &generator) {
             seat.reacted = true
             seat.wonOver = false
+            seat.clips.insert(clip)
+            seat.setOffBy.formUnion(triggers.map(\.rawValue))
             return clip
         }
 
@@ -213,17 +234,42 @@ struct RoomDirector {
         if signals.audienceProblems.isEmpty, signals.cleanSeconds >= RoomTuning.beatenSeconds, !seat.wonOver,
            let beaten = person.beaten, person.has(beaten) {
             seat.wonOver = true
+            seat.clips.insert(beaten)
             return beaten
         }
 
+        // Still clean long after giving in: a villain with a "bored" clip (Hostilia) gives up on
+        // waiting for a slip, once a take.
+        if seat.wonOver, signals.audienceProblems.isEmpty, signals.cleanSeconds >= RoomTuning.boredSeconds,
+           person.has(RoomPerson.bored), !seat.clips.contains(RoomPerson.bored) {
+            seat.clips.insert(RoomPerson.bored)
+            return RoomPerson.bored
+        }
+
         // Any other clip a villain has (one has a cold "watch") turns up now and then.
-        let spare = person.reactions.filter { $0 != RoomPerson.idle && $0 != person.beaten && !hostile.contains($0) }
-        if let clip = spare.randomElement(using: &generator), chance(0.25, using: &generator) { return clip }
+        let spare = person.reactions.filter {
+            $0 != RoomPerson.idle && $0 != person.beaten && $0 != RoomPerson.bored && !hostile.contains($0)
+        }
+        if let clip = spare.randomElement(using: &generator), chance(0.25, using: &generator) {
+            seat.clips.insert(clip)
+            return clip
+        }
         return RoomPerson.idle
     }
 
     private static func chance<G: RandomNumberGenerator>(_ probability: Double, using generator: inout G) -> Bool {
         Double.random(in: 0..<1, using: &generator) < probability
+    }
+
+    /// A new take in the same room: forget what each person did in the last one (a cancelled take
+    /// must not count towards the next one's achievements or card).
+    mutating func resetTake() {
+        for index in seats.indices {
+            seats[index].reacted = false
+            seats[index].wonOver = false
+            seats[index].clips = []
+            seats[index].setOffBy = []
+        }
     }
 
     // MARK: Afterwards
@@ -241,7 +287,9 @@ struct RoomDirector {
                     name: seat.person.name ?? "A villain",
                     reason: seat.person.reason ?? "",
                     reacted: seat.reacted,
-                    wonOver: seat.wonOver
+                    wonOver: seat.wonOver,
+                    clips: seat.clips.sorted(),
+                    setOffBy: seat.setOffBy.sorted()
                 ))
             } else {
                 ordinary += 1
@@ -249,6 +297,7 @@ struct RoomDirector {
                 if seat.mood == .bored { bored += 1 }
             }
         }
-        return RoomReport(mode: mode, pleased: pleased, bored: bored, ordinary: ordinary, villains: villains, heardWords: heardWords)
+        return RoomReport(mode: mode, pleased: pleased, bored: bored, ordinary: ordinary, villains: villains,
+                          heardWords: heardWords, people: seats.map { $0.person.id })
     }
 }

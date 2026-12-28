@@ -6,22 +6,24 @@ enum Scoring {
     /// A sub-score under this is "weak" and gets a tip.
     static let weakBelow = 70
 
-    /// Weights of the five sub-scores (they add up to 1). When a score is skipped,
-    /// the rest are re-weighted so the total is still out of 100.
+    /// Weights of the sub-scores (they add up to 1). Clarity is 0: the recogniser's confidence says as
+    /// much about accents, names and the microphone as about the speaker, so it is shown but not counted.
+    /// A full take only gets a total when every weighted part was measured (`Analyzer.score`).
     static func weight(_ metric: Metric) -> Double {
         switch metric {
-        case .pace: return 0.25
+        case .pace: return 0.30
         case .fillers: return 0.20
-        case .expression: return 0.20
-        case .steadiness: return 0.20
-        case .clarity: return 0.15
+        case .expression: return 0.25
+        case .steadiness: return 0.25
+        case .clarity: return 0
         }
     }
 
-    /// Pace: 100 from 130 to 170 words per minute. Falls in a straight line to 0 at 80 (slow) and at 240 (fast).
+    /// Pace: 100 from 110 to 175 words per minute. Falls in a straight line to 0 at 60 (slow) and at 240 (fast).
+    /// The slow end is wide because great speeches are often read at 100 to 130.
     static func pace(wordsPerMinute wpm: Double) -> Int {
-        if wpm < 130 { return whole(ramp(wpm, zeroAt: 80, fullAt: 130)) }
-        if wpm > 170 { return whole(ramp(wpm, zeroAt: 240, fullAt: 170)) }
+        if wpm < 110 { return whole(ramp(wpm, zeroAt: 60, fullAt: 110)) }
+        if wpm > 175 { return whole(ramp(wpm, zeroAt: 240, fullAt: 175)) }
         return 100
     }
 
@@ -35,24 +37,29 @@ enum Scoring {
         whole(ramp(semitoneSD, zeroAt: 0.5, fullAt: 3.0))
     }
 
-    /// Pauses: 100 when 8–25% of the speaking time is pauses. With fewer pauses it eases down to 60 at none
-    /// (rushed). With more it falls to 0 at 55%. Each pause of 2 seconds or more costs 15 points (at most 45).
+    /// Long pauses (2 s or more) that cost nothing: a speaker may hold a dramatic pause or two.
+    static let freeLongPauses = 2
+
+    /// Pauses: 100 when 8–30% of the speaking time is pauses. With fewer pauses it eases down to 60 at none
+    /// (rushed). With more it falls to 0 at 60%. After the first two, each pause of 2 seconds or more
+    /// costs 10 points (at most 30).
     static func pauses(share: Double, longPauses: Int) -> Double {
         var score: Double
         if share < 0.08 {
             score = 60 + 0.4 * ramp(share, zeroAt: 0, fullAt: 0.08)
-        } else if share > 0.25 {
-            score = ramp(share, zeroAt: 0.55, fullAt: 0.25)
+        } else if share > 0.30 {
+            score = ramp(share, zeroAt: 0.60, fullAt: 0.30)
         } else {
             score = 100
         }
-        score -= 15 * Double(min(max(longPauses, 0), 3))
+        score -= 10 * Double(min(max(longPauses - freeLongPauses, 0), 3))
         return max(0, score)
     }
 
-    /// Loudness: second-to-second spread in dB. 100 at 2 dB or less, 0 at 8 dB or more.
+    /// Loudness: second-to-second spread in dB. 100 at 6 dB or less, 0 at 12 dB or more. Natural emphasis
+    /// moves loudness a few dB; only big swings (drifting away from the phone, shouting then trailing off) count.
     static func loudness(spreadDB: Double) -> Double {
-        ramp(spreadDB, zeroAt: 8, fullAt: 2)
+        ramp(spreadDB, zeroAt: 12, fullAt: 6)
     }
 
     /// Steadiness: half pauses, half loudness. Pauses only, when the take is too short to compare loudness.

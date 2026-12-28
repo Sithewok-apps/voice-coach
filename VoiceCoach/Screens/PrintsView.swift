@@ -1,13 +1,11 @@
 import SwiftUI
 
-/// The Prints tab: every take as a print on the wall, newest first. The wall opens with the
-/// purchase; free users see their latest print.
+/// The Gallery tab: a Prints | Trophies switch. Prints is every take as a print on the wall,
+/// newest first; Trophies is the Rogues' Gallery, Hall of Shame and achievements.
 @MainActor
 struct PrintsView: View {
-    @EnvironmentObject private var entitlements: Entitlements
     @EnvironmentObject private var history: HistoryStore
     @EnvironmentObject private var router: Router
-    @State private var showPaywall = false
     @State private var opened: HistoryEntry?
     @State private var showBeforeAfter = false
 
@@ -21,55 +19,69 @@ struct PrintsView: View {
         history.entries.count == 1 ? "1 take" : "\(history.entries.count) takes"
     }
 
+    enum Section: String, CaseIterable { case prints = "Prints", trophies = "Trophies" }
+    @State private var section: Section = .prints
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                HStack {
-                    Text("Your prints").capsLabel(color: palette.muted)
-                    Spacer()
-                    if !history.entries.isEmpty { Text(countLine).capsLabel(color: palette.muted) }
-                }
-                .padding(.top, 18)
-                if history.entries.isEmpty {
-                    empty
-                } else if entitlements.isPro {
-                    headline
-                    beforeAfterButton
-                    wall(recent)
-                    if history.entries.count > Self.shownAtMost {
-                        Text("Showing the latest \(Self.shownAtMost)").capsLabel(size: 11, tracking: 2, color: palette.muted)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(spacing: 8) {
+                        PillSwitch(options: Section.allCases, title: { $0.rawValue }, selection: $section)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityElement(children: .contain)
+                            .accessibilityLabel("Show")
+                        SettingsGear()
                     }
-                } else {
-                    lockedView
+                    .padding(.top, 6)
+                    if section == .trophies {
+                        TrophiesView(inline: true)
+                    } else {
+                        prints
+                    }
                 }
-                if history.saveFailed {
-                    Text("Your latest take couldn't be saved to this iPhone's storage.")
-                        .font(Theme.body(13, relativeTo: .footnote))
-                        .foregroundStyle(Theme.warning)
-                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
+            .stageBackground()
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .stageBackground()
-        .sheet(isPresented: $showPaywall) { PaywallView(config: AppConfig.paywall) }
         .sheet(item: $opened) { entry in
             SavedResultView(entry: entry, number: history.number(of: entry))
         }
         .sheet(isPresented: $showBeforeAfter) { BeforeAfterView() }
     }
 
+    @ViewBuilder
+    private var prints: some View {
+        HStack(spacing: 8) {
+            Text("Your prints").capsLabel(color: palette.muted)
+            Spacer()
+            if !history.entries.isEmpty { Text(countLine).capsLabel(color: palette.muted) }
+        }
+        if history.entries.isEmpty {
+            empty
+        } else {
+            headline
+            beforeAfterButton
+            wall(recent)
+            if history.entries.count > Self.shownAtMost {
+                Text("Showing the latest \(Self.shownAtMost)").capsLabel(size: 11, tracking: 2, color: palette.muted)
+            }
+        }
+        if history.saveFailed {
+            Text("Your latest take couldn't be saved to this iPhone's storage.")
+                .font(Theme.body(13, relativeTo: .footnote))
+                .foregroundStyle(Theme.warning)
+        }
+    }
+
     /// The way in to "Before and after", once the first and the latest take are on different days.
-    /// It is locked until the purchase: for free users the button opens the unlock page.
     @ViewBuilder
     private var beforeAfterButton: some View {
         if BeforeAfter.pair(history.entries) != nil {
             Button {
-                if entitlements.isPro {
-                    showBeforeAfter = true
-                } else {
-                    showPaywall = true
-                }
+                showBeforeAfter = true
             } label: {
                 HStack(spacing: 6) {
                     Text("Before and after")
@@ -77,7 +89,7 @@ struct PrintsView: View {
                 }
             }
             .buttonStyle(.voiceQuiet)
-            .accessibilityHint(entitlements.isPro ? "Your first take against your latest" : "Locked. Opens the unlock page")
+            .accessibilityHint("Your first take against your latest")
         }
     }
 
@@ -105,6 +117,7 @@ struct PrintsView: View {
         }
     }
 
+    /// The prints, two across. A tap opens the take.
     private func wall(_ entries: [HistoryEntry]) -> some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 16) {
             ForEach(entries) { entry in
@@ -133,19 +146,6 @@ struct PrintsView: View {
         }
     }
 
-    private var lockedView: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            if let latest = history.latest {
-                wall([latest])
-            }
-            Text("You have \(history.entries.count) saved \(history.entries.count == 1 ? "take" : "takes"). The full wall of prints and Before and after open with the one-time unlock.")
-                .font(Theme.body(17))
-                .foregroundStyle(palette.soft)
-            beforeAfterButton
-            Button("Unlock everything") { showPaywall = true }
-                .buttonStyle(.voiceQuiet)
-        }
-    }
 }
 
 /// A saved take opened from the wall: its result, without the drawing animation.
@@ -168,6 +168,13 @@ struct SavedResultView: View {
                         date: entry.date,
                         animated: false,
                         extras: entry.extras,
+                        script: Pieces.find(entry.piece).flatMap { piece in
+                            // Only when the text is still the one the take was read from.
+                            guard piece.kind == .read else { return nil }
+                            guard let check = entry.extras?.script else { return piece.text }
+                            return check == ScriptCheck.of(piece.text) ? piece.text : nil
+                        },
+                        takeID: entry.id,
                         onAgain: nil,
                         onPractise: {
                             dismiss()

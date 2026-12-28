@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The first tab: the stage, one living line, the way in to recording a take, and the optional
-/// "Raise the stakes" settings.
+/// The first tab: the butterfly in a spotlight with the latest take's line through its wings, the
+/// name as a neon sign, and the two ways in to a take: Record, and
+/// Surprise me (a random prompt with 10 seconds to prepare). The audience and options are chosen
+/// on the recording screen itself.
 @MainActor
 struct StageView: View {
     @EnvironmentObject private var history: HistoryStore
-    @EnvironmentObject private var entitlements: Entitlements
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The stakes and the surprise prompt, fixed when "Step up" is tapped so they can't change
-    /// while the take flow is open.
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// What to say, fixed when a button is tapped.
     @State private var launch: TakeLaunch?
     @State private var lastSurprise: String?
 
@@ -33,93 +34,135 @@ struct StageView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(AppConfig.appName)
-                                .font(Theme.display(22, relativeTo: .title3))
-                                .foregroundStyle(palette.text)
-                            Spacer()
+                        HStack(spacing: 8) {
                             Text(countLine).capsLabel(color: palette.muted)
+                            Spacer()
+                            SettingsGear()
                         }
-                        .padding(.top, 18)
-                        ribbons
-                            .frame(height: max(120, geometry.size.height * 0.24))
-                            .padding(.vertical, 12)
-                        Spacer(minLength: 12)
-                        headline
-                        Text("Thirty seconds of your voice. See it, score it, and steady it a little each day.")
-                            .font(Theme.body(18))
-                            .lineSpacing(4)
-                            .foregroundStyle(palette.soft)
+                        .padding(.top, 6)
+                        hero(height: max(200, geometry.size.height * 0.36))
+                        NeonSign(text: AppConfig.appName)
+                            .frame(maxWidth: .infinity)
                             .padding(.top, 14)
+                        headline
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 28)
+                        Spacer(minLength: 24)
                         Button {
-                            stepUp()
+                            launch = TakeLaunch(piece: nil)
                         } label: {
                             HStack(spacing: 12) {
                                 Circle().fill(palette.onAccent).frame(width: 12, height: 12)
-                                Text("Step up")
+                                Text("Record")
                             }
                         }
                         .buttonStyle(.voicePrimary)
-                        .padding(.top, 26)
+                        Button {
+                            surpriseMe()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "shuffle")
+                                Text("Surprise me")
+                            }
+                        }
+                        .buttonStyle(.voiceQuiet)
+                        .padding(.top, 10)
+                        .accessibilityHint("A random prompt, 10 seconds to prepare, then recording starts")
                         footer
                             .frame(maxWidth: .infinity)
                             .padding(.top, 14)
                             .padding(.bottom, 20)
                     }
                     .frame(minHeight: geometry.size.height)
-                    StakesSection()
-                        .padding(.top, 8)
-                        .padding(.bottom, 28)
                 }
                 .padding(.horizontal, 24)
             }
         }
         .stageBackground(centerY: 0.36)
         .fullScreenCover(item: $launch) { launch in
-            CheckFlowView(piece: launch.piece, stakes: launch.stakes)
+            CheckFlowView(piece: launch.piece, surprise: launch.surprise)
         }
     }
 
-    /// "Turn nerves into confidence.", the last word in the accent gradient.
+    /// "Turn butterflies into confidence.", centred, the last word in the accent gradient.
     private var headline: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Turn nerves into")
-                .font(Theme.display(42, relativeTo: .largeTitle))
+        VStack(spacing: 0) {
+            Text("Turn butterflies")
+                .font(Theme.display(34, relativeTo: .largeTitle))
                 .foregroundStyle(palette.text)
-            Text("confidence.")
-                .font(Theme.display(42, relativeTo: .largeTitle, italic: true))
-                .foregroundStyle(Theme.gradient)
+            HStack(alignment: .firstTextBaseline, spacing: 9) {
+                Text("into")
+                    .font(Theme.display(34, relativeTo: .largeTitle))
+                    .foregroundStyle(palette.text)
+                Text("confidence.")
+                    .font(Theme.display(34, relativeTo: .largeTitle, italic: true))
+                    .foregroundStyle(Theme.gradient)
+            }
         }
-        .lineLimit(1)
+        .multilineTextAlignment(.center)
+        // At the largest text sizes the words wrap instead of being cut off.
+        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
         .minimumScaleFactor(0.6)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Turn nerves into confidence.")
+        .accessibilityLabel("Turn butterflies into confidence.")
         .accessibilityAddTraits(.isHeader)
     }
 
-    /// Reads the stakes as they are set now and, for a Surprise Topic, draws the prompt: from
-    /// every prompt with the purchase, from the free pieces without it.
-    private func stepUp() {
-        let chosen = Stakes.saved()
-        let surprise = chosen.surprise ? SurpriseTopic.draw(unlocked: entitlements.isPro, avoiding: lastSurprise) : nil
-        if let surprise { lastSurprise = surprise.id }
-        launch = TakeLaunch(piece: surprise, stakes: chosen)
+    /// Draws a Surprise Topic from every prompt in the Library. With none to draw, an ordinary
+    /// take opens.
+    private func surpriseMe() {
+        let drawn = SurpriseTopic.draw(avoiding: lastSurprise)
+        if let drawn { lastSurprise = drawn.id }
+        launch = TakeLaunch(piece: drawn, surprise: drawn != nil)
     }
 
-    /// The line drifts gently. With Reduce Motion it stays still.
-    private var ribbons: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24, paused: reduceMotion)) { timeline in
-            let seconds = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
-            RibbonsView(values: line, count: 9, swing: 0.3, phase: reduceMotion ? 0 : seconds * 0.9)
+    /// The butterfly in a spotlight on the stage, with the latest take's line running softly
+    /// through its wings. The beam reaches up to the top of the screen; the line drifts gently,
+    /// and with Reduce Motion it stays still.
+    private func hero(height: CGFloat) -> some View {
+        let wings = min(210, height * 0.72)
+        return ZStack {
+            Ellipse()
+                .fill(EllipticalGradient(colors: [Color(red: 0.9, green: 0.67, blue: 1).opacity(0.45), .clear], center: .center, startRadiusFraction: 0, endRadiusFraction: 0.5))
+                .frame(height: 46)
+                .blur(radius: 4)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+            TimelineView(.animation(minimumInterval: 1.0 / 24, paused: reduceMotion)) { timeline in
+                let seconds = timeline.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 3600)
+                RibbonsView(values: line, count: 7, swing: 0.3, phase: reduceMotion ? 0 : seconds * 0.9)
+            }
+            .frame(height: wings * 0.62)
+            .opacity(0.5)
+            .offset(y: -height * 0.1)
+            Circle()
+                .fill(RadialGradient(colors: [Color(red: 0.75, green: 0.35, blue: 1).opacity(0.40), .clear], center: .center, startRadius: 0, endRadius: wings * 0.48))
+                .frame(width: wings, height: wings)
+                .offset(y: -height * 0.1)
+            Image("Butterfly")
+                .resizable()
+                .scaledToFit()
+                .frame(width: wings, height: wings)
+                .offset(y: -height * 0.1)
         }
+        .frame(height: height)
+        .frame(maxWidth: .infinity)
+        .background(alignment: .bottom) {
+            SpotlightBeam()
+                .frame(height: height + 110)
+                .padding(.horizontal, -24)
+        }
+        .accessibilityHidden(true)
     }
 
     private var footer: some View {
         VStack(spacing: 6) {
+            // One line on every phone and text size (owner disliked it wrapping): shrink to fit.
             Text("Your voice never leaves your phone").capsLabel(size: 11, tracking: 2, color: palette.muted)
+                .lineLimit(1).minimumScaleFactor(0.6)
             if let latest = history.latest {
                 Text("Last take · \(LabelText.number(history.entries.count)) · Score \(latest.total)")
                     .capsLabel(size: 11, tracking: 2, color: palette.muted)
+                    .lineLimit(1).minimumScaleFactor(0.6)
                     .accessibilityLabel("Last take: Voice Score \(latest.total) out of 100")
             }
             if history.saveFailed {

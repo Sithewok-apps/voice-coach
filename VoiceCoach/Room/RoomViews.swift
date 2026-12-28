@@ -5,6 +5,8 @@ import SwiftUI
 @MainActor
 struct RoomWall: View {
     let tiles: [RoomTilePlayer]
+    /// Whether the user has started speaking; the wall sways only after that.
+    var stirred = true
 
     // Four across and three down fills the width of the screen, so each face is as large as
     // twelve people allow.
@@ -43,7 +45,7 @@ struct RoomWall: View {
     private func tile(_ index: Int, side: CGFloat) -> some View {
         let shape = RoundedRectangle(cornerRadius: RoomWall.corner, style: .continuous)
         if index < tiles.count {
-            RoomSway(seed: index) {
+            RoomSway(motion: tiles[index].motion, side: side, active: stirred) {
                 RoomTileView(player: tiles[index].player)
             }
             .frame(width: side, height: side)
@@ -55,36 +57,60 @@ struct RoomWall: View {
     }
 }
 
-/// A slow, slightly irregular drift for one tile, so a listening face never sits perfectly still:
-/// the picture is shown a little enlarged and slides, tilts and breathes by a few points. Every
-/// tile has its own rhythm. Off when Reduce Motion is on.
+/// Moves one tile's picture the way its seat's `RoomMotion` says (some people sit still, some
+/// fidget, a few shift about), kept inside the tile so no edge shows: the further the picture is
+/// tilted, the less room it has to slide, and slides ease off softly at the limit. Off when
+/// Reduce Motion is on. While not `active` (the room is waiting) it only drifts gently and
+/// breathes; the full sway eases in and out over a couple of seconds.
 struct RoomSway<Content: View>: View {
-    let seed: Int
+    let motion: RoomMotion
+    /// The tile's side in points.
+    let side: CGFloat
+    /// False while the room is waiting: only the gentle waiting drift.
+    var active = true
     @ViewBuilder var content: () -> Content
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The latest switch on or off, eased rather than jumping between the waiting drift and the
+    /// full sway. Nil until the first switch on.
+    @State private var fade: (start: Date, from: Double, to: Double)?
+
+    /// Seconds the sway takes to come in or settle.
+    private static var ease: Double { 2.0 }
+
+    private func amount(at date: Date) -> Double {
+        guard let fade else { return 0 }
+        let linear = min(1, max(0, date.timeIntervalSince(fade.start) / Self.ease))
+        let progress = linear * linear * (3 - 2 * linear)
+        return fade.from + (fade.to - fade.from) * progress
+    }
 
     var body: some View {
         if reduceMotion {
             content()
         } else {
-            TimelineView(.animation(minimumInterval: 1.0 / 15.0)) { timeline in
-                let t = timeline.date.timeIntervalSinceReferenceDate
-                let k = Double(seed)
-                // Two slow waves of different lengths per axis, so the path does not visibly repeat.
-                let x = 3.2 * sin(t * (0.21 + 0.013 * k) + k * 1.7) + 1.6 * sin(t * (0.53 + 0.02 * k) + k * 0.9)
-                let y = 2.4 * sin(t * (0.17 + 0.011 * k) + k * 2.3) + 1.2 * sin(t * (0.47 + 0.017 * k) + k * 1.1)
-                let tilt = 0.7 * sin(t * (0.13 + 0.009 * k) + k * 0.6)
-                let zoom = 1.07 + 0.012 * sin(t * (0.11 + 0.007 * k) + k * 1.3)
+            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+                let seconds = timeline.date.timeIntervalSinceReferenceDate
+                let pose = motion.waitingPose(at: seconds).mixed(with: motion.pose(at: seconds), by: amount(at: timeline.date))
+                let zoom = RoomMotion.baseZoom + pose.lean
+                // A square turned by an angle needs (cos + sin of the angle) times its size to cover
+                // its frame; what is left over on each side, less half a point, is the room to slide.
+                let turn = abs(pose.tilt) * .pi / 180
+                let room = max(0.001, Double(side) * (zoom - cos(turn) - sin(turn)) / 2 - 0.5)
                 content()
                     .scaleEffect(zoom)
-                    .rotationEffect(.degrees(tilt))
-                    .offset(x: x, y: y)
+                    .rotationEffect(.degrees(pose.tilt))
+                    .offset(x: room * tanh(pose.x / room), y: room * tanh(pose.y / room))
+            }
+            .onAppear { if active, fade == nil { fade = (Date(), 1, 1) } }
+            .onChange(of: active) { _, now in
+                let date = Date()
+                fade = (date, amount(at: date), now ? 1 : 0)
             }
         }
     }
 }
 
-/// The simulated chat under the wall: the latest one or two messages. The space is kept when
+/// The simulated chat under the wall: the newest message, on one line. The line is kept when
 /// nobody is talking, so the text below does not jump.
 struct RoomChatStrip: View {
     let messages: [RoomChatMessage]
@@ -92,8 +118,9 @@ struct RoomChatStrip: View {
     private var palette: Palette { Theme.nerve }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            ForEach(messages) { message in
+        // Stacked in place, so a new message fades in over the old one instead of pushing it up.
+        ZStack(alignment: .bottomLeading) {
+            ForEach(messages.suffix(1)) { message in
                 (Text(message.handle + "  ").font(Theme.label(11, bold: true)).foregroundColor(palette.pink)
                     + Text(message.text).font(Theme.body(13, relativeTo: .footnote)).foregroundColor(palette.soft))
                     .lineLimit(1)
@@ -101,44 +128,10 @@ struct RoomChatStrip: View {
                     .transition(.opacity)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 38, alignment: .bottomLeading)
+        .frame(maxWidth: .infinity, minHeight: 18, alignment: .bottomLeading)
         .animation(.easeOut(duration: 0.25), value: messages)
         // Reading this out would talk over the take, and the microphone would hear it.
         .accessibilityHidden(true)
-    }
-}
-
-/// The Room among the stakes on the Stage: what it is, and off, friendly or hostile.
-struct RoomStakeRow: View {
-    @Binding var mode: RoomMode
-
-    private var palette: Palette { Theme.nerve }
-
-    private var line: String {
-        let base = "Twelve fictional, AI-generated faces react to how you're speaking."
-        switch mode {
-        case .off: return base + " In a hostile room, some of them want you to fail."
-        case .friendly: return base
-        case .hostile: return base + " Some of them want you to fail."
-        }
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("The Room")
-                    .font(Theme.body(17, semibold: true))
-                    .foregroundStyle(palette.text)
-                Text(line)
-                    .font(Theme.body(14, relativeTo: .footnote))
-                    .foregroundStyle(palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            PillSwitch(options: RoomMode.allCases, title: { $0.title }, selection: $mode)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("The Room")
-        }
-        .padding(.vertical, 10)
     }
 }
 

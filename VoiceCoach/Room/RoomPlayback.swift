@@ -12,15 +12,18 @@ final class RoomTilePlayer {
     let id: Int
     let personID: String
     let player: AVQueuePlayer
+    /// How this seat moves on top of its clips (still, fidgety or restless), drawn when cast.
+    let motion: RoomMotion
 
     /// Seconds before the end of the current clip at which the next one is chosen.
     static let lead = 1.0
     /// Used when a clip's own length is not known yet.
     static let clipSeconds = 5.0
 
-    init(id: Int, personID: String, startOffset: Double) {
+    init(id: Int, personID: String, startOffset: Double, motion: RoomMotion) {
         self.id = id
         self.personID = personID
+        self.motion = motion
         let player = AVQueuePlayer()
         player.isMuted = true
         player.volume = 0
@@ -60,6 +63,11 @@ final class RoomTilePlayer {
     /// Picks playback up again after the app was away or the queue ran dry.
     func resumeIfNeeded() {
         if player.timeControlStatus == .paused, !player.items().isEmpty { player.play() }
+    }
+
+    /// Drops whatever is queued behind the clip now playing, so the next pick is made afresh.
+    func dropQueued() {
+        for item in player.items().dropFirst() { player.remove(item) }
     }
 
     func stop() {
@@ -102,6 +110,9 @@ final class RoomModel: ObservableObject {
     @Published private(set) var tiles: [RoomTilePlayer] = []
     /// The latest chat messages, oldest first. At most `chatLines`.
     @Published private(set) var messages: [RoomChatMessage] = []
+    /// True once the user's voice has been heard in the current take. Until then, and between
+    /// takes, the faces only play their waiting clips and the wall adds no sway of its own.
+    @Published private(set) var stirred = false
 
     /// How many chat messages stay on screen.
     static let chatLines = 2
@@ -137,10 +148,13 @@ final class RoomModel: ObservableObject {
         scripted = Set(script.map { Analyzer.tokens(of: $0) } ?? []).intersection(Analyzer.fillerWords)
         messages = []
         live = false
+        stirred = false
         var made12: [RoomTilePlayer] = []
-        for seat in made.seats {
+        let moods = RoomMotion.moods(seats: made.seats.count, using: &generator)
+        for (index, seat) in made.seats.enumerated() {
             let offset = Double.random(in: 0...(RoomTilePlayer.clipSeconds - RoomTilePlayer.lead - 0.5), using: &generator)
-            made12.append(RoomTilePlayer(id: seat.id, personID: seat.person.id, startOffset: offset))
+            let motion = RoomMotion(mood: moods[index], using: &generator)
+            made12.append(RoomTilePlayer(id: seat.id, personID: seat.person.id, startOffset: offset, motion: motion))
         }
         tiles = made12
         loop?.cancel()
@@ -162,7 +176,11 @@ final class RoomModel: ObservableObject {
         takeTime = 0
         lastUpdate = 0
         report = nil
+        stirred = false
         live = true
+        director?.resetTake()
+        // A busy clip queued while the room was waiting would play into the take; pick again.
+        for tile in tiles { tile.dropQueued() }
     }
 
     /// One reading of the recorder's live level, with the take's elapsed time.
@@ -170,6 +188,7 @@ final class RoomModel: ObservableObject {
         guard live else { return }
         takeTime = time
         signals.addLevel(level, at: time)
+        if !stirred, level >= RoomTuning.speakingLevel { stirred = true }
     }
 
     /// True about once a second: time to hand over the words heard so far with `update`.
@@ -199,6 +218,7 @@ final class RoomModel: ObservableObject {
     func takeEnded() {
         guard live else { return }
         live = false
+        stirred = false
         messages = []
         report = director?.report(heardWords: signals.heardWords)
     }
@@ -207,6 +227,7 @@ final class RoomModel: ObservableObject {
     /// nothing to report.
     func takeDropped() {
         live = false
+        stirred = false
         report = nil
         if !messages.isEmpty { messages = [] }
     }
@@ -216,6 +237,7 @@ final class RoomModel: ObservableObject {
         loop?.cancel()
         loop = nil
         live = false
+        stirred = false
         for tile in tiles { tile.stop() }
         tiles = []
         messages = []

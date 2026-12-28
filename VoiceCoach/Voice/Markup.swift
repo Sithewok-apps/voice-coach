@@ -17,6 +17,9 @@ struct MarkedTake: Equatable {
     }
 
     let pieces: [Piece]
+    /// When each piece happened in the take, in seconds from the start: a word's start, a pause's
+    /// start. Empty when the take has no usable word timing.
+    var times: [Double] = []
     let fillerCount: Int
     /// Separate stretches of rushed words.
     let rushedCount: Int
@@ -71,6 +74,7 @@ enum Markup {
         let isRushed = timed ? rushed(words, tokenCounts: tokenCounts) : [Bool](repeating: false, count: words.count)
 
         var pieces: [MarkedTake.Piece] = []
+        var times: [Double] = []
         var useful = 0
         var longer = 0
         var freezes = 0
@@ -78,6 +82,7 @@ enum Markup {
         for (index, word) in words.enumerated() {
             if isRushed[index], index == 0 || !isRushed[index - 1] { stretches += 1 }
             pieces.append(.word(text: word.text, filler: isFiller[index], rushed: isRushed[index]))
+            times.append(word.start)
             guard timed, index + 1 < words.count else { continue }
             let gap = words[index + 1].start - word.end
             guard gap >= shortestPause else { continue }
@@ -93,8 +98,9 @@ enum Markup {
                 longer += 1
             }
             pieces.append(.pause(seconds: gap, kind: kind))
+            times.append(word.end)
         }
-        return MarkedTake(pieces: pieces, fillerCount: fillers.count, rushedCount: stretches,
+        return MarkedTake(pieces: pieces, times: timed ? times : [], fillerCount: fillers.count, rushedCount: stretches,
                           usefulPauses: useful, longerPauses: longer, freezes: freezes, hasTiming: timed)
     }
 
