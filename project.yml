@@ -66,10 +66,28 @@ targets:
         NSCameraUsageDescription: "Mirror shows you the front camera while you record a take, so you can watch yourself speak, and Talking Portrait puts your eyes and mouth on the portrait of a famous speaker. Both work live on this iPhone only: nothing from the camera is recorded, saved or sent anywhere. Both are off unless you turn them on."
         NSMicrophoneUsageDescription: Stage Fright records you speaking for up to about a minute so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
         NSSpeechRecognitionUsageDescription: Stage Fright turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
+  # Core unit tests (design/test-plan-phase2.md, Stage 1). Hosted in the app so the tests can
+  # `@testable import VoiceCoach` and read its bundled files (room.json and the rest).
+  VoiceCoachTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: VoiceCoachTests
+    dependencies:
+      - target: VoiceCoach
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sithewok.voicecoach.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
 schemes:
   VoiceCoach:
     build:
       targets:
         VoiceCoach: all
+    test:
+      config: Debug
+      targets:
+        - VoiceCoachTests
     archive:
       config: Release

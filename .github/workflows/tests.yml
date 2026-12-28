@@ -1,0 +1,83 @@
+name: Tests
+
+# Stage 1 core tests (design/test-plan-phase2.md): the VoiceCoachTests unit tests in a simulator,
+# and the score-noise harness (the app's real scoring code on the Mac's `say` voice). No secrets.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/phase2-tests, wip/stage-fright]
+    paths-ignore: ["docs/**", "design/**"]
+
+jobs:
+  unit-tests:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          found = []
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              if "iOS" not in runtime: continue
+              version = tuple(int(x) for x in runtime.rsplit("iOS-", 1)[-1].split("-") if x.isdigit())
+              for d in devices:
+                  if d.get("isAvailable") and d["name"].startswith("iPhone"):
+                      found.append((version, d["name"], d["udid"]))
+          found.sort()
+          print(found[-1][2] if found else "")
+          print(found[-1][:2] if found else "none", file=sys.stderr)')
+          test -n "$UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+      - name: Run the unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project VoiceCoach.xcodeproj -scheme VoiceCoach \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO > test.log 2>&1 || STATUS=$?
+          grep -E "error:|\*\* TEST|Executed [0-9]+ test" test.log | grep -v "Expected failure" | sort -u | head -60 || true
+          exit ${STATUS:-0}
+      - name: Summary
+        if: always()
+        run: |
+          test -f test.log || exit 0
+          echo "Passed: $(grep -cE "^Test Case .* passed" test.log)"
+          echo "Failed: $(grep -cE "^Test Case .* failed" test.log)"
+          grep -E "^Test Case .* failed" test.log | sed -E "s/^Test Case '-\[VoiceCoachTests\.([^ ]+) ([^]]+)\]' failed.*/FAILED \1.\2/" | sort -u | head -40
+          echo "Known bugs recorded as expected failures:"
+          grep -oiE "expected failure: .*known bug [^:]+" test.log | sed -E 's/.*(known bug [^:]+)/  \1/' | sort -u | head -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-log
+          path: test.log
+          retention-days: 7
+
+  score-noise:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the test sounds and run the scoring harness
+        run: |
+          S=$(mktemp -d)
+          cd tools/score-noise
+          T="Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure."
+          say -o $S/speech.aiff "$T"; say -r 100 -o $S/slow.aiff "$T"; say -r 250 -o $S/fast.aiff "$T"; say -v "Good News" -o $S/sing.aiff "$T"
+          say -o $S/pauses.aiff "Four score and seven years ago. [[slnc 2500]] Our fathers brought forth on this continent a new nation. [[slnc 2500]] Conceived in liberty, and dedicated to the proposition [[slnc 2200]] that all men are created equal. Now we are engaged in a great civil war, testing whether that nation can long endure."
+          V=../../VoiceCoach/Voice
+          swiftc -O -o $S/run main.swift $V/{Analyzer,Envelope,PitchTracker,Scoring,Models,TakeShape,VoiceprintData,TakeWords,SoundCheck}.swift 2>&1 | grep -E "error:" | head -20 || true
+          test -x $S/run
+          $S/run $S | tee $GITHUB_WORKSPACE/score-noise.log
+      - name: Noise, music, hum, humming and singing must get no score
+        run: |
+          L=score-noise.log; bad=0
+          for name in "hiss" "fan hum" "humming, nothing recognised" "humming + 20 stray words" "music + 25 stray words" "singing the words"; do
+            line=$(grep -F "$name" $L | head -1)
+            if echo "$line" | grep -q "no score"; then echo "ok: $name"; else echo "NOT REJECTED: $name -> $line"; bad=1; fi
+          done
+          tail -1 $L
+          exit $bad
