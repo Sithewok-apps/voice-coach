@@ -9,7 +9,7 @@ on:
     paths-ignore: ["docs/**", "design/**"]
 
 jobs:
-  unit-tests:
+  tests:
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -48,20 +48,17 @@ jobs:
           echo "Failed: $(grep -cE "^Test Case .* failed" test.log)"
           grep -E "^Test Case .* failed" test.log | sed -E "s/^Test Case '-\[VoiceCoachTests\.([^ ]+) ([^]]+)\]' failed.*/FAILED \1.\2/" | sort -u | head -40
           echo "Known bugs recorded as expected failures:"
-          grep -oiE "expected failure: .*known bug [^:]+" test.log | sed -E 's/.*(known bug [^:]+)/  \1/' | sort -u | head -20
+          grep -oE "Reason: \(known bug [^)]*" test.log | sed -E 's/^Reason: \(/  /' | sort -u | head -20
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: unit-test-log
           path: test.log
           retention-days: 7
-
-  score-noise:
-    runs-on: macos-26
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
+      # The scoring harness runs in the same job: macOS runners are scarce, and a second job
+      # can wait in the queue until GitHub gives up on it.
       - name: Make the test sounds and run the scoring harness
+        if: ${{ !cancelled() }}
         run: |
           S=$(mktemp -d)
           cd tools/score-noise
@@ -73,6 +70,7 @@ jobs:
           test -x $S/run
           $S/run $S | tee $GITHUB_WORKSPACE/score-noise.log
       - name: Noise, music, hum, humming and singing must get no score
+        if: ${{ !cancelled() && hashFiles('score-noise.log') != '' }}
         run: |
           L=score-noise.log; bad=0
           for name in "hiss" "fan hum" "humming, nothing recognised" "humming + 20 stray words" "music + 25 stray words" "singing the words"; do

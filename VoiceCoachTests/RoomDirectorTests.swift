@@ -173,7 +173,7 @@ final class RoomDirectorTests: XCTestCase {
     /// VERIFIED.md B1: Hostilia has no "bored" clip in room.json, so Bored Hostilia can never be earned.
     func testHostiliaHasABoredClip() throws {
         let hostilia = try XCTUnwrap(cast.first { $0.id == AchievementRules.hostilia })
-        XCTExpectFailure("known bug B1: Bored Hostilia can never be earned (no bored clip)") {
+        XCTExpectFailure("known bug B1: Bored Hostilia can never be earned, she has no bored clip") {
             XCTAssertTrue(hostilia.has(RoomPerson.bored))
         }
     }
