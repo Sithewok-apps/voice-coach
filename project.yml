@@ -30,7 +30,15 @@ targets:
           - "Content/*.md"
           - "RoomClips"
           - "RoomClips/**"
+          - "TestFixtures"
+          - "TestFixtures/**"
       - path: VoiceCoach/RoomClips
+        type: folder
+        buildPhase: resources
+      # Debug-only test fixtures (Stage 2 launch switches: the fake microphone's voices, their
+      # words, and solid-colour Room placeholder clips), made by scripts/make_test_fixtures.py.
+      # Bundled as the folder "TestFixtures"; left out of Release builds (below).
+      - path: VoiceCoach/TestFixtures
         type: folder
         buildPhase: resources
     settings:
@@ -43,6 +51,10 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         # Apple's on-device model (7f) is iOS 26+; weak-linked so the app still opens on iOS 17-25.
         OTHER_LDFLAGS: "$(inherited) -weak_framework FoundationModels"
+      configs:
+        Release:
+          # The App Store build carries no test fixtures (Chassis/TestHooks.swift is DEBUG-only too).
+          EXCLUDED_SOURCE_FILE_NAMES: "TestFixtures"
     info:
       path: VoiceCoach/Info.plist
       properties:

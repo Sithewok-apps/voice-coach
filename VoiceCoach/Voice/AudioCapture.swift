@@ -34,6 +34,13 @@ final class AudioCapture: @unchecked Sendable {
     /// `haptics` lets the phone tap while recording (for curveball cards); it is off otherwise,
     /// as the system has it by default, so nothing can buzz into an ordinary take.
     func start(maxSeconds: Double, request: SFSpeechAudioBufferRecognitionRequest?, haptics: Bool = false) throws {
+        #if DEBUG
+        if let name = TestHooks.options.fakeMic {
+            guard let source = FakeMicSource.load(name, loops: TestHooks.options.fakeMicLoop) else { throw CaptureError.noInput }
+            startFake(source, maxSeconds: maxSeconds, request: request)
+            return
+        }
+        #endif
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.record, mode: .measurement)
         try? session.setAllowHapticsAndSystemSoundsDuringRecording(haptics)
@@ -72,6 +79,10 @@ final class AudioCapture: @unchecked Sendable {
     /// Stops recording and returns what was captured. Safe to call more than once.
     @discardableResult
     func stop() -> (samples: [Float], sampleRate: Double) {
+        #if DEBUG
+        fakeTimer?.cancel()
+        fakeTimer = nil
+        #endif
         if let configurationObserver {
             NotificationCenter.default.removeObserver(configurationObserver)
             self.configurationObserver = nil
@@ -96,6 +107,46 @@ final class AudioCapture: @unchecked Sendable {
         defer { lock.unlock() }
         return level
     }
+
+    #if DEBUG
+    private var fakeTimer: DispatchSourceTimer?
+
+    /// `-fakeMic`: plays `source` in real time through the same steps as the microphone's buffers
+    /// (the recogniser's request and `consume`), with no audio session and no permission prompt.
+    private func startFake(_ source: FakeMicSource, maxSeconds: Double, request: SFSpeechAudioBufferRecognitionRequest?) {
+        let rate = source.sampleRate
+        lock.lock()
+        samples.removeAll()
+        sampleRate = rate
+        limit = Int(rate * (maxSeconds + 1))
+        samples.reserveCapacity(limit)
+        level = 0
+        lock.unlock()
+        guard let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1) else { return }
+        let started = DispatchTime.now().uptimeNanoseconds
+        // Frames handed over so far. Only touched on the timer's own serial queue.
+        final class Fed: @unchecked Sendable { var frames = 0 }
+        let fed = Fed()
+        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "VoiceCoach.fakeMic"))
+        timer.schedule(deadline: .now(), repeating: .milliseconds(20))
+        timer.setEventHandler { [weak self] in
+            guard let self else { return }
+            let due = Int(Double(DispatchTime.now().uptimeNanoseconds - started) / 1e9 * rate)
+            while fed.frames < due {
+                let count = min(4096, due - fed.frames)
+                guard let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count)),
+                      let out = buffer.floatChannelData?[0] else { return }
+                buffer.frameLength = AVAudioFrameCount(count)
+                for offset in 0..<count { out[offset] = source.sample(at: fed.frames + offset) }
+                request?.append(buffer)
+                self.consume(buffer)
+                fed.frames += count
+            }
+        }
+        fakeTimer = timer
+        timer.resume()
+    }
+    #endif
 
     /// Runs on the audio thread: copies the first channel and measures its loudness.
     private func consume(_ buffer: AVAudioPCMBuffer) {

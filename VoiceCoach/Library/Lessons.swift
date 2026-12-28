@@ -105,7 +105,7 @@ final class LessonMarks: ObservableObject {
     private let key: String
     private let defaults: UserDefaults
 
-    init(key: String = "lessonsRead", defaults: UserDefaults = .standard) {
+    init(key: String = "lessonsRead", defaults: UserDefaults = AppFolders.defaults) {
         self.key = key
         self.defaults = defaults
         read = Set(defaults.stringArray(forKey: key) ?? [])

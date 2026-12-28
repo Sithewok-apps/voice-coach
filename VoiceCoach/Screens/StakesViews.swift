@@ -27,14 +27,14 @@ struct AudienceBar: View {
     private var oneTake: Binding<Bool> {
         Binding(get: { stakes.oneTake }, set: {
             stakes.oneTake = $0
-            UserDefaults.standard.set($0, forKey: Stakes.Key.oneTake)
+            AppFolders.defaults.set($0, forKey: Stakes.Key.oneTake)
         })
     }
 
     private var curveballs: Binding<Bool> {
         Binding(get: { stakes.curveballs }, set: {
             stakes.curveballs = $0
-            UserDefaults.standard.set($0, forKey: Stakes.Key.curveballs)
+            AppFolders.defaults.set($0, forKey: Stakes.Key.curveballs)
         })
     }
 
@@ -51,6 +51,7 @@ struct AudienceBar: View {
                     chip("Audience", stakes.audience.title)
                 }
                 .accessibilityLabel("Audience: \(stakes.audience.title)")
+                .testID("audience.menu")
                 Menu {
                     Toggle("One Take: a 3-2-1, then no cancel or retake", isOn: oneTake)
                     Toggle(stakes.room == .off ? "Curveballs: cards interrupt you mid-take" : "Curveballs: off while a room is watching", isOn: curveballs)

@@ -397,6 +397,7 @@ struct RecordPanel: View {
         .disabled(isWorking || countdownLeft != nil || spent)
         .opacity(spent ? 0.35 : 1)
         .accessibilityLabel(recorder.phase == .recording ? "Stop recording" : "Start recording")
+        .testID(recorder.phase == .recording ? "record.stop" : "record.start")
     }
 
     /// Starts a take: the countdown first when one is asked for, then the recorder.

@@ -38,7 +38,7 @@ final class TrophyStore: ObservableObject {
     private let defaults: UserDefaults
     private let key: String
 
-    init(defaults: UserDefaults = .standard, key: String = "trophies") {
+    init(defaults: UserDefaults = AppFolders.defaults, key: String = "trophies") {
         self.defaults = defaults
         self.key = key
         if let data = defaults.data(forKey: key), let saved = try? JSONDecoder().decode(State.self, from: data) {

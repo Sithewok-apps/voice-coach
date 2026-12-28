@@ -68,7 +68,7 @@ struct Stakes: Equatable, Sendable {
     }
 
     /// The stakes a take of `piece` starts with: the saved options and the audience that suits it.
-    static func starting(for piece: Piece?, surprise: Bool = false, _ defaults: UserDefaults = .standard) -> Stakes {
+    static func starting(for piece: Piece?, surprise: Bool = false, _ defaults: UserDefaults = AppFolders.defaults) -> Stakes {
         var out = Stakes(
             oneTake: defaults.bool(forKey: Key.oneTake),
             surprise: surprise,
@@ -125,7 +125,7 @@ enum Audience: String, CaseIterable, Identifiable, Sendable {
 
     /// A speech with a portrait always opens on its portrait. Anything else opens on the last
     /// audience picked, when it can be used here.
-    static func starting(for piece: Piece?, _ defaults: UserDefaults = .standard) -> Audience {
+    static func starting(for piece: Piece?, _ defaults: UserDefaults = AppFolders.defaults) -> Audience {
         if Audience.portrait.isOffered(for: piece) { return .portrait }
         let last = saved(defaults)
         return last.isOffered(for: piece) ? last : .none
@@ -133,7 +133,7 @@ enum Audience: String, CaseIterable, Identifiable, Sendable {
 
     /// Remembers `audience` as the last choice, except on a speech with a portrait: there the
     /// pick is for that take only.
-    static func remember(_ audience: Audience, for piece: Piece?, _ defaults: UserDefaults = .standard) {
+    static func remember(_ audience: Audience, for piece: Piece?, _ defaults: UserDefaults = AppFolders.defaults) {
         guard !Audience.portrait.isOffered(for: piece), audience != .portrait else { return }
         defaults.set(audience.rawValue, forKey: Stakes.Key.audience)
     }

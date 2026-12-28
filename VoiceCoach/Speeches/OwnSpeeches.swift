@@ -45,7 +45,7 @@ final class OwnSpeechStore: ObservableObject {
     private let fileURL: URL?
 
     init(filename: String = "own-speeches.json") {
-        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        let folder = AppFolders.support
         fileURL = folder?.appendingPathComponent(filename)
         load()
     }

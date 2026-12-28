@@ -192,6 +192,7 @@ struct CheckFlowView: View {
                 Text(problem ?? "")
             }
         }
+        .testID("screen.check", container: true)
     }
 
     /// How the record panel is set up for the stakes in play.

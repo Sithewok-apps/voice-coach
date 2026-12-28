@@ -82,6 +82,7 @@ struct StageView: View {
         .fullScreenCover(item: $launch) { launch in
             CheckFlowView(piece: launch.piece, surprise: launch.surprise)
         }
+        .testID("screen.stage", container: true)
     }
 
     /// "Turn butterflies into confidence.", centred, the last word in the accent gradient.

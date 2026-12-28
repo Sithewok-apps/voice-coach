@@ -14,6 +14,13 @@ struct VoiceCoachApp: App {
     @StateObject private var trophies = TrophyStore()
     #endif
 
+    #if DEBUG
+    init() {
+        // Launch switches for tests (Chassis/TestHooks.swift): runs before any store reads its file.
+        TestHooks.prepareAtLaunch()
+    }
+    #endif
+
     var body: some Scene {
         WindowGroup {
             #if DEBUG
@@ -34,5 +41,6 @@ struct VoiceCoachApp: App {
                 .environmentObject(router)
                 .environmentObject(lessonMarks)
                 .tint(Theme.accent)
+                .testHooks()
     }
 }

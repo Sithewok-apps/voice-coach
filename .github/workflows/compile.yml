@@ -20,6 +20,19 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
+      # The App Store configuration must build too, and the test switches (Chassis/TestHooks.swift,
+      # DEBUG only) and test fixtures must not be in it.
+      - name: Build Release for the simulator, without the test switches
+        run: |
+          set -o pipefail
+          xcodebuild -project VoiceCoach.xcodeproj -scheme VoiceCoach -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath rel \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          APP=rel/Build/Products/Release-iphonesimulator/VoiceCoach.app
+          test -x "$APP/VoiceCoach"
+          if [ -e "$APP/TestFixtures" ]; then echo "Release build carries TestFixtures"; exit 1; fi
+          if strings "$APP/VoiceCoach" | grep -qE -- "-fakeMic|-seedHistory|VoiceCoachUITest"; then echo "Release build carries test switches"; exit 1; fi
+          echo "Release build is clean of test switches and fixtures"
       - name: Show errors
         if: failure()
         run: grep -E "error:" build.log | sort -u | head -80
