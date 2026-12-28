@@ -31,3 +31,5 @@ Achievements in item 4 are in-app for now (no Game Center yet). Cards and achiev
    - **7g. Calm-down warm-up:** 60-second breathing and voice warm-up before a take.
 
 **To do when the Mac is back on (owner, 2026-12-17):** the owner says the Hall of Shame cards are still in the old format (likely in the app build). Ask the Mac session to check every card screen uses the new design (neon "STAGE 🦋 FRIGHT" footer, voice print in a coloured ring — as in the exported ad cards). Also still waiting on its item-by-item status of build 36 and on saving build 36 to GitHub.
+
+**Code review planned (owner, 2026-12-28):** once the Mac session has saved build 36 to GitHub (`wip/stage-fright`), the cloud session runs an independent team review of the app code: bugs, does everything work as intended, weak spots. Plan: split by area (recording + scoring, The Room + villains, Library/own speech/usefulness pack, cards/achievements/storage), each reviewer reports findings with how to reproduce; a second pass checks each finding before it is reported; compile check via the "Compile check" GitHub workflow. Fixes go back to the Mac session; owner sees the findings first.
