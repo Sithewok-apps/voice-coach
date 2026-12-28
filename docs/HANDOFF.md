@@ -311,3 +311,8 @@ Owner (screenshot of the home screen): "a lot of dead space on those cards", "th
 - Rename the bottom tab "Prints" to "Gallery" (owner picked it over Achievements/Trophies/Wins/Progress; "Achievements" too wide for the bar).
 - Gallery page gets a Prints | Trophies switch at the top (same style as the card Tall | Wide switch). Prints = today's Prints page (headline, Before and after, print grid). Trophies = Rogues' Gallery, Hall of Shame, achievements, later Won Over cards. Remove the trophy icon from the Prints header.
 - Check other places that say "Prints" for the tab (onboarding, tips, App Store text) when doing it. Owner sees a simulator preview before it ships.
+
+## Ad (2026-12-11)
+- Owner likes ad v5 ("pretty damn good… funny"). File: Backblaze `stage-fright-room/ad/stage-fright-ad-v5.mp4` (81 s, 1080x1920). Build: `design/ad/build_ad_v5.py`; script notes `design/ad/script.md`.
+- Inputs: Malachi narration lines in `stage-fright-room/ad/`, owner's Darwin portrait recording (lips smoothed), Mac session's neon launch clip and new card PNGs (Hostilia, Clown, Chihuahua; Outlaw and Know-It-All also exported), neon sound = Freesound #351430 (CC0).
+- Before anything public: the ad shows features not shipped yet (own speech, scores-on-top results, cards) — they must be in the app first. Possible next step: a 30-second cut.

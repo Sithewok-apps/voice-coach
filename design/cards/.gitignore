@@ -1,3 +1,4 @@
 # Card mock-up images use Room faces; keep them out of the public repo
 *.png
 *.mp4
+*.mp3
