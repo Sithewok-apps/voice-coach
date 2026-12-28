@@ -53,3 +53,11 @@ None in the app. The one failure on the way was in my own test code: the seeded 
 - **Microphone change mid-take** (headphones) and **going to the background**: no switch for these yet.
 - **The espeak voice is not a human voice.** Its Expression scores are low (40 to 45) because it is flat. The pinned totals are for checking that nothing changes, not for judging the scoring.
 - **Scores pinned on one runner image.** A new Xcode or simulator could shift them a little (for example the AAC decoder). If one moves, check why before changing the number.
+
+## Independent review (read-only, after the green runs)
+Release/App Store build: clean. No switch can be reached in Release, and Debug builds with no switch behave as before.
+Three small Debug-only issues, each needing a typo'd or unusual test switch, left for the Mac session:
+1. TestHooks.swift ~142/265: `-interruptAt inf` or a huge number crashes (UInt64 overflow). Add an upper bound.
+2. TestHooks.swift ~283: `-villains hostilia,hostilia` keeps duplicates. De-duplicate.
+3. SpeechSession.swift `begunAt`/`cannedSoFar`: an unlocked read and write with `-fakeTranscript`. Harmless, but Thread Sanitizer may flag it.
+Not checked: whether the `-uiTest` settings suite reaches sheets and full-screen covers (matters for Stage 3).
