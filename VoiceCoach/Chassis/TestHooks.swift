@@ -222,6 +222,8 @@ enum TestHooks {
         }
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
+        // Sorted keys, so the same name gives the same bytes every time.
+        encoder.outputFormatting = .sortedKeys
         return try? encoder.encode(entries)
     }
 

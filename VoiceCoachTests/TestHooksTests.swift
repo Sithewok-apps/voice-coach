@@ -125,6 +125,10 @@ final class FakeTakeTests: XCTestCase {
 
     // MARK: Deterministic score
 
+    /// The totals the three fake takes got on GitHub's macOS 26 runner (run 52387778054). If a new
+    /// Xcode or simulator moves one, look at why before changing the number here.
+    static let expectedTotals = ["speech-clear": 79, "speech-ums": 56, "speech-pauses": 86]
+
     /// The fake voice plus its fixed words always give the same Voice Score, through the app's
     /// own scoring (`Analyzer.scoreInBackground`, sound classifier included).
     func testFakeTakesAlwaysGetTheSameScore() async throws {
@@ -140,10 +144,13 @@ final class FakeTakeTests: XCTestCase {
                 continue
             }
             results[name] = analysis
+            XCTAssertEqual(analysis.total, Self.expectedTotals[name], "\(name): \(describe(first))")
         }
         if let clear = results["speech-clear"], let ums = results["speech-ums"] {
             XCTAssertEqual(ums.measures.fillerCount, 10)
             XCTAssertLessThan(ums.scores[.fillers] ?? 100, clear.scores[.fillers] ?? 0, "ums cost Fillers points")
+            XCTAssertEqual(clear.scores[.fillers], 100)
+            XCTAssertEqual(ums.scores[.fillers], 0)
         }
         if let pauses = results["speech-pauses"] {
             XCTAssertGreaterThanOrEqual(pauses.measures.longestPause, 2.0, "the two long pauses are measured")
