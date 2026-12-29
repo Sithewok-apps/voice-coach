@@ -20,6 +20,25 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
+      # The App Store configuration must build too, and the test switches (Chassis/TestHooks.swift,
+      # DEBUG only) and test fixtures must not be in it.
+      - name: Build Release for the simulator, without the test switches
+        run: |
+          set -o pipefail
+          xcodebuild -project VoiceCoach.xcodeproj -scheme VoiceCoach -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath rel \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee -a build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          # Long marker strings from TestHooks.swift (short Swift strings are not stored as text).
+          # The Debug build above must have them, which shows the check can see them at all.
+          MARK="VoiceCoachUITest|placeholder-ordinary|needs -uiTest; ignored"
+          has() { ( set +o pipefail; for f in "$1/VoiceCoach" "$1"/*.dylib; do if [ -f "$f" ]; then strings -a "$f"; fi; done | grep -cE "$MARK" | grep -qv "^0$" ); }
+          DEBUG_APP=$(ls -d ~/Library/Developer/Xcode/DerivedData/VoiceCoach-*/Build/Products/Debug-iphonesimulator/VoiceCoach.app | head -1)
+          has "$DEBUG_APP" && test -d "$DEBUG_APP/TestFixtures" || { echo "Debug build lacks the test switches or fixtures: the check below proves nothing"; exit 1; }
+          APP=rel/Build/Products/Release-iphonesimulator/VoiceCoach.app
+          test -x "$APP/VoiceCoach"
+          if [ -e "$APP/TestFixtures" ]; then echo "Release build carries TestFixtures"; exit 1; fi
+          if has "$APP"; then echo "Release build carries test switches"; exit 1; fi
+          echo "Release build is clean of test switches and fixtures (the Debug build has both)"
       - name: Show errors
         if: failure()
         run: grep -E "error:" build.log | sort -u | head -80

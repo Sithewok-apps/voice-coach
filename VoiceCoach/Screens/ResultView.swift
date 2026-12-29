@@ -132,6 +132,7 @@ struct ResultView: View {
         .sheet(isPresented: $showShare) {
             SharePrintView(total: analysis.total, voiceType: voiceType, voiceprint: analysis.voiceprint)
         }
+        .testID("screen.result", container: true)
     }
 
     /// A light tap when the print of a fresh take is complete; the type name fades in with it.

@@ -114,7 +114,12 @@ enum RoomLibrary {
 
     /// Where a clip is in the bundle. Nil when the file is not there.
     static func clipURL(person: String, reaction: String) -> URL? {
-        Bundle.main.url(forResource: "\(person)-\(reaction)", withExtension: "mp4", subdirectory: folder)
+        let real = Bundle.main.url(forResource: "\(person)-\(reaction)", withExtension: "mp4", subdirectory: folder)
+        #if DEBUG
+        // `-uiTest` / `-placeholderRoom` with no clips in the build (as on GitHub): solid colours.
+        if real == nil { return TestHooks.placeholderClip(person: person) }
+        #endif
+        return real
     }
 
     /// The clip to play for a reaction: the one asked for, or the person's idle if it is missing.

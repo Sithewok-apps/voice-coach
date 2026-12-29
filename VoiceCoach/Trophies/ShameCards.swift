@@ -307,16 +307,16 @@ extension ShameCards {
             if let set = villain.setOffBy, !set.isEmpty { return set }
             return people.first { $0.id == villain.id }.map { $0.triggers.map(\.rawValue) } ?? []
         }()
-        let slip = problems.lazy.compactMap { slip(for: $0, measures: measures) }.first ?? .fillers
+        let chosenSlip = problems.lazy.compactMap { Self.slip(for: $0, measures: measures) }.first ?? .fillers
 
         let line = VillainVoices.wonOver(villain: villain.id)
         let fill = { (text: String) in fillIn(text, measures: measures) }
         let rare = room.villains.count >= 5 || entry.total >= 90
         return ShameCard(
             id: UUID(), serial: serial, date: entry.date, entryID: entry.id,
-            villainID: villain.id, villainName: villain.name, slip: slip,
+            villainID: villain.id, villainName: villain.name, slip: chosenSlip,
             stamp: "WON\nOVER", verdict: fill(line.verdict), verdictTwist: fill(line.twist), subline: fill(line.sub),
-            stats: stats(for: slip, entry: entry, measures: measures),
+            stats: stats(for: chosenSlip, entry: entry, measures: measures),
             color: VillainVoices.wonOverGold, rare: rare, pieceID: entry.piece, total: entry.total,
             wonOver: true
         )

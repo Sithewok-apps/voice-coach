@@ -40,6 +40,7 @@ struct TrophiesView: View {
                 achievements(in: group)
             }
         }
+        .testID("screen.trophies", container: true)
     }
 
     private var albumLink: some View {

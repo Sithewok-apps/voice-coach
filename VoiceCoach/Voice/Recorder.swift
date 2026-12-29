@@ -101,6 +101,10 @@ final class Recorder: ObservableObject {
         transcriptNote = made.note
         startedAt = Date()
         phase = .recording
+        #if DEBUG
+        // `-interruptAt <s>`: the system's "interrupted" notice, as a phone call would send it.
+        TestHooks.armInterruption { [weak self] in self?.run == thisRun && self?.isBusy == true }
+        #endif
 
         Task { [weak self] in
             while true {

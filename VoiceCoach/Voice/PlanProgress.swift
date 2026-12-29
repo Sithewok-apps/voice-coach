@@ -11,7 +11,7 @@ final class PlanProgress: ObservableObject {
     private let defaults: UserDefaults
     private let calendar: Calendar
 
-    init(defaults: UserDefaults = .standard, calendar: Calendar = .autoupdatingCurrent) {
+    init(defaults: UserDefaults = AppFolders.defaults, calendar: Calendar = .autoupdatingCurrent) {
         self.defaults = defaults
         self.calendar = calendar
         doneDrills = Set(defaults.stringArray(forKey: "plan.doneDrills") ?? [])

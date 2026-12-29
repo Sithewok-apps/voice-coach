@@ -76,7 +76,7 @@ final class HistoryStore: ObservableObject {
     private let fileURL: URL?
 
     init(filename: String = "history.json") {
-        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+        let folder = AppFolders.support
         fileURL = folder?.appendingPathComponent(filename)
         load()
     }

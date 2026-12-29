@@ -46,6 +46,7 @@ struct LibraryView: View {
             // The header below stands in for the system title bar.
             .toolbar(.hidden, for: .navigationBar)
         }
+        .testID("screen.library", container: true)
     }
 
     /// The collections in the order the Library shows them: Great Speeches first, the rest as

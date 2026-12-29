@@ -39,6 +39,7 @@ struct RoomWall: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("The Room: twelve fictional, AI-generated faces reacting to how you are speaking.")
+        .testID("room.wall")
     }
 
     @ViewBuilder

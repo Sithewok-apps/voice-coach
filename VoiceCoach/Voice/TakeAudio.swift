@@ -13,7 +13,7 @@ enum TakeAudio {
     static let folderName = "Recordings"
 
     static var folder: URL? {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+        AppFolders.support?
             .appendingPathComponent(folderName, isDirectory: true)
     }
 

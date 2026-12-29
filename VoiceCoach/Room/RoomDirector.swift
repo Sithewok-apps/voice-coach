@@ -119,8 +119,14 @@ struct RoomDirector {
         var chosen: [RoomPerson] = []
 
         if mode == .hostile {
-            let villains = withoutAlternates(people.filter { $0.isVillain }.shuffled(using: &generator))
-            let wanted = villainCount(using: &generator)
+            let shuffled = withoutAlternates(people.filter { $0.isVillain }.shuffled(using: &generator))
+            let drawn = villainCount(using: &generator)
+            #if DEBUG
+            // `-villains <n | id,id>`: a fixed number of villains, or exactly the ones named.
+            let (villains, wanted) = TestHooks.villains(shuffled: shuffled, drawn: drawn, people: people)
+            #else
+            let (villains, wanted) = (shuffled, drawn)
+            #endif
             chosen.append(contentsOf: villains.prefix(wanted))
         }
 

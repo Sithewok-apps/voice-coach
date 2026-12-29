@@ -125,7 +125,8 @@ final class RoomModel: ObservableObject {
     private var director: RoomDirector?
     private var signals = RoomSignals()
     private var chat = RoomChat(mode: .off)
-    private var generator = SystemRandomNumberGenerator()
+    /// Repeatable with `-roomSeed` in DEBUG builds; the system generator otherwise.
+    private var generator = RoomRandom()
     private var loop: Task<Void, Never>?
     /// True between the start and the end of the take.
     private var live = false
