@@ -18,6 +18,7 @@ struct QuestionView: View {
     @State private var feedbackTask: Task<Void, Never>?
     /// Why there are no words for the answer (speech recognition off), when that is the case.
     @State private var transcriptNote: String?
+    @State private var cutShort = false
 
     private var palette: Palette { Theme.nerve }
 
@@ -101,6 +102,7 @@ struct QuestionView: View {
         let text = spoken.map(\.text).joined(separator: " ")
         feedbackTask?.cancel()
         feedback = nil
+        cutShort = recording.endedEarly
         transcriptNote = recording.words == nil ? recording.transcriptNote : nil
         answer = Answer(seconds: recording.duration, words: tokens.count, ums: Analyzer.countFillers(tokens), longestPause: longest, text: text)
         answering = false
@@ -121,6 +123,11 @@ struct QuestionView: View {
                 stat("Time", LabelText.clock(answer.seconds))
                 stat("Ums", String(answer.ums))
                 stat("Longest pause", String(format: "%.1f s", answer.longestPause))
+            }
+            if cutShort {
+                Text("Something interrupted your answer, so this covers what was recorded up to then.")
+                    .font(Theme.body(14)).foregroundStyle(palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if answer.words == 0 {
                 Text(transcriptNote ?? "No words were heard, so there's no feedback this time.")

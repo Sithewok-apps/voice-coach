@@ -211,16 +211,16 @@ final class FakeTakeTests: XCTestCase {
         TestHooks.options = LaunchOptions(arguments: ["-fakeMic", "speech-clear", "-fakeTranscript", "speech-clear", "-interruptAt", "1.5"])
         let recorder = Recorder()
         var delivered = false
-        recorder.onFinish = { _ in delivered = true }
+        var endedEarly = false
+        recorder.onFinish = { delivered = true; endedEarly = $0.endedEarly }
         let notices = try await countingInterruptions {
             await recorder.start(maxSeconds: 10)
             try await Task.sleep(nanoseconds: 2_500_000_000)
         }
         XCTAssertEqual(notices, 1, "-interruptAt sends one notice")
         XCTAssertNotEqual(recorder.phase, .recording, "the recorder heard the interruption")
-        XCTExpectFailure("known bug A3: an interruption mid-take throws the whole take away") {
-            XCTAssertTrue(delivered, "the take recorded before the call is kept")
-        }
+        XCTAssertTrue(delivered, "the take recorded before the call is kept")
+        XCTAssertTrue(endedEarly, "and marked as cut short")
         recorder.cancel()
     }
 
@@ -239,9 +239,7 @@ final class FakeTakeTests: XCTestCase {
             await recorder.stop()
         }
         XCTAssertEqual(notices, 1, "the notice came while the take was finishing")
-        XCTExpectFailure("known bug A3b: an interruption after Stop discards a finished take") {
-            XCTAssertTrue(delivered, "a take stopped before the interruption is kept")
-        }
+        XCTAssertTrue(delivered, "a take stopped before the interruption is kept")
         recorder.cancel()
     }
 }

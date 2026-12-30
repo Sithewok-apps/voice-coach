@@ -216,6 +216,8 @@ struct PrepCountdownPage: View {
 @MainActor
 struct OneTakeEndedPage: View {
     let reason: String
+    /// Plays the recording that got no score. Nil when there is none.
+    var onHear: (() -> Void)? = nil
     /// Nil hides "Record again".
     let onAgain: (() -> Void)?
     let onClose: () -> Void
@@ -239,6 +241,10 @@ struct OneTakeEndedPage: View {
                         .font(Theme.body(15, relativeTo: .callout))
                         .lineSpacing(3)
                         .foregroundStyle(palette.muted)
+                }
+                if let onHear {
+                    Button("Hear the recording", action: onHear)
+                        .buttonStyle(.voiceQuiet)
                 }
                 if let onAgain {
                     Button("Record again", action: onAgain)

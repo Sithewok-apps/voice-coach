@@ -180,9 +180,7 @@ final class AchievementTests: XCTestCase {
     func testBarkingChihuahuaDoesNotEarnSilenceTheChihuahua() {
         for clip in ["bark", "stare"] {
             let take = Make.entry(villains: [Make.villain(AchievementRules.chihuahua, clips: [clip], reacted: true, setOffBy: ["fillers"])])
-            XCTExpectFailure("known bug C4: Silence the Chihuahua unlocks while he \(clip)s") {
-                XCTAssertFalse(earned(take).contains(.silenceChihuahua), "dog played \(clip)")
-            }
+            XCTAssertFalse(earned(take).contains(.silenceChihuahua), "dog played \(clip)")
         }
     }
 
@@ -259,9 +257,7 @@ final class TrophyAchievementTests: XCTestCase {
         XCTAssertEqual(store.state.cards.count, 1)
         XCTAssertNotNil(store.record(entry: shamed(by: "villain-12", piece: "dream"), earlier: [], finished: true).card)
         let awards = store.record(entry: wonOver(by: "villain-10", piece: "gettysburg"), earlier: [], finished: true)
-        XCTExpectFailure("known bug C6: Redemption Arc forgets older cards after the first new card") {
-            XCTAssertTrue(awards.achievements.contains(.redemptionArc))
-        }
+        XCTAssertTrue(awards.achievements.contains(.redemptionArc))
     }
 
     func testAnAchievementIsAnnouncedOnlyTheFirstTime() {

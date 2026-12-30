@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// What one take added to the collection, for the moment on the result.
@@ -31,21 +32,42 @@ final class TrophyStore: ObservableObject {
         var wonOver: [ShameCard]? = nil
         var nextWonOverSerial: Int? = nil
 
+        /// Something saved couldn't be read by this build. Not saved itself.
+        var lostSomething = false
+
         var wonOverCards: [ShameCard] { wonOver ?? [] }
     }
 
     @Published private(set) var state: State
+    /// What was saved, when some of it couldn't be read (a newer build's card, say). Set aside
+    /// before the next save writes over it.
+    private var unreadable: Data?
+    /// Nothing could be read because the phone has not been unlocked since it restarted.
+    private var waiting = false
+    private var cancellables = Set<AnyCancellable>()
     private let defaults: UserDefaults
     private let key: String
 
     init(defaults: UserDefaults = AppFolders.defaults, key: String = "trophies") {
         self.defaults = defaults
         self.key = key
-        if let data = defaults.data(forKey: key), let saved = try? JSONDecoder().decode(State.self, from: data) {
-            state = saved
-        } else {
-            state = State()
-        }
+        state = State()
+        load()
+        waiting = defaults.data(forKey: key) == nil && !SavedData.isReadable
+        SavedData.mayBeReadable
+            .sink { [weak self] in
+                guard let self, self.waiting, SavedData.isReadable else { return }
+                self.waiting = false
+                self.load()
+            }
+            .store(in: &cancellables)
+    }
+
+    private func load() {
+        let data = defaults.data(forKey: key)
+        let saved = data.flatMap { try? JSONDecoder().decode(State.self, from: $0) }
+        state = saved ?? State()
+        if let data, saved?.lostSomething ?? true { unreadable = data }
     }
 
     func isEarned(_ achievement: Achievement) -> Bool { state.earned[achievement.rawValue] != nil }
@@ -81,9 +103,9 @@ final class TrophyStore: ObservableObject {
         if !rogueIDs.isEmpty, rogueIDs.isSubset(of: Set(next.cracked.keys)) { won.insert(.roguesGallery) }
         let faces = Set(Self.everyone.map(\.id))
         if !faces.isEmpty, faces.isSubset(of: next.seen) { won.insert(.fullHouse) }
+        let shamed = next.shamedOn ?? Set(next.cards.compactMap { card in card.pieceID.map { $0 + "|" + card.villainID } })
         if let piece = entry.piece {
             let crackedHere = (room?.villains ?? []).filter { $0.cracked(beaten: beatenClip[$0.id] ?? nil) }.map(\.id)
-            let shamed = next.shamedOn ?? Set(next.cards.compactMap { card in card.pieceID.map { $0 + "|" + card.villainID } })
             if crackedHere.contains(where: { shamed.contains(piece + "|" + $0) }) {
                 won.insert(.redemptionArc)
             }
@@ -91,7 +113,7 @@ final class TrophyStore: ObservableObject {
 
         if let card {
             if let piece = card.pieceID {
-                next.shamedOn = (next.shamedOn ?? []).union([piece + "|" + card.villainID])
+                next.shamedOn = shamed.union([piece + "|" + card.villainID])
             }
             next.cards.append(card)
             next.nextSerial += 1
@@ -123,7 +145,62 @@ final class TrophyStore: ObservableObject {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(state) { defaults.set(data, forKey: key) }
+        guard !waiting, let data = try? JSONEncoder().encode(state) else { return }
+        if let unreadable {
+            let spare = key + ".unreadable"
+            // An older copy is not written over.
+            defaults.set(unreadable, forKey: defaults.object(forKey: spare) == nil ? spare : spare + "-\(Int(Date().timeIntervalSince1970))")
+            self.unreadable = nil
+        }
+        defaults.set(data, forKey: key)
+    }
+}
+
+extension TrophyStore.State {
+    private enum Keys: String, CodingKey {
+        case earned, cracked, seen, cards, nextSerial, shamedOn, wonOver, nextWonOverSerial
+    }
+
+    /// Decodes part by part, so one card or field this build can't read doesn't lose the rest.
+    init(from decoder: Decoder) throws {
+        let box = try decoder.container(keyedBy: Keys.self)
+        var lost = false
+        func read<T: Decodable>(_ type: T.Type, _ key: Keys) -> T? {
+            guard box.contains(key), (try? box.decodeNil(forKey: key)) != true else { return nil }
+            guard let value = try? box.decode(type, forKey: key) else {
+                lost = true
+                return nil
+            }
+            return value
+        }
+        func readCards(_ key: Keys) -> [ShameCard]? {
+            guard let list = read([Lossy<ShameCard>].self, key) else { return nil }
+            let cards = list.compactMap(\.value)
+            if cards.count < list.count { lost = true }
+            return cards
+        }
+        earned = read([String: Date].self, .earned) ?? [:]
+        cracked = read([String: Date].self, .cracked) ?? [:]
+        seen = read(Set<String>.self, .seen) ?? []
+        cards = readCards(.cards) ?? []
+        shamedOn = read(Set<String>.self, .shamedOn)
+        wonOver = readCards(.wonOver)
+        // Never below a number already on a card.
+        nextSerial = max(read(Int.self, .nextSerial) ?? 1, (cards.map(\.serial).max() ?? 0) + 1)
+        nextWonOverSerial = read(Int.self, .nextWonOverSerial) ?? wonOver?.map(\.serial).max().map { $0 + 1 }
+        lostSomething = lost
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var box = encoder.container(keyedBy: Keys.self)
+        try box.encode(earned, forKey: .earned)
+        try box.encode(cracked, forKey: .cracked)
+        try box.encode(seen, forKey: .seen)
+        try box.encode(cards, forKey: .cards)
+        try box.encode(nextSerial, forKey: .nextSerial)
+        try box.encodeIfPresent(shamedOn, forKey: .shamedOn)
+        try box.encodeIfPresent(wonOver, forKey: .wonOver)
+        try box.encodeIfPresent(nextWonOverSerial, forKey: .nextWonOverSerial)
     }
 }
 

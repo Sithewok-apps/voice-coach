@@ -41,7 +41,7 @@ enum Achievement: String, CaseIterable, Codable, Identifiable, Sendable {
         case .redemptionArc: return "Beat a villain on the same piece they once gave you a Hall of Shame card for."
         case .boredHostilia: return "A take so clean that Hostilia got bored waiting for a slip."
         case .survivedNightmare: return "Finish a take with five or more villains in the room."
-        case .silenceChihuahua: return "Finish a take with the Chihuahua in the room without a single growl."
+        case .silenceChihuahua: return "Finish a take with the Chihuahua in the room without setting him off."
         case .umAvalanche: return "Thirty or more ums in one take."
         case .statue: return "A pause of more than 15 seconds."
         case .auctioneer: return "Speak faster than 220 words a minute."
@@ -118,7 +118,7 @@ enum AchievementRules {
             out.insert(.boredHostilia)
         }
         if finished, villains.count >= 5 { out.insert(.survivedNightmare) }
-        if finished, let dog = villains.first(where: { $0.id == chihuahua }), !(dog.clips ?? []).contains("growl") {
+        if finished, let dog = villains.first(where: { $0.id == chihuahua }), !dog.reacted, !(dog.clips ?? []).contains("growl") {
             out.insert(.silenceChihuahua)
         }
 

@@ -99,6 +99,11 @@ struct DrillPlayerView: View {
         analyzing = true
         outcome = nil
         Task {
+            if recording.endedEarly {
+                analyzing = false
+                outcome = .problem("The recording was interrupted. Tap the button to try again.")
+                return
+            }
             let result = await Analyzer.analyzeInBackground(recording)
             analyzing = false
             switch result {

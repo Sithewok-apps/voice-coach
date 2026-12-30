@@ -138,7 +138,7 @@ struct LaunchOptions: Equatable {
                 villains = ids.isEmpty ? nil : .ids(ids)
             }
         }
-        interruptAt = value("-interruptAt").flatMap(Double.init).flatMap { $0 >= 0 ? $0 : nil }
+        interruptAt = value("-interruptAt").flatMap(Double.init).flatMap { $0 >= 0 && $0 <= 3600 ? $0 : nil }
         placeholderRoom = uiTest || arguments.contains("-placeholderRoom")
     }
 }
@@ -279,7 +279,8 @@ enum TestHooks {
         case .count(let count):
             return (shuffled, count)
         case .ids(let ids):
-            let named = ids.compactMap { id in people.first { $0.id == id && $0.isVillain } }
+            var taken = Set<String>()
+            let named = ids.filter { taken.insert($0).inserted }.compactMap { id in people.first { $0.id == id && $0.isVillain } }
             return (named, min(named.count, 6))
         case nil:
             return (shuffled, drawn)

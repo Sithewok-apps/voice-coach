@@ -36,6 +36,11 @@ struct CheckFlowView: View {
     @State private var mode: Mode = .read
     @State private var stage: Stage
     @State private var problem: String?
+    /// The recording of the last take, when it got no score.
+    @State private var unscored: UUID?
+    @State private var hearing: UnscoredTake?
+    /// Shorter recordings that can't be scored aren't offered for listening.
+    static let worthHearing = 5.0
     /// When the take on screen was recorded, for its label.
     @State private var takenAt = Date()
     /// One Take and curveball details of the take on screen.
@@ -108,6 +113,8 @@ struct CheckFlowView: View {
 
     /// One Take has no way out between the start of the take and its result.
     private var canClose: Bool {
+        // Closing while a take is being scored would save it without showing what it earned.
+        if case .analyzing = stage { return false }
         guard stakes.oneTake else { return true }
         switch stage {
         case .prepare, .analyzing: return false
@@ -151,7 +158,7 @@ struct CheckFlowView: View {
                     .tint(palette.accent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .ended:
-                    OneTakeEndedPage(reason: endedReason, onAgain: isSurprise ? nil : {
+                    OneTakeEndedPage(reason: endedReason, onHear: unscored.map { id in { hearing = UnscoredTake(id: id) } }, onAgain: isSurprise ? nil : {
                         endedReason = ""
                         takeSpent = false
                         roomReport = nil
@@ -187,11 +194,16 @@ struct CheckFlowView: View {
             }
             .toolbar(ownsTopRow ? .hidden : .automatic, for: .navigationBar)
             .alert("Let's try that again", isPresented: .init(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
+                if let unscored {
+                    Button("Hear the recording") { hearing = UnscoredTake(id: unscored) }
+                }
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(problem ?? "")
             }
         }
+        .sheet(item: $hearing) { UnscoredTakeView(id: $0.id) }
+        .onDisappear { dropUnscored() }
         .testID("screen.check", container: true)
     }
 
@@ -241,8 +253,17 @@ struct CheckFlowView: View {
     @ViewBuilder
     private var audienceBar: some View {
         if !takeLive {
-            AudienceBar(piece: piece, stakes: $stakes, onCameraChange: { cameraAllowed = $0 })
-                .disabled(takeLocked || takeSpent)
+            VStack(alignment: .leading, spacing: 8) {
+                AudienceBar(piece: piece, stakes: $stakes, onCameraChange: { cameraAllowed = $0 })
+                    .disabled(takeLocked || takeSpent)
+                if let unscored, !takeLocked {
+                    Button { hearing = UnscoredTake(id: unscored) } label: {
+                        Label("Hear the last recording", systemImage: "play.fill")
+                            .font(Theme.body(14, semibold: true))
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
         }
     }
 
@@ -352,7 +373,15 @@ struct CheckFlowView: View {
         .sheet(isPresented: $warmingUp) { WarmUpView() }
     }
 
+    /// The sound of a take that got no score is only kept until the next take or Close.
+    private func dropUnscored() {
+        if let unscored { TakeAudio.delete([unscored]) }
+        unscored = nil
+    }
+
     private func handle(_ recording: Recording) {
+        dropUnscored()
+        let hold = BackgroundTime()
         // Worked out before the take is saved, while the schedule still belongs to this take.
         let shown = Curveballs.shown(curveballs, duration: recording.duration)
         let oneTake = stakes.oneTake
@@ -361,8 +390,11 @@ struct CheckFlowView: View {
         stage = .analyzing
         autoStarts = false
         Task {
+            defer { hold.end() }
             switch await Analyzer.scoreInBackground(recording, script: script) {
-            case .success(let analysis):
+            case .success(let scored):
+                var analysis = recording.endedEarly
+                    ? scored.noting("Something interrupted this take, so it covers what was recorded up to then.") : scored
                 var kept = TakeExtras(oneTake: oneTake, curveballs: shown, room: room)
                 kept.target = piece?.target
                 if fade != .full { kept.fade = fade.rawValue }
@@ -377,29 +409,41 @@ struct CheckFlowView: View {
                 let earlier = history.entries
                 let entry = history.add(analysis, piece: piece?.id, extras: kept)
                 savedID = entry.id
-                let finished = AchievementRules.finished(
+                let finished = !recording.endedEarly && AchievementRules.finished(
                     duration: recording.duration,
                     maxSeconds: piece?.takeSeconds ?? Recorder.stageLimit,
                     wordsSpoken: analysis.measures.wordCount,
                     scriptWords: script.map { $0.split(whereSeparator: \.isWhitespace).count }
                 )
-                awards = trophies.record(entry: entry, earlier: earlier, finished: finished)
+                // Trophies only for a take that is really in the history.
+                awards = history.saveFailed ? nil : trophies.record(entry: entry, earlier: earlier, finished: finished)
                 // The sound is kept on the phone for "Before and after"; older audio is cleared out.
-                TakeAudio.keepInBackground(samples: recording.samples, sampleRate: recording.sampleRate, id: entry.id, dropping: history.audioLeavers)
+                // Finished before the result shows, so its words can be tapped and heard at once.
+                let keptSound = await TakeAudio.keep(samples: recording.samples, sampleRate: recording.sampleRate, id: entry.id,
+                                                     dropping: history.saveFailed ? [] : history.audioLeavers)
+                if !keptSound {
+                    analysis = analysis.noting("The sound of this take couldn't be saved, so it can't be played back. Your iPhone may be short of space.")
+                }
                 streak.markToday()
                 takenAt = Date()
                 extras = kept.isEmpty ? nil : kept
                 takeLocked = false
                 stage = .result(analysis)
             case .failure(let failure):
+                let id = TakeAudio.unscoredID
+                if recording.duration >= Self.worthHearing,
+                   await TakeAudio.keep(samples: recording.samples, sampleRate: recording.sampleRate, id: id) {
+                    unscored = id
+                }
+                let reason = (recording.endedEarly ? "The recording was interrupted. " : "") + failure.message
                 takeLocked = false
                 roomReport = nil
                 if oneTake {
                     // No retake of this take: its end screen says why and offers a new take or Close.
-                    endedReason = failure.message
+                    endedReason = reason
                     stage = .ended
                 } else {
-                    problem = failure.message
+                    problem = reason
                     stage = .record
                 }
             }

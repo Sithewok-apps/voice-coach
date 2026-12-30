@@ -271,6 +271,8 @@ struct RoomDirector {
     /// must not count towards the next one's achievements or card).
     mutating func resetTake() {
         for index in seats.indices {
+            seats[index].mood = .neutral
+            seats[index].signatureUsed = false
             seats[index].reacted = false
             seats[index].wonOver = false
             seats[index].clips = []

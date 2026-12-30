@@ -63,6 +63,8 @@ struct Recording: Sendable {
     let words: [SpokenWord]?
     /// Why there is no transcript, in words the user can read.
     let transcriptNote: String?
+    /// The take was cut short by something other than the user (a call, a microphone change).
+    var endedEarly = false
 
     var duration: Double { sampleRate > 0 ? Double(samples.count) / sampleRate : 0 }
 }
@@ -114,6 +116,12 @@ struct Analysis: Sendable, Equatable {
     /// The words of the take with their timing, for the marked-up view. Nil for a take saved before
     /// words were kept.
     let spoken: TakeWords?
+
+    /// The same result with one more note for the user, first.
+    func noting(_ note: String) -> Analysis {
+        Analysis(total: total, scores: scores, skipNote: [note, skipNote].compactMap { $0 }.joined(separator: " "),
+                 measures: measures, duration: duration, voiceprint: voiceprint, spoken: spoken)
+    }
 
     /// Measured scores, in the fixed display order.
     var available: [Metric] { Metric.allCases.filter { scores[$0] != nil } }

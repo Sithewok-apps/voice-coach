@@ -41,6 +41,14 @@ targets:
       - path: VoiceCoach/TestFixtures
         type: folder
         buildPhase: resources
+    postBuildScripts:
+      # The Room's clips are not on GitHub. A build made from GitHub alone would ship without The
+      # Room, so an archive (TestFlight, App Store) stops here when any clip in room.json is missing.
+      - name: Check the Room clips are in an archive
+        basedOnDependencyAnalysis: false
+        script: |
+          [ "$ACTION" = "install" ] || exit 0
+          /usr/bin/python3 "$SRCROOT/scripts/check_room_clips.py" "$SRCROOT/VoiceCoach/Content/room.json" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/RoomClips"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.sithewok.voicecoach
@@ -76,7 +84,7 @@ targets:
         # The app is dark only ("The Nerve" theme).
         UIUserInterfaceStyle: Dark
         NSCameraUsageDescription: "Mirror shows you the front camera while you record a take, so you can watch yourself speak, and Talking Portrait puts your eyes and mouth on the portrait of a famous speaker. Both work live on this iPhone only: nothing from the camera is recorded, saved or sent anywhere. Both are off unless you turn them on."
-        NSMicrophoneUsageDescription: Stage Fright records you speaking for up to about a minute so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
+        NSMicrophoneUsageDescription: Stage Fright records you speaking for up to 3 minutes at a time so it can measure your pace, pitch, pauses and loudness. The recording is analysed and kept on this iPhone only, so you can play it back later. It is never sent anywhere.
         NSSpeechRecognitionUsageDescription: Stage Fright turns your recording into text on this iPhone to count your words per minute and filler words and to show your words marked up. Your audio is never sent to a server.
   # Core unit tests (design/test-plan-phase2.md, Stage 1). Hosted in the app so the tests can
   # `@testable import VoiceCoach` and read its bundled files (room.json and the rest).

@@ -357,7 +357,7 @@ struct CardNameSettings: View {
         } header: {
             Text("Name on your cards")
         } footer: {
-            Text("Optional. A card then reads, for example, “Sam's take”. It stays on this iPhone, and you can leave it off any card when you share it.")
+            Text("Optional. A card then reads, for example, “Sam's take”. It stays on this iPhone and in your backups of it, and you can leave it off any card when you share it.")
         }
     }
 }

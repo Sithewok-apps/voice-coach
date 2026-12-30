@@ -154,8 +154,13 @@ struct RecordPanel: View {
             UIApplication.shared.isIdleTimerDisabled = false
         }
         .onChange(of: scenePhase) {
-            // Recording can't continue in the background, so drop the take cleanly.
-            guard scenePhase == .background, recorder.isBusy || countdownLeft != nil else { return }
+            guard scenePhase == .background else { return }
+            // Recording can't continue in the background: the take ends here and is kept.
+            if recorder.phase == .recording {
+                recorder.stopEarly()
+                return
+            }
+            guard recorder.phase != .finishing, recorder.isBusy || countdownLeft != nil else { return }
             countdownTask?.cancel()
             countdownLeft = nil
             recorder.cancel()

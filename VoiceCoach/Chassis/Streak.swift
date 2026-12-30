@@ -1,20 +1,32 @@
+import Combine
 import Foundation
 
 /// A local day streak: how many days in a row the user did the thing. Stored in UserDefaults.
 @MainActor
 final class Streak: ObservableObject {
-    @Published private(set) var count: Int
-    @Published private(set) var best: Int
+    @Published private(set) var count = 0
+    @Published private(set) var best = 0
     @Published private(set) var lastDay: Date?
 
     private let key: String
     private let defaults: UserDefaults
     private let calendar: Calendar
+    private var cancellables = Set<AnyCancellable>()
 
     init(key: String = "streak", defaults: UserDefaults = AppFolders.defaults, calendar: Calendar = .autoupdatingCurrent) {
         self.key = key
         self.defaults = defaults
         self.calendar = calendar
+        load()
+        // Started before the phone's first unlock: nothing could be read yet.
+        if lastDay == nil, !SavedData.isReadable {
+            SavedData.mayBeReadable
+                .sink { [weak self] in if self?.lastDay == nil { self?.load() } }
+                .store(in: &cancellables)
+        }
+    }
+
+    private func load() {
         count = defaults.integer(forKey: key + ".count")
         best = defaults.integer(forKey: key + ".best")
         if let stamp = defaults.object(forKey: key + ".last") as? Double {
@@ -45,8 +57,15 @@ final class Streak: ObservableObject {
     /// Call when the user finishes today's activity. Calling it again on the same day changes nothing.
     func markToday(now: Date = Date()) {
         let days = daysSinceLast(now)
-        if days == 0 { return }
-        count = (days == 1) ? count + 1 : 1
+        // Already counted, or the clock is a day behind (or a time zone was crossed): keep it as it is.
+        if days == 0 || days == -1 { return }
+        // Further ahead than that, the last day was marked with a wrong clock: keep the count and
+        // carry on from today.
+        if let days, days < -1 {
+            count = max(count, 1)
+        } else {
+            count = (days == 1) ? count + 1 : 1
+        }
         best = max(best, count)
         lastDay = now
         defaults.set(count, forKey: key + ".count")

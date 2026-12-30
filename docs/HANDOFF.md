@@ -307,6 +307,20 @@ Owner (screenshot of the home screen): "a lot of dead space on those cards", "th
 
 - **Card export for the ad (DEBUG only):** launch with `-exportCards` (`Trophies/CardExport.swift`) and the app writes a tall Hall of Shame card and a Won Over card for all 21 villains, with made-up stats, to `<app data>/tmp/cards/`. Copies are in `build-out/pics/cards/` (42 cards, all sent to the owner). Each Hall of Shame card uses the villain's first own line. The demo Chihuahua card now uses his "vacuum cleaner" line.
 
+### After build 36: automatic tests and bug fixes (2026-12-29; not in an IPA yet)
+Build 36 is on GitHub (`wip/stage-fright`, `4389b97`). `claude/phase2-tests` is merged locally. The fixes below are for the next build.
+- **Fixed from `design/review-build36/VERIFIED.md`:** A1 (as far as it can be without a phone), A2, A3, A3b, A4, A5, A7, A8, A9, A10, A12, B2, B5, B7, C1, C2, C3, C4, C6, C8, C9, C10, C12, C15, plus the three small test-switch issues.
+  - A call, microphone change or leaving the app ends the take and scores what was recorded (`Recorder.stopEarly`, `Recording.endedEarly`, `BackgroundTime`). It never counts as "finished" for achievements.
+  - A take that gets no score can be played back until the next take, Close or next launch (`UnscoredTakeView`, one file: `TakeAudio.unscoredID`).
+  - History, own speeches, trophies and the streak are not written over when they can't be read (`SavedData`).
+  - The first take is marked (`HistoryEntry.isFirst`), not worked out from dates.
+- **B4:** confirmed, the shared TestFlight pipeline has no step for the Room clips. An archive now fails when any clip in room.json is missing (`scripts/check_room_clips.py`). How the clips get to the build machine is still to be decided with the owner.
+- **Not fixed:** B1/C5 (waiting for `hostilia-bored.mp4`), A6, A11/C13, C14, B9 (weak spots). Owner's call: B6 (a calm start counts as a freeze), C7 (Redemption Arc from a villain who shamed you again), C11 (two Nº 0001 cards).
+- **Old-format cards:** the code has one card design, drawn afresh each time, so build 35 or later can't show the old one. Ask the owner which build is on the phone.
+- **Noise harness:** out of date, not worse noise handling. It mixed fixed noise with whatever loudness the Mac's `say` voice had. Voices are now levelled; both a loud and a quiet voice give ALL AS EXPECTED.
+- **Checked:** 114 tests with the real clips (113 pass, 1 expected failure: B1). Independent review; its findings were fixed, and those later fixes had tests and a run but no second review. Simulator run: interrupted take kept and scored, unscored take played back, take saved after leaving the app.
+- **Not tested, needs a phone:** a real call or headphones mid-take, locking the phone mid-take, a 3-minute take with pauses (A1), a phone set to UK or Australian English (its spelling can differ from US texts, so a correct word may show as missed), launch before first unlock.
+
 ### Gallery tab (owner approved 2026-12-10, build 36, with Won Over cards)
 - Rename the bottom tab "Prints" to "Gallery" (owner picked it over Achievements/Trophies/Wins/Progress; "Achievements" too wide for the bar).
 - Gallery page gets a Prints | Trophies switch at the top (same style as the card Tall | Wide switch). Prints = today's Prints page (headline, Before and after, print grid). Trophies = Rogues' Gallery, Hall of Shame, achievements, later Won Over cards. Remove the trophy icon from the Prints header.

@@ -52,5 +52,6 @@ struct RootView: View {
         }
         // The app is dark only (Info.plist also sets UIUserInterfaceStyle to Dark).
         .preferredColorScheme(.dark)
+        .task { TakeAudio.delete([TakeAudio.unscoredID]) }
     }
 }

@@ -11,6 +11,9 @@ enum TakeAudio {
     /// of them for the microphone's sample rate, it is left to choose its own.
     static let bitRates = [40_000, 48_000, 32_000]
     static let folderName = "Recordings"
+    /// The one recording that got no score. A fixed name, so there is never more than one and a
+    /// leftover (the app was closed by force) is cleared at the next launch.
+    static let unscoredID = UUID(uuidString: "00000000-0000-0000-0000-0000000000FF")!
 
     static var folder: URL? {
         AppFolders.support?
@@ -33,11 +36,13 @@ enum TakeAudio {
     }
 
     /// Saves a take's audio off the main thread, then deletes the audio of takes that are no longer kept.
-    static func keepInBackground(samples: [Float], sampleRate: Double, id: UUID, dropping leavers: [UUID]) {
-        Task.detached(priority: .utility) {
-            TakeAudio.save(samples: samples, sampleRate: sampleRate, id: id)
+    /// Returns when it is done: false when the audio couldn't be saved.
+    static func keep(samples: [Float], sampleRate: Double, id: UUID, dropping leavers: [UUID] = []) async -> Bool {
+        await Task.detached(priority: .userInitiated) {
+            let saved = TakeAudio.save(samples: samples, sampleRate: sampleRate, id: id)
             TakeAudio.delete(leavers)
-        }
+            return saved
+        }.value
     }
 
     /// Encodes the samples as AAC and writes them. Returns false when the audio couldn't be saved;
@@ -79,6 +84,8 @@ enum TakeAudio {
         try? FileManager.default.removeItem(at: folder)
     }
 
+    /// Locked with the phone, but a take that ended because the phone was locked can still be written.
+    private static let protection = FileProtectionType.completeUnlessOpen
     private static let partSuffix = ".part.m4a"
 
     /// Creates the folder if needed: protected while the phone is locked, and left out of backups.
@@ -86,10 +93,11 @@ enum TakeAudio {
         guard var folder = TakeAudio.folder else { return nil }
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true,
-                                                    attributes: [.protectionKey: FileProtectionType.complete])
+                                                    attributes: [.protectionKey: protection])
         } catch {
             return nil
         }
+        try? FileManager.default.setAttributes([.protectionKey: protection], ofItemAtPath: folder.path)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? folder.setResourceValues(values)
@@ -97,7 +105,7 @@ enum TakeAudio {
     }
 
     private static func protect(_ url: URL) {
-        try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
+        try? FileManager.default.setAttributes([.protectionKey: protection], ofItemAtPath: url.path)
     }
 
     /// Writes one AAC file. The file is closed when `file` goes out of scope at the end of the `do`.

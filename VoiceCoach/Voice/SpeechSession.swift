@@ -54,7 +54,7 @@ final class SpeechSession: @unchecked Sendable {
     private let recognizer: SFSpeechRecognizer?
     private var task: SFSpeechRecognitionTask?
     private let lock = NSLock()
-    private var words: [SpokenWord] = []
+    private var heard = HeardWords()
     private var finished = false
 
     /// Returns a session, or nil with a reason the user can read.
@@ -98,6 +98,9 @@ final class SpeechSession: @unchecked Sendable {
     }
 
     private var cannedSoFar: [SpokenWord] {
+        lock.lock()
+        let begunAt = self.begunAt
+        lock.unlock()
         let heard = begunAt.map { Date().timeIntervalSince($0) } ?? 0
         return canned?.filter { $0.start < heard } ?? []
     }
@@ -106,7 +109,9 @@ final class SpeechSession: @unchecked Sendable {
     func begin() {
         #if DEBUG
         if canned != nil {
+            lock.lock()
             begunAt = Date()
+            lock.unlock()
             return
         }
         #endif
@@ -114,6 +119,9 @@ final class SpeechSession: @unchecked Sendable {
             self?.handle(result, failed: error != nil)
         }
     }
+
+    /// How long to wait for the last words after Stop: longer takes get longer.
+    static func patience(for seconds: Double) -> Double { 4 + max(0, seconds) / 60 * 2 }
 
     /// Tells the recogniser the audio is over, waits briefly for its final result, and returns the words.
     func finish(timeout: Double = 4) async -> [SpokenWord] {
@@ -160,7 +168,7 @@ final class SpeechSession: @unchecked Sendable {
     private var snapshot: [SpokenWord] {
         lock.lock()
         defer { lock.unlock() }
-        return words
+        return heard.words
     }
 
     private func handle(_ result: SFSpeechRecognitionResult?, failed: Bool) {
@@ -174,8 +182,49 @@ final class SpeechSession: @unchecked Sendable {
         }
         lock.lock()
         // Keep the last non-empty transcript: an error at the end must not wipe what was heard.
-        if !latest.isEmpty { words = latest }
+        if !latest.isEmpty { heard.add(latest, closes: result?.speechRecognitionMetadata != nil) }
         if done { finished = true }
         lock.unlock()
+    }
+}
+
+/// The words of a whole take. The on-device recogniser usually sends everything heard so far each
+/// time, but after a pause it can close a stretch and start again from nothing; the closed stretch
+/// must not be lost then.
+struct HeardWords {
+    private var done: [SpokenWord] = []
+    private var latest: [SpokenWord] = []
+    /// A closed stretch that the words after it seem to repeat. They come without times at first,
+    /// so whether they really do is settled by the first ones that have times.
+    private var held: [SpokenWord] = []
+    private var closed = false
+
+    var words: [SpokenWord] { done + latest }
+
+    /// `closes`: the recogniser marked these words as the end of a stretch.
+    mutating func add(_ new: [SpokenWord], closes: Bool) {
+        guard let first = new.first else { return }
+        let timed = first.start > 0
+        if closed, let end = latest.last {
+            if timed {
+                if first.start >= end.start + end.duration - 0.05 { done += latest }
+            } else if opens(new, with: latest) {
+                held = latest
+            } else {
+                done += latest
+            }
+        }
+        if timed {
+            if let end = held.last, first.start >= end.start + end.duration - 0.05 { done += held }
+            held = []
+            // Times that reach back over earlier words mean the recogniser repeated them.
+            done.removeAll { $0.start >= first.start - 0.05 }
+        }
+        latest = new
+        closed = closes
+    }
+
+    private func opens(_ new: [SpokenWord], with old: [SpokenWord]) -> Bool {
+        new.count >= old.count && zip(new, old).allSatisfy { $0.text.lowercased() == $1.text.lowercased() }
     }
 }

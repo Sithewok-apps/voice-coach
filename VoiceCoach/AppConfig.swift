@@ -16,7 +16,7 @@ enum AppConfig {
         questions: [
             QuizQuestion(id: "focus", prompt: "What would you most like to work on?", options: [
                 "Speaking at a steady pace",
-                "Fewer “um”s and “like”s",
+                "Fewer “um”s and “uh”s",
                 "Sounding more lively",
                 "Speaking more clearly"
             ], allowsMultiple: true),

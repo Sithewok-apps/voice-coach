@@ -1,6 +1,8 @@
 import AVFoundation
 import Combine
 import Foundation
+import Speech
+import UIKit
 
 /// Records one take, of up to `speechLimit` seconds. Collects samples for analysis and, when the iPhone can do it
 /// on the device, a transcript. Publishes a live level and elapsed time for the record screen.
@@ -22,7 +24,26 @@ final class Recorder: ObservableObject {
     /// A take on the Stage, and the shortest take a Library piece is given.
     static let stageLimit = 30.0
     /// Speech recognition, the filler list and the pace targets are English-only in version 1.
-    static let locale = Locale(identifier: "en-US")
+    /// The phone's own English when it can turn speech into text by itself, then US English, then any
+    /// other English that can. US English when none can (the recogniser then says why there are no words).
+    static var locale: Locale {
+        let us = Locale(identifier: "en-US")
+        return englishChoices(preferred: [Locale.current.identifier] + Locale.preferredLanguages)
+            .map { Locale(identifier: $0) }
+            .first { SFSpeechRecognizer(locale: $0)?.supportsOnDeviceRecognition == true } ?? us
+    }
+
+    /// The English locales to try, in order, without repeats.
+    nonisolated static func englishChoices(preferred: [String]) -> [String] {
+        var out: [String] = []
+        for id in preferred + ["en-US", "en-GB", "en-AU", "en-CA", "en-IN"] {
+            let locale = Locale(identifier: id)
+            guard locale.language.languageCode?.identifier == "en" else { continue }
+            let plain = "en-" + (locale.region?.identifier ?? "US")
+            if !out.contains(plain) { out.append(plain) }
+        }
+        return out
+    }
 
     @Published private(set) var phase: Phase = .idle
     /// 0...1, for the level meter.
@@ -40,6 +61,8 @@ final class Recorder: ObservableObject {
     private var speech: SpeechSession?
     private var transcriptNote: String?
     private var startedAt: Date?
+    /// Something other than the user ended this take (a call, a microphone change, leaving the app).
+    private var endedEarly = false
     /// Goes up each time a take starts or is cancelled, so an old timer loop can tell it is stale.
     private var run = 0
     private var cancellables = Set<AnyCancellable>()
@@ -71,6 +94,7 @@ final class Recorder: ObservableObject {
         maxSeconds = min(max(requested, 5), Self.speechLimit)
         elapsed = 0
         level = 0
+        endedEarly = false
 
         let speechAllowed = await Permissions.speech()
         let microphoneAllowed = await Permissions.microphone()
@@ -123,6 +147,9 @@ final class Recorder: ObservableObject {
     func stop() async {
         guard phase == .recording, let capture else { return }
         phase = .finishing
+        // Time to finish even when the app has just gone to the background.
+        let hold = BackgroundTime()
+        defer { hold.end() }
         let thisRun = run
         let audio = capture.stop()
         self.capture = nil
@@ -132,13 +159,25 @@ final class Recorder: ObservableObject {
         // Take the session out first: a new take may start while we wait for the transcript.
         let session = speech
         speech = nil
-        if let session { words = await session.finish() }
+        if let session { words = await session.finish(timeout: SpeechSession.patience(for: Double(audio.samples.count) / max(audio.sampleRate, 1))) }
         // Cancelled (or interrupted) while waiting for the transcript.
         guard run == thisRun, phase == .finishing else { return }
 
-        let recording = Recording(samples: audio.samples, sampleRate: audio.sampleRate, words: words, transcriptNote: transcriptNote)
+        let recording = Recording(samples: audio.samples, sampleRate: audio.sampleRate, words: words, transcriptNote: transcriptNote, endedEarly: endedEarly)
         phase = .idle
         onFinish?(recording)
+    }
+
+    /// Ends the take before the user did, keeping what was recorded so far.
+    func stopEarly() {
+        guard phase == .recording else { return }
+        endedEarly = true
+        // Asked for now: once the app is in the background, the task below may not get to run first.
+        let hold = BackgroundTime()
+        Task {
+            await stop()
+            hold.end()
+        }
     }
 
     /// Throws the take away, for example when the screen closes.
@@ -161,20 +200,43 @@ final class Recorder: ObservableObject {
         level = min(1, max(0, (decibels + 55) / 45))
     }
 
-    /// A phone call, Siri or an alarm took the microphone: drop the take and say so.
+    /// A phone call, Siri or an alarm took the microphone: keep the take up to here. One that was
+    /// already stopped just carries on finishing.
     private func handleInterruption(_ note: Notification) {
         guard let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
               AVAudioSession.InterruptionType(rawValue: raw) == .began,
-              isBusy else { return }
+              phase == .starting || phase == .recording else { return }
+        if phase == .recording {
+            stopEarly()
+            return
+        }
         cancel()
         phase = .failed("The recording was interrupted. Tap the button to try again.")
     }
 
     /// The microphone changed mid-take (for example headphones were plugged in). The engine has
-    /// stopped, so the take can't be trusted: drop it and say why.
+    /// stopped, so the take ends here; what was recorded before the change is kept.
     private func handleConfigurationChange(run changedRun: Int) {
-        guard run == changedRun, phase == .recording else { return }
-        cancel()
-        phase = .failed("The microphone changed during the take (for example, headphones were connected). Tap the button to record again.")
+        guard run == changedRun else { return }
+        stopEarly()
+    }
+}
+
+/// Asks iOS for a little more time, so a take that was just stopped can be transcribed, scored and
+/// saved when the user leaves the app.
+@MainActor
+final class BackgroundTime {
+    private var id = UIBackgroundTaskIdentifier.invalid
+
+    init() {
+        id = UIApplication.shared.beginBackgroundTask { [weak self] in
+            MainActor.assumeIsolated { self?.end() }
+        }
+    }
+
+    func end() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }

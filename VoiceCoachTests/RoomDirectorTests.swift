@@ -124,9 +124,7 @@ final class RoomDirectorTests: XCTestCase {
         for _ in 0..<30 { for seat in director.seats.indices { _ = director.next(seat: seat, signals: signals, live: true, using: &generator) } }
         XCTAssertGreaterThan(director.report(heardWords: false).bored, 0, "nobody got bored; the test did nothing")
         director.resetTake()
-        XCTExpectFailure("known bug B2: room mood carries over from a dropped take") {
-            XCTAssertEqual(director.report(heardWords: false).bored, 0)
-        }
+        XCTAssertEqual(director.report(heardWords: false).bored, 0)
     }
 
     /// VERIFIED.md B2: `resetTake` does not reset `signatureUsed`, so the latecomer never enters
@@ -140,9 +138,7 @@ final class RoomDirectorTests: XCTestCase {
         _ = director.next(seat: latecomer, signals: early, live: true, using: &generator)
         XCTAssertTrue(director.seats[latecomer].signatureUsed)
         director.resetTake()
-        XCTExpectFailure("known bug B2: the latecomer's entrance is not reset between takes") {
-            XCTAssertFalse(director.seats[latecomer].signatureUsed)
-        }
+        XCTAssertFalse(director.seats[latecomer].signatureUsed)
     }
 
     func testBeforeTheTakeVillainsOnlyWait() throws {

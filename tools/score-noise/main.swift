@@ -4,10 +4,18 @@
 import Foundation
 import AVFoundation
 let sr = 16000.0
+let voiceLevel = -12.0
 let text = "Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure."
 func noise(_ n: Int, _ amp: Float) -> [Float] { var g = SystemRandomNumberGenerator(); return (0..<n).map { _ in Float.random(in: -1...1, using: &g) * amp } }
 func hum(_ n: Int, _ f: Double, _ amp: Float) -> [Float] { (0..<n).map { i in let t = Double(i)/sr; return amp*Float(sin(2*Double.pi*f*t) + 0.5*sin(4*Double.pi*f*t) + 0.3*sin(6*Double.pi*f*t)) } }
 func add(_ a: [Float], _ b: [Float]) -> [Float] { zip(a,b).map(+) }
+/// Every voice at the same loudness. The noise below has a fixed size, and Macs' `say` voices differ
+/// by 6 dB and more, so without this the noise cases tested a different voice-to-noise gap on each Mac.
+func leveled(_ s: [Float]) -> [Float] {
+  let levels = Envelope.frameLevels(samples: s, sampleRate: sr).sorted(); guard !levels.isEmpty else { return s }
+  let gain = Float(pow(10, (voiceLevel - levels[levels.count * 95 / 100]) / 20))
+  return s.map { $0 * gain }
+}
 func load(_ path: String) -> [Float] {
   let f = try! AVAudioFile(forReading: URL(fileURLWithPath: path))
   let fmt = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sr, channels: 1, interleaved: false)!
@@ -16,7 +24,7 @@ func load(_ path: String) -> [Float] {
   let out = AVAudioPCMBuffer(pcmFormat: fmt, frameCapacity: AVAudioFrameCount(Double(f.length) * sr / f.processingFormat.sampleRate) + 1000)!
   var done = false
   conv.convert(to: out, error: nil) { _, st in if done { st.pointee = .noDataNow; return nil }; done = true; st.pointee = .haveData; return inBuf }
-  return Array(UnsafeBufferPointer(start: out.floatChannelData![0], count: Int(out.frameLength)))
+  return leveled(Array(UnsafeBufferPointer(start: out.floatChannelData![0], count: Int(out.frameLength))))
 }
 /// `count` words spread over the frames within 25 dB of the loud level (or over the whole take when `evenly`).
 func fakeWords(_ s: [Float], count: Int, evenly: Bool = false) -> [SpokenWord] {
@@ -49,7 +57,7 @@ c("speech", sp, fakeWords(sp, count: words), "score")
 c("speech + fan", add(sp, hum(n, 60, 0.03)), fakeWords(sp, count: words), "score")
 let padded = [Float](repeating: 0, count: 24000) + sp + [Float](repeating: 0, count: 24000)
 c("speech, some room noise", add(padded, noise(padded.count, 0.06)), fakeWords(padded, count: words), "score")
-c("speech, loud room noise", add(padded, noise(padded.count, 0.15)), fakeWords(padded, count: words), "score+note")
+c("speech, loud room noise", add(padded, noise(padded.count, 0.15)), fakeWords(padded, count: words), "score+note|none")
 c("speech, quiet room, pauses at ends", add(padded, noise(padded.count, 0.002)), fakeWords(padded, count: words), "score")
 c("faint far voice (1%)", add(sp.map { $0 * 0.01 }, noise(n, 0.001)), fakeWords(sp, count: words), "score")
 let slow = load("\(dir)/slow.aiff"); c("slow reading (~100 wpm)", slow, fakeWords(slow, count: words), "score")
@@ -67,7 +75,8 @@ for k in cases {
   case .failure(let f):
     got = "none"; print(String(format: "%-30@", k.name as NSString), "→ no score:", f)
   }
-  if got != k.expect && !(k.expect == "score+note" && got == "score") { failures += 1; print("   ✗ expected", k.expect) }
-  if k.expect == "score+note" && got == "score" { print("   (no noisy-room note)") }
+  // Voice only about 9 dB over the noise: a rough score with the note, or an honest "couldn't follow
+  // your voice". Which one depends on the voice. A score without the note would be wrong.
+  if !k.expect.split(separator: "|").contains(Substring(got)) { failures += 1; print("   ✗ expected", k.expect) }
 }
 print(failures == 0 ? "ALL AS EXPECTED" : "\(failures) UNEXPECTED")

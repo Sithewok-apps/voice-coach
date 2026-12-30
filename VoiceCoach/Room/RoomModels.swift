@@ -110,7 +110,7 @@ enum RoomLibrary {
 
     /// False when this build can't fill a wall (no clips, or too few). The Room then behaves as
     /// if it were off and is not offered.
-    static let isAvailable: Bool = people.filter { !$0.isVillain }.count >= seats
+    static let isAvailable: Bool = RoomDirector.withoutAlternates(people.filter { !$0.isVillain }).count >= seats
 
     /// Where a clip is in the bundle. Nil when the file is not there.
     static func clipURL(person: String, reaction: String) -> URL? {

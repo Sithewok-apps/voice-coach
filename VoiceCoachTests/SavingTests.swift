@@ -125,9 +125,7 @@ final class HistorySavingTests: XCTestCase {
         store.add(Make.analysis(), date: date(-400 * 86_400))  // the clock was set back a year
         for index in 1...(TakeAudio.keepLatest + 1) { store.add(Make.analysis(), date: date(Double(index))) }
         let reopened = HistoryStore(filename: fileName)
-        XCTExpectFailure("known bug C2: after a clock change the wrong take's audio is deleted") {
-            XCTAssertFalse(reopened.audioLeavers.contains(first.id))
-        }
+        XCTAssertFalse(reopened.audioLeavers.contains(first.id))
     }
 
     /// VERIFIED.md A5 (plausible on a phone): a history file that can't be read (here: no read
@@ -145,11 +143,14 @@ final class HistorySavingTests: XCTestCase {
         let locked = HistoryStore(filename: fileName)
         locked.add(Make.analysis(), date: date(10))
         try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: fileURL.path)
-        let kept = HistoryStore(filename: fileName).entries.count
-        let copies = try backups(of: original).count
-        XCTExpectFailure("known bug A5: an unreadable history file is treated as empty and then overwritten") {
-            XCTAssertTrue(kept >= 4 || copies > 0, "kept \(kept) takes, \(copies) backups")
-        }
+        XCTAssertTrue(locked.saveFailed, "the user is told")
+        XCTAssertEqual(try Data(contentsOf: fileURL), original, "nothing was written over the file")
+        locked.retryLoad()
+        XCTAssertFalse(locked.saveFailed)
+        XCTAssertEqual(locked.entries.count, 4, "old and new takes together")
+        let reopened = HistoryStore(filename: fileName)
+        XCTAssertEqual(reopened.entries.count, 4)
+        XCTAssertEqual(reopened.entries.filter { $0.isFirst == true }.count, 1)
     }
 
     /// VERIFIED.md C3 (plausible; no source of NaN is known today): one non-finite number makes
@@ -158,9 +159,7 @@ final class HistorySavingTests: XCTestCase {
         let store = HistoryStore(filename: fileName)
         store.add(Make.analysis(longestPause: .nan), date: date(0))
         store.add(Make.analysis(), date: date(1))
-        XCTExpectFailure("known bug C3: one NaN in any take blocks every later history save") {
-            XCTAssertFalse(store.saveFailed)
-        }
+        XCTAssertFalse(store.saveFailed)
     }
 }
 
@@ -244,9 +243,7 @@ final class TrophySavingTests: XCTestCase {
         let older = TrophyStore(defaults: defaults)
         older.record(entry: shamed("villain-12"), earlier: [], finished: true)
         let after = TrophyStore(defaults: defaults)
-        XCTExpectFailure("known bug C1: one decode failure wipes all trophies, cards and serials") {
-            XCTAssertTrue(after.isEarned(.umAvalanche), "Um Avalanche was lost")
-            XCTAssertGreaterThanOrEqual(after.state.nextSerial, 3, "card numbers started again")
-        }
+        XCTAssertTrue(after.isEarned(.umAvalanche), "Um Avalanche was lost")
+        XCTAssertGreaterThanOrEqual(after.state.nextSerial, 3, "card numbers started again")
     }
 }

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 /// A speech the user wrote or pasted in (a toast, a talk). Kept only in a file on this iPhone,
@@ -43,11 +44,20 @@ final class OwnSpeechStore: ObservableObject {
     @Published private(set) var saveFailed = false
 
     private let fileURL: URL?
+    /// The file is there but couldn't be read; it is never written over in that state.
+    private var unread = false
+    private var cancellables = Set<AnyCancellable>()
 
     init(filename: String = "own-speeches.json") {
         let folder = AppFolders.support
         fileURL = folder?.appendingPathComponent(filename)
         load()
+        SavedData.mayBeReadable
+            .sink { [weak self] in
+                guard let self, self.unread else { return }
+                if self.speeches.isEmpty { self.load() } else { self.write() }
+            }
+            .store(in: &cancellables)
     }
 
     func speech(_ pieceID: String?) -> OwnSpeech? {
@@ -72,16 +82,23 @@ final class OwnSpeechStore: ObservableObject {
     func delete(_ speech: OwnSpeech) {
         speeches.removeAll { $0.id == speech.id }
         write()
+        if !saveFailed { deleteCopies() }
     }
 
     private func load() {
-        guard let fileURL, let data = try? Data(contentsOf: fileURL) else { return }
+        guard let fileURL else { return }
+        guard let data = try? Data(contentsOf: fileURL) else {
+            unread = FileManager.default.fileExists(atPath: fileURL.path)
+            return
+        }
+        unread = false
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let saved = (try? decoder.decode([Lossy<OwnSpeech>].self, from: data)) ?? []
+        let decoded = try? decoder.decode([Lossy<OwnSpeech>].self, from: data)
+        let saved = decoded ?? []
         let readable = saved.compactMap { $0.value }
         speeches = readable.sorted { $0.updated > $1.updated }
-        if readable.count < saved.count || (saved.isEmpty && !data.isEmpty) {
+        if readable.count < saved.count || decoded == nil {
             // Something could not be read: keep a copy the next save can't overwrite.
             let stamp = Int(Date().timeIntervalSince1970)
             let copy = fileURL.deletingLastPathComponent().appendingPathComponent("own-speeches.bad-\(stamp).json")
@@ -93,10 +110,28 @@ final class OwnSpeechStore: ObservableObject {
         }
     }
 
+    /// Copies set aside by `load` can hold the words of a speech the user has now deleted.
+    private func deleteCopies() {
+        guard let folder = fileURL?.deletingLastPathComponent(),
+              let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) else { return }
+        for name in names where name.hasPrefix("own-speeches.bad-") {
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(name))
+        }
+    }
+
     private func write() {
         guard var fileURL else {
             saveFailed = true
             return
+        }
+        if unread {
+            let made = speeches
+            load()
+            guard !unread else {
+                saveFailed = true
+                return
+            }
+            speeches = made + speeches.filter { old in !made.contains { $0.id == old.id } }
         }
         do {
             try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)

@@ -404,7 +404,8 @@ struct OwnSpeechEditor: View {
         speech.title = speech.title.trimmingCharacters(in: .whitespacesAndNewlines)
         speech.text = speech.text.trimmingCharacters(in: .whitespacesAndNewlines)
         speech.target = hasTarget ? targetSeconds : nil
-        speech.day = hasDay ? day : nil
+        // Noon, so travelling to another time zone doesn't move it to the day before or after.
+        speech.day = hasDay ? Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day : nil
         store.save(speech)
         dismiss()
     }
